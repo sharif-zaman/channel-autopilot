@@ -1,0 +1,75 @@
+name: Build next video
+
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Mondays 14:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TTS_ENGINE: piper
+      # Check the voice's licence before you rely on it. Swap the URL to change voice.
+      PIPER_VOICE_URL: https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium
+      PIPER_MODEL: voice.onnx
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+      - name: Pick the next video
+        id: pick
+        run: |
+          id=$(python pipeline/next_video.py)
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - name: Download the voice
+        run: |
+          curl -fL -o voice.onnx "$PIPER_VOICE_URL.onnx"
+          curl -fL -o voice.onnx.json "$PIPER_VOICE_URL.onnx.json"
+      - name: Run the code, narrate, render
+        env:
+          VID: ${{ steps.pick.outputs.id }}
+        run: |
+          python pipeline/run_code.py "$VID"
+          python pipeline/narrate.py "$VID"
+          python pipeline/render.py "$VID"
+          python pipeline/thumbnail.py "$VID"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ steps.pick.outputs.id }}
+          path: |
+            out/${{ steps.pick.outputs.id }}/video.mp4
+            out/${{ steps.pick.outputs.id }}/thumbnail.png
+            out/${{ steps.pick.outputs.id }}/chapters.txt
+          retention-days: 14
+      - name: Ask for approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VID: ${{ steps.pick.outputs.id }}
+        run: |
+          {
+            echo "A new video is ready: **$VID**"
+            echo
+            echo "1. Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "2. Download the artifact named video-$VID, then watch it and check the thumbnail."
+            echo "3. Reply \`approve\` to publish it, or \`reject\` to discard it."
+            echo
+            echo "video-id: $VID"
+            echo "run-id: ${{ github.run_id }}"
+          } > issue.md
+          gh issue create --title "Approve: $VID" --body-file issue.md

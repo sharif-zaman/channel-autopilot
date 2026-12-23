@@ -1,0 +1,75 @@
+name: Approve and publish
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+  actions: read
+
+jobs:
+  publish:
+    if: >-
+      !github.event.issue.pull_request &&
+      startsWith(github.event.issue.title, 'Approve: ') &&
+      github.event.comment.user.login == github.repository_owner &&
+      startsWith(github.event.comment.body, 'approve')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ISSUE_BODY: ${{ github.event.issue.body }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml google-api-python-client google-auth
+      - name: Read the video and run ids from the issue
+        id: ids
+        run: |
+          body=$(printf '%s' "$ISSUE_BODY" | tr -d '\r')
+          vid=$(printf '%s\n' "$body" | grep -oP '^video-id: \K[0-9a-z-]+')
+          run=$(printf '%s\n' "$body" | grep -oP '^run-id: \K[0-9]+')
+          echo "vid=$vid" >> "$GITHUB_OUTPUT"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: video-${{ steps.ids.outputs.vid }}
+          run-id: ${{ steps.ids.outputs.run }}
+          github-token: ${{ github.token }}
+          path: out/${{ steps.ids.outputs.vid }}
+      - name: Upload to YouTube
+        env:
+          VID: ${{ steps.ids.outputs.vid }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          PRIVACY: ${{ vars.PRIVACY || 'public' }}
+        run: python pipeline/upload.py "$VID"
+      - name: Record it as published
+        env:
+          VID: ${{ steps.ids.outputs.vid }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/published.json
+          git commit -m "Published $VID"
+          git push
+      - name: Close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue close ${{ github.event.issue.number }} --comment "Published."
+
+  reject:
+    if: >-
+      !github.event.issue.pull_request &&
+      startsWith(github.event.issue.title, 'Approve: ') &&
+      github.event.comment.user.login == github.repository_owner &&
+      startsWith(github.event.comment.body, 'reject')
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue close ${{ github.event.issue.number }} --repo ${{ github.repository }} --comment "Discarded. Edit the script and run Build next video again."

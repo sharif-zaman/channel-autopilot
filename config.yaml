@@ -1,0 +1,4 @@
+# Edit these once.
+channel_name: "Your Channel Name"
+# Narration pace used only by the TTS_ENGINE=silent test mode (words per second).
+test_words_per_second: 2.6

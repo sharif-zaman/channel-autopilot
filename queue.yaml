@@ -1,0 +1,3 @@
+# Videos are published in this order. A video is skipped once it appears in state/published.json.
+order:
+  - 001-token-sampling
