@@ -16,7 +16,7 @@ jobs:
     env:
       TTS_ENGINE: piper
       # Check the voice's licence before you rely on it. Swap the URL to change voice.
-      PIPER_VOICE_URL: https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium
+      PIPER_VOICE_URL: https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/john/medium/en_US-john-medium
       PIPER_MODEL: voice.onnx
     steps:
       - uses: actions/checkout@v4
