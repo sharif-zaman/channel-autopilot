@@ -1,4 +1,4 @@
 # Edit these once.
-channel_name: "Your Channel Name"
+channel_name: "Tech Talk With SZ"
 # Narration pace used only by the TTS_ENGINE=silent test mode (words per second).
 test_words_per_second: 2.6
