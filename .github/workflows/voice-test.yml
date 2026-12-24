@@ -1,0 +1,25 @@
+name: Voice test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install piper-tts
+      - name: Make a sample with each voice
+        run: |
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US
+          for v in john norman; do
+            curl -fL -o "$v.onnx" "$base/$v/medium/en_US-$v-medium.onnx"
+            curl -fL -o "$v.onnx.json" "$base/$v/medium/en_US-$v-medium.onnx.json"
+            echo "A language model never writes a sentence in one go. It picks one word at a time, and in the next few minutes I will show you exactly how that pick works." | python -m piper -m "$v.onnx" -f "sample-$v.wav"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-samples
+          path: sample-*.wav
