@@ -1,0 +1,73 @@
+id: 012-quantization
+title: LLM Quantization Explained With Java Code
+description: |-
+  Quantization stores model weights in fewer bits to save memory. This video quantizes a few thousand random weights to 8-bit integers in plain Java, then measures the memory saved and the error it adds to a dot product.
+
+  The weights are random numbers, not a real model, so the exact error is only an example. Real quantization schemes are more careful.
+
+  Code: see the repository linked on the channel page, folder videos/012-quantization.
+tags:
+- quantization
+- int8
+- LLM
+- model compression
+- Java
+- AI explained
+category_id: '28'
+playlist: 'LLM Internals in Java: Sampling, Embeddings, RAG'
+thumbnail_text: QUANTIZATION
+thumbnail_sub: Four times smaller, nearly as good
+main_class: Quantize
+expect:
+- 'float32 size: 16384 bytes'
+- 'int8 size:    4096 bytes (plus one scale)'
+scenes:
+- kind: title
+  heading: Quantization, explained in Java
+  sub: Smaller models, a little less precision
+  narration: >-
+    Large language models are big mostly because of their weights, the billions of numbers inside them.
+    Quantization stores those numbers in fewer bits. Let us quantize some weights in plain Java and measure
+    what we gain and what we lose.
+- kind: bullets
+  heading: The recipe
+  items:
+  - Find the largest weight
+  - Divide it by 127 to get a scale
+  - Store each weight as a small integer
+  - Multiply back by the scale when you use it
+  narration: >-
+    The recipe is short. Find the largest weight. Divide it by one hundred twenty seven, which gives a
+    scale. Store each weight as a small integer, by dividing by the scale and rounding. When you need
+    the value, multiply the integer by the scale again.
+- kind: code
+  file: Quantize.java
+  lines:
+  - 14
+  - 26
+  caption: Quantize and compare
+  narration: >-
+    Here is the core. We find the scale, then store every weight as a single byte. Then we compute the
+    same dot product twice, once with the exact weights, and once with the rounded ones, and track the
+    worst error on any single weight.
+- kind: output
+  heading: Real output from this run
+  narration: >-
+    We use four thousand ninety six random weights, so this is a demo, not a real model. As floats they
+    take sixteen thousand three hundred eighty four bytes. As bytes, they take four thousand ninety six,
+    plus one scale. That is four times smaller. The worst error on any single weight is under one thousandth.
+    And the dot product barely moves, from negative one point six one four four to negative one point
+    six zero five eight.
+- kind: statement
+  heading: Why it matters
+  text: Memory is often the limit, not compute.
+  narration: >-
+    This is why you can run big models on a laptop. Memory is often the limit, and four times less memory
+    can be the difference between fitting and not fitting. The cost is a small error, and real methods
+    work hard to keep it small, for example by using a separate scale for each small group of weights.
+- kind: statement
+  heading: Takeaway
+  text: Quantization trades a little precision for a lot of memory.
+  narration: >-
+    So quantization trades a little precision for a lot of memory. That is the end of this set of videos
+    about the inside of language models, and the next ones go deeper.

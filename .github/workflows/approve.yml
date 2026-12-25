@@ -26,41 +26,59 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml google-api-python-client google-auth
-      - name: Read the video and run ids from the issue
+      - name: Read the video ids and run id from the issue
         id: ids
         run: |
           body=$(printf '%s' "$ISSUE_BODY" | tr -d '\r')
-          vid=$(printf '%s\n' "$body" | grep -oP '^video-id: \K[0-9a-z-]+')
-          run=$(printf '%s\n' "$body" | grep -oP '^run-id: \K[0-9]+')
-          echo "vid=$vid" >> "$GITHUB_OUTPUT"
+          vids=$(printf '%s\n' "$body" | grep -oP '^videos: \K[0-9a-z -]+' | head -n 1)
+          run=$(printf '%s\n' "$body" | grep -oP '^run-id: \K[0-9]+' | head -n 1)
+          for v in $vids; do
+            printf '%s' "$v" | grep -qE '^[0-9]{3}-[a-z0-9-]+$' || { echo "::error::Unexpected video id: $v"; exit 1; }
+          done
+          [ -n "$vids" ] && [ -n "$run" ] || { echo "::error::The issue has no videos or run id."; exit 1; }
+          echo "vids=$vids" >> "$GITHUB_OUTPUT"
           echo "run=$run" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
-          name: video-${{ steps.ids.outputs.vid }}
+          name: batch-${{ steps.ids.outputs.run }}
           run-id: ${{ steps.ids.outputs.run }}
           github-token: ${{ github.token }}
-          path: out/${{ steps.ids.outputs.vid }}
-      - name: Upload to YouTube
+          path: out
+      - name: Upload every video and schedule it
         env:
-          VID: ${{ steps.ids.outputs.vid }}
+          VIDS: ${{ steps.ids.outputs.vids }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           PRIVACY: ${{ vars.PRIVACY || 'public' }}
-        run: python pipeline/upload.py "$VID"
-      - name: Record it as published
-        env:
-          VID: ${{ steps.ids.outputs.vid }}
+        run: |
+          for VID in $VIDS; do
+            if python -c "import sys; sys.path.insert(0, 'pipeline'); from common import state; sys.exit(0 if '$VID' in state() else 1)"; then
+              echo "$VID is already uploaded, skipping."
+              continue
+            fi
+            if [ "$PRIVACY" = "private" ] || [ "$(python pipeline/schedule.py mode)" = "manual" ]; then
+              # Manual mode: upload as private. You make each video public in YouTube Studio.
+              export PRIVACY=private
+              unset PUBLISH_AT
+            else
+              export PUBLISH_AT=$(python pipeline/schedule.py next)
+              echo "$VID goes public at $PUBLISH_AT"
+            fi
+            python pipeline/upload.py "$VID"
+          done
+      - name: Record what was uploaded
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/published.json
-          git commit -m "Published $VID"
+          git diff --cached --quiet || git commit -m "Uploaded batch ${{ steps.ids.outputs.run }}"
           git push
       - name: Close the issue
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue close ${{ github.event.issue.number }} --comment "Published."
+        run: gh issue close ${{ github.event.issue.number }} --comment "Uploaded. Open YouTube Studio, Content, and make videos public when you are ready."
 
   reject:
     if: >-
@@ -72,4 +90,4 @@ jobs:
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue close ${{ github.event.issue.number }} --repo ${{ github.repository }} --comment "Discarded. Edit the script and run Build next video again."
+        run: gh issue close ${{ github.event.issue.number }} --repo ${{ github.repository }} --comment "Discarded. Edit the scripts and run Build next batch again."

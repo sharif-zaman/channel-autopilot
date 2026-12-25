@@ -1,0 +1,71 @@
+id: 010-structured-output
+title: 'Get Reliable JSON From an LLM: Validate and Retry in Java'
+description: |-
+  An LLM reply is text, and your code needs data. This video shows a parse, validate and retry loop in plain Java: reject anything that is not the exact shape you asked for, tell the model what was wrong, and try again.
+
+  The model replies are scripted so the output is repeatable. In real use the error message goes back to the model with the next request.
+
+  Code: see the repository linked on the channel page, folder videos/010-structured-output.
+tags:
+- structured output
+- JSON
+- LLM
+- Java
+- validation
+- AI agents
+- AI explained
+category_id: '28'
+playlist: AI Agents and MCP in Java
+thumbnail_text: RELIABLE JSON
+thumbnail_sub: Validate and retry
+main_class: Structured
+expect:
+- 'attempt 1: rejected, Reply is not the JSON object I asked for'
+- 'attempt 2: rejected, category must be one of [billing, bug, feature]'
+- 'attempt 3: OK Ticket[category=billing, priority=2]'
+scenes:
+- kind: title
+  heading: Reliable JSON from an LLM
+  sub: Validate, explain, retry
+  narration: >-
+    When a language model replies, you get text. But your program needs data. Sooner or later the model
+    will reply in the wrong shape. Let us handle that in plain Java, with validation and a retry.
+- kind: bullets
+  heading: The pattern
+  items:
+  - Ask for an exact shape
+  - Parse the reply strictly
+  - Check the values, not only the shape
+  - On failure, say what was wrong and retry
+  narration: >-
+    The pattern has four parts. Ask for an exact shape. Parse the reply strictly. Check the values as
+    well as the shape. And when something is wrong, say exactly what was wrong, and try again, with a
+    limit on attempts.
+- kind: code
+  file: Structured.java
+  lines:
+  - 10
+  - 18
+  caption: Parse and validate
+  narration: >-
+    Here is the validator. It looks for the JSON object, and rejects anything else. Then it checks the
+    values. The category must be one of three allowed words, and the priority must be one, two or three.
+    Each error message is written so a model could act on it.
+- kind: output
+  heading: Real output from this run
+  narration: >-
+    The model replies here are scripted, so the run is repeatable. On attempt one, the model chatted instead
+    of giving JSON, and it was rejected. On attempt two, it used the category payment, which is not allowed.
+    On attempt three, the reply was valid, and we get a ticket with category billing and priority two.
+- kind: statement
+  heading: Two warnings
+  text: A valid shape can still be a wrong answer.
+  narration: >-
+    Two warnings. First, in real use you send the error message back to the model with the next request.
+    Our demo skips that to stay short. Second, valid output is not the same as correct output. A well
+    formed ticket can still have the wrong category, so keep checking the content that matters.
+- kind: statement
+  heading: Takeaway
+  text: Treat model output like user input.
+  narration: >-
+    So treat model output like user input. Never trust it, always validate it, and plan for the retry.

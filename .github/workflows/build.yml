@@ -1,8 +1,8 @@
-name: Build next video
+name: Build next batch
 
 on:
   schedule:
-    - cron: "0 14 * * 1" # Mondays 14:00 UTC
+    - cron: "0 14 1,15 * *" # the 1st and 15th of each month, 14:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -10,12 +10,31 @@ permissions:
   issues: write
 
 jobs:
-  build:
+  guard:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh issue list --repo "${{ github.repository }}" --state open --search 'in:title "Approve:"' --json number --jq 'length')
+          if [ "$open" -gt 0 ]; then
+            echo "A batch is still waiting for approval. Skipping this build."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
     env:
       TTS_ENGINE: piper
-      # Check the voice's licence before you rely on it. Swap the URL to change voice.
+      # Piper lists john and norman (medium) as public domain. Do not use lessac, ryan or hfc_male on a monetized channel.
       PIPER_VOICE_URL: https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/john/medium/en_US-john-medium
       PIPER_MODEL: voice.onnx
     steps:
@@ -32,44 +51,58 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
       - name: Install Python packages
         run: pip install -r requirements.txt
-      - name: Pick the next video
+      - name: Pick the videos for this batch
         id: pick
         run: |
-          id=$(python pipeline/next_video.py)
-          echo "id=$id" >> "$GITHUB_OUTPUT"
+          ids=$(python pipeline/next_videos.py)
+          echo "ids=$(echo $ids)" >> "$GITHUB_OUTPUT"
+          echo "Batch: $ids"
       - name: Download the voice
         run: |
           curl -fL -o voice.onnx "$PIPER_VOICE_URL.onnx"
           curl -fL -o voice.onnx.json "$PIPER_VOICE_URL.onnx.json"
       - name: Run the code, narrate, render
         env:
-          VID: ${{ steps.pick.outputs.id }}
+          IDS: ${{ steps.pick.outputs.ids }}
         run: |
-          python pipeline/run_code.py "$VID"
-          python pipeline/narrate.py "$VID"
-          python pipeline/render.py "$VID"
-          python pipeline/thumbnail.py "$VID"
+          for VID in $IDS; do
+            echo "=== $VID ==="
+            python pipeline/run_code.py "$VID"
+            python pipeline/narrate.py "$VID"
+            python pipeline/render.py "$VID"
+            python pipeline/thumbnail.py "$VID"
+          done
+      - name: Stage the files
+        env:
+          IDS: ${{ steps.pick.outputs.ids }}
+        run: |
+          for VID in $IDS; do
+            mkdir -p "batch/$VID"
+            cp "out/$VID/video.mp4" "out/$VID/thumbnail.png" "batch/$VID/"
+            if [ -f "out/$VID/chapters.txt" ]; then cp "out/$VID/chapters.txt" "batch/$VID/"; fi
+          done
+          du -sh batch
       - uses: actions/upload-artifact@v4
         with:
-          name: video-${{ steps.pick.outputs.id }}
-          path: |
-            out/${{ steps.pick.outputs.id }}/video.mp4
-            out/${{ steps.pick.outputs.id }}/thumbnail.png
-            out/${{ steps.pick.outputs.id }}/chapters.txt
+          name: batch-${{ github.run_id }}
+          path: batch
           retention-days: 14
       - name: Ask for approval
         env:
           GH_TOKEN: ${{ github.token }}
-          VID: ${{ steps.pick.outputs.id }}
+          IDS: ${{ steps.pick.outputs.ids }}
         run: |
           {
-            echo "A new video is ready: **$VID**"
+            echo "A new batch of videos is ready."
+            echo
+            echo "Videos: $IDS"
             echo
             echo "1. Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            echo "2. Download the artifact named video-$VID, then watch it and check the thumbnail."
-            echo "3. Reply \`approve\` to publish it, or \`reject\` to discard it."
+            echo "2. Download the artifact named batch-${{ github.run_id }} and watch the videos and check the thumbnails."
+            echo "3. Reply \`approve\` to upload all of them. In manual mode they upload as private and are added to their playlists."
+            echo "4. Or reply \`reject\` to discard the batch, then fix the scripts and run Build next batch again."
             echo
-            echo "video-id: $VID"
+            echo "videos: $IDS"
             echo "run-id: ${{ github.run_id }}"
           } > issue.md
-          gh issue create --title "Approve: $VID" --body-file issue.md
+          gh issue create --title "Approve: batch ${{ github.run_id }}" --body-file issue.md

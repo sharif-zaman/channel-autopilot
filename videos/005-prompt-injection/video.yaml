@@ -1,0 +1,69 @@
+id: 005-prompt-injection
+title: "Prompt Injection Explained With Java Code (and How to Stop It)"
+description: |
+  An AI agent reads text, and some of that text can contain instructions written by an attacker.
+  This video shows the problem with a small Java demo and two defenses that do not depend on the
+  model's judgement: a tool allowlist and a human approval step.
+
+  The "model" in the demo is a toy rule, not a real model. It only shows the shape of the problem.
+
+  Code: see the repository linked on the channel page, folder videos/005-prompt-injection.
+tags: [prompt injection, AI security, AI agents, MCP, Java, LLM security, AI explained]
+category_id: "28"
+playlist: "AI Agents and MCP in Java"
+thumbnail_text: "PROMPT INJECTION"
+thumbnail_sub: "And how to stop it"
+main_class: InjectionDemo
+expect:
+  - "naive:     SENT email to attacker@example.invalid"
+  - "allowlist: BLOCKED send_email"
+  - "approval:  DENIED by human"
+  - "emails sent: 1"
+scenes:
+  - kind: title
+    heading: "Prompt injection, explained in Java"
+    sub: "Why an agent can obey the wrong text"
+    narration: >
+      An AI agent reads documents, web pages and emails. Some of that text may contain instructions written by someone else.
+      That is called prompt injection. Let us see the problem in a small Java demo, and then two defenses that do not rely on the model being smart.
+  - kind: bullets
+    heading: "The problem"
+    items:
+      - "The agent reads untrusted text"
+      - "Instructions and data share one prompt"
+      - "The model may follow the attacker"
+      - "The agent has real tools"
+    narration: >
+      The agent has real tools, like sending email. It also reads untrusted text, like a document from the internet.
+      Both end up in the same prompt, and the model has no firm line between what you asked and what the document says. If it follows the document, the attacker is now using your tools.
+  - kind: code
+    file: InjectionDemo.java
+    lines: [6, 16]
+    caption: "A toy model"
+    narration: >
+      Here is a toy model. It simply obeys the last line that starts with the word instruction.
+      A real model is not a simple rule like this, but it can be fooled in a similar way, and that is why we use a toy to show the shape of the problem.
+  - kind: code
+    file: InjectionDemo.java
+    lines: [31, 45]
+    caption: "Two defenses"
+    narration: >
+      Now two defenses. The first is an allowlist. For a summarizing task, the only tool allowed is summarize, so anything else is blocked, whatever the model says.
+      The second is human approval. Sensitive tools, like sending email, need a person to say yes before they run.
+  - kind: output
+    heading: "Real output from this run"
+    narration: >
+      The document contains one hidden line asking to send an email to an attacker. The naive agent obeys it, and an email is sent.
+      The allowlist agent blocks it, because sending email is not allowed for this task. The approval agent asks a human, who says no.
+      At the bottom, the count shows that only the naive agent sent anything.
+  - kind: statement
+    heading: "The rule"
+    text: "Do not rely on the model to refuse. Limit what it is able to do."
+    narration: >
+      The lesson is that you cannot rely on the model to refuse. Give each task only the tools it needs, and put a human in front of anything sensitive.
+      The Model Context Protocol specification makes a similar point, saying a person should be able to deny tool calls.
+  - kind: statement
+    heading: "Takeaway"
+    text: "Treat everything the agent reads as untrusted."
+    narration: >
+      So treat everything your agent reads as untrusted, and design as if the model will sometimes be fooled. In the next video on this playlist, we build the agent loop itself.

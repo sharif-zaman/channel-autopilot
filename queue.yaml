@@ -1,3 +1,14 @@
 # Videos are published in this order. A video is skipped once it appears in state/published.json.
 order:
   - 001-token-sampling
+  - 002-mcp-server
+  - 003-ai-code-bugs
+  - 004-vector-search
+  - 005-prompt-injection
+  - 006-rag-plain-java
+  - 007-agent-loop
+  - 008-tokenizer-bpe
+  - 009-property-tests
+  - 010-structured-output
+  - 011-eval-llm-output
+  - 012-quantization

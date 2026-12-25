@@ -53,7 +53,7 @@ Not tested yet, so expect to fix small things on the first run: the real Piper v
 
 ## Licences to check
 
-Check the licence of the Piper engine and of the voice you choose before you rely on its audio for a monetized channel. Change the voice by editing `PIPER_VOICE_URL` in `.github/workflows/build.yml`. Check the licence of any music before adding it. This scaffold uses none.
+The default voice is `en_US-john-medium`, which Piper's own commercial-use list shows as public domain. Do not use lessac, ryan or hfc_male on a monetized channel. Run the **Voice test** workflow to hear john and norman, and change the voice by editing `PIPER_VOICE_URL` in `.github/workflows/build.yml`. This is not legal advice. Check the licence of any music before adding it. This scaffold uses none.
 
 GitHub pauses scheduled workflows on a repository with no activity for 60 days. The weekly stats commits count as activity.
 
@@ -68,3 +68,17 @@ python pipeline/render.py 001-token-sampling
 python pipeline/thumbnail.py 001-token-sampling
 ```
 You need Java 21, ffmpeg and the DejaVu fonts. The video appears in `out/001-token-sampling/`.
+
+## Batch flow (every other day)
+
+- **Build next batch** runs on the 1st and 15th, builds up to `videos_per_batch` videos, and opens one issue.
+- Reply `approve` once. Each video is uploaded as private with a publish time, one every `days_between` days at `publish_hour_utc`.
+- Slots continue from the latest scheduled video, so late approval never schedules into the past.
+- If an `Approve:` issue is still open, the next scheduled build skips itself.
+- Set the repository variable `PRIVACY` to `private` to upload without scheduling (for a test run).
+
+## Manual publishing and playlists
+
+- `publish_mode: manual` (the default) uploads every video as private. Make each one public in YouTube Studio when you want.
+- Set `publish_mode: auto` to schedule videos instead, one every `days_between` days.
+- Each video's `playlist:` name is found on your channel, or created, and the video is added during upload. The token needs the `youtube` scope (run `get_refresh_token.py` again if upload warns about playlists).

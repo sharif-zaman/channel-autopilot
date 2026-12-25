@@ -1,0 +1,74 @@
+id: 007-agent-loop
+title: How an AI Agent Loop Works (Java Code)
+description: |-
+  An AI agent is a loop: the model picks a tool, your code runs it, and the result goes back to the model until it gives an answer. This video shows that loop in plain Java with a scripted stand-in for the model, including the step limit that stops runaway loops.
+
+  The model here is a scripted toy so the output is repeatable. A real model decides the steps itself.
+
+  Code: see the repository linked on the channel page, folder videos/007-agent-loop.
+tags:
+- AI agents
+- agent loop
+- tool calling
+- Java
+- LLM
+- AI explained
+category_id: '28'
+playlist: AI Agents and MCP in Java
+thumbnail_text: THE AGENT LOOP
+thumbnail_sub: In 40 lines of Java
+main_class: AgentLoop
+expect:
+- 'step 1: lookup(price of widget) -> 12 dollars per widget'
+- 'step 2: calc(12 * 3) -> 36'
+- 'step 3: final answer -> 3 widgets cost 36 dollars.'
+scenes:
+- kind: title
+  heading: The AI agent loop
+  sub: How an agent decides, acts and stops
+  narration: >-
+    An AI agent sounds complicated, but the core of it is a loop. The model picks a tool, your code runs
+    it, and the result goes back to the model. This repeats until the model gives an answer. Let us see
+    that loop in plain Java.
+- kind: bullets
+  heading: One turn of the loop
+  items:
+  - The model reads the transcript
+  - It asks for a tool or gives an answer
+  - Your code runs the tool
+  - The result is added to the transcript
+  narration: >-
+    Each turn goes like this. The model reads the transcript so far. It either asks for a tool or gives
+    a final answer. If it asks for a tool, your code runs it, and the result is added to the transcript
+    for the next turn.
+- kind: code
+  file: AgentLoop.java
+  lines:
+  - 23
+  - 37
+  caption: The loop
+  narration: >-
+    Here is the loop. Notice the step limit at the top. Every pass asks the model for a step, and if there
+    is an answer, we stop. Otherwise we run the tool and add its result to the transcript. If the limit
+    is reached, we stop anyway. Without that limit, a confused model could loop forever and run up your
+    bill.
+- kind: output
+  heading: Real output from this run
+  narration: >-
+    The model in this demo is a scripted stand in, so the output is repeatable. A real model chooses the
+    steps itself. We ask what three widgets cost. In step one, the agent looks up the price, twelve dollars
+    per widget. In step two, it multiplies twelve by three and gets thirty six. In step three, it gives
+    the final answer.
+- kind: statement
+  heading: The part people forget
+  text: The loop, not the model, is your safety net.
+  narration: >-
+    The model is the unpredictable part, so the loop around it needs the guardrails. Set a step limit,
+    log every tool call, and decide which tools are allowed. In the prompt injection video on this playlist,
+    we saw why that last one matters.
+- kind: statement
+  heading: Takeaway
+  text: An agent is a loop with a model inside.
+  narration: >-
+    So an agent is a loop with a model inside. Once you see it that way, frameworks stop being magic.
+    They are mostly this loop, with more careful logging and error handling.

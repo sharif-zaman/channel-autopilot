@@ -67,11 +67,29 @@ try:
 except HttpError as e:
     print(f"::warning::Thumbnail was not set ({e.resp.status}). Custom thumbnails need a verified channel.")
 
+playlist_name = s.get("playlist")
+playlist_ok = None
+if playlist_name:
+    from yt import add_to_playlist
+    try:
+        add_to_playlist(yt, playlist_name, video_id)
+        playlist_ok = True
+        print(f"Added to playlist: {playlist_name}")
+    except HttpError as e:
+        playlist_ok = False
+        print(f"::warning::Could not add to playlist '{playlist_name}' ({e.resp.status}). "
+              "The token probably lacks the youtube scope. Regenerate YT_REFRESH_TOKEN, or add it by hand in Studio.")
+
 done = state()
 done[vid] = {
     "youtube_id": video_id,
     "uploaded_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
     "privacy": status["privacyStatus"],
 }
+if playlist_ok is not None:
+    done[vid]["playlist"] = playlist_name
+    done[vid]["playlist_added"] = playlist_ok
+if "publishAt" in status:
+    done[vid]["publish_at"] = status["publishAt"]
 save_state(done)
 print(f"Uploaded https://www.youtube.com/watch?v={video_id}")

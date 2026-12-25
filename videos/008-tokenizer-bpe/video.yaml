@@ -1,0 +1,73 @@
+id: 008-tokenizer-bpe
+title: 'How LLM Tokenizers Work: Byte Pair Encoding in Java'
+description: |-
+  Language models do not read letters or words, they read tokens. This video builds a tiny byte pair encoding tokenizer in Java: it learns merge rules from a small corpus, then uses them to split new words.
+
+  This is a toy corpus with four merges. Real tokenizers learn tens of thousands of merges from huge amounts of text.
+
+  Code: see the repository linked on the channel page, folder videos/008-tokenizer-bpe.
+tags:
+- tokenizer
+- byte pair encoding
+- BPE
+- tokens
+- Java
+- LLM
+- AI explained
+category_id: '28'
+playlist: 'LLM Internals in Java: Sampling, Embeddings, RAG'
+thumbnail_text: TOKENIZERS
+thumbnail_sub: Byte pair encoding in Java
+main_class: Bpe
+expect:
+- 'merge 1: l + o -> lo'
+- 'merge 2: lo + w -> low'
+- lowest -> [low, es, t] (3 tokens)
+- zebra -> [z, e, b, r, a] (5 tokens)
+scenes:
+- kind: title
+  heading: How tokenizers work
+  sub: Byte pair encoding in plain Java
+  narration: >-
+    Language models do not read letters, and they do not read whole words. They read tokens, which are
+    pieces in between. Let us build a tiny tokenizer in Java and see where those pieces come from.
+- kind: bullets
+  heading: Byte pair encoding
+  items:
+  - Start with single characters
+  - Find the most common neighboring pair
+  - Merge it into one new piece
+  - Repeat
+  narration: >-
+    The method is called byte pair encoding. Start with single characters. Find the pair of neighbors
+    that appears most often. Merge that pair into one new piece. Then repeat. Common patterns become single
+    tokens, and rare ones stay in small pieces.
+- kind: code
+  file: Bpe.java
+  lines:
+  - 10
+  - 24
+  caption: Count pairs and merge
+  narration: >-
+    Here are the two key methods. The first counts every pair of neighbors across all the words and returns
+    the most frequent one. The second walks through a word and glues that pair together wherever it appears.
+- kind: output
+  heading: Real output from this run
+  narration: >-
+    Our corpus is a handful of words like low, lower, lowest and newest. The first merge is l and o, then
+    lo and w, making the piece low. Next come e and r, and e and s. Now the word lowest splits into just
+    three tokens, low, es, and t. Newest takes five, and zebra, which the tokenizer never saw, falls back
+    to single letters.
+- kind: statement
+  heading: Why it matters
+  text: Rare words cost more tokens.
+  narration: >-
+    This explains something practical. Text that looks like the training data uses fewer tokens, so it
+    is cheaper and faster. Rare words, code, and other languages often split into many more pieces. Real
+    tokenizers learn tens of thousands of merges, but the idea is exactly this.
+- kind: statement
+  heading: Takeaway
+  text: Tokens are the unit the model reads, and the unit you pay for.
+  narration: >-
+    So tokens are what the model reads, and what you pay for. In the next video we look at a different
+    problem, how to test code when you cannot predict the input.
