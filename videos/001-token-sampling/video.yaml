@@ -7,6 +7,7 @@ description: |
   Code: see the repository linked on the channel page, folder videos/001-token-sampling.
 tags: [LLM, Java, sampling, temperature, softmax, machine learning, AI explained]
 category_id: "28"
+playlist: "LLM Internals in Java: Sampling, Embeddings, RAG"
 thumbnail_text: "PICKING THE NEXT WORD"
 thumbnail_sub: "Temperature in Java"
 main_class: Sampler
