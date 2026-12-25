@@ -27,7 +27,8 @@ public class Rag {
     }
 
     static String buildPrompt(List<String> context, String question) {
-        StringBuilder sb = new StringBuilder("Answer using only the context below.\n\nContext:\n");
+        StringBuilder sb = new StringBuilder(
+            "Answer using only the context below.\n\nContext:\n");
         for (String c : context) sb.append("- ").append(c).append("\n");
         return sb.append("\nQuestion: ").append(question).toString();
     }

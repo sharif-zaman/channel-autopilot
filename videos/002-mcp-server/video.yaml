@@ -1,71 +1,119 @@
 id: 002-mcp-server
-title: "Build an MCP Server in Plain Java (No Framework)"
-description: |
-  The Model Context Protocol lets an AI app discover and call your tools. This video builds the
+title: Build an MCP Server in Plain Java (No Framework)
+description: 'The Model Context Protocol lets an AI app discover and call your tools. This video builds
+  the
+
   core of an MCP server in plain Java, with no library, so you can see the messages that move
+
   between client and server. It follows the November 2025 version of the spec.
 
+
   Code: see the repository linked on the channel page, folder videos/002-mcp-server.
-tags: [MCP, Model Context Protocol, Java, AI agents, tool calling, JSON-RPC, AI explained]
-category_id: "28"
-playlist: "AI Agents and MCP in Java"
-thumbnail_text: "BUILD AN MCP SERVER"
-thumbnail_sub: "In plain Java"
+
+  '
+tags:
+- MCP
+- Model Context Protocol
+- Java
+- AI agents
+- tool calling
+- JSON-RPC
+- AI explained
+category_id: '28'
+playlist: AI Agents and MCP in Java
+thumbnail_text: '*MCP* SERVER IN JAVA'
+thumbnail_sub: No framework
 main_class: McpDemo
 expect:
-  - "1 tool: count_words"
-  - "4 words"
-  - "Unknown tool: delete_everything"
+- '1 tool: count_words'
+- 4 words
+- 'Unknown tool: delete_everything'
 scenes:
-  - kind: title
-    heading: "Build an MCP server in plain Java"
-    sub: "The messages behind AI tool calling"
-    narration: >
-      AI apps can now discover and call tools through something called the Model Context Protocol.
-      Instead of using a framework, we will build the core of a server in plain Java, so you can see every message that moves back and forth.
-  - kind: bullets
-    heading: "The whole conversation"
-    items:
-      - "initialize: agree on a protocol version"
-      - "initialized: the client says it is ready"
-      - "tools list: what can you do?"
-      - "tools call: do this one thing"
-      - "Errors come in two kinds"
-    narration: >
-      An MCP conversation is short. The client says hello with an initialize request, and the server answers with its version and capabilities.
-      The client confirms it is ready, then asks the server to list its tools, and finally calls one by name. Along the way, things can fail in two different ways, and we will look at both.
-  - kind: code
-    file: McpDemo.java
-    lines: [36, 53]
-    caption: "One message in, one line out"
-    narration: >
-      Over standard input and output, every message is one line of JSON RPC. Our handler reads the method name and decides what to do.
-      Initialize returns the version and says we offer tools. The initialized message is a notification, so it gets no reply. Tools list returns our tool, and tools call hands over to a function we will look at next.
-  - kind: code
-    file: McpDemo.java
-    lines: [55, 66]
-    caption: "Calling the tool"
-    narration: >
-      Here is the tool call. If the name is not one we know, that is a protocol error. If the name is right but the text argument is missing, we return a normal result with the error flag set to true.
-      Otherwise we count the words and send the answer back as a text block.
-  - kind: output
-    heading: "Real output from this run"
-    narration: >
-      This is the real output. Our server lists one tool, count words. Calling it with the quick brown fox returns four words, and you can see the exact message on the wire.
-      The last two calls show the two kinds of failure. Leaving out the text gives a tool error, and calling a tool that does not exist gives a protocol error.
-  - kind: statement
-    heading: "Two kinds of errors"
-    text: "A broken request is a protocol error. A tool that fails is a normal result with the error flag set, so the model can read it and retry."
-    narration: >
-      The difference matters. A broken request is a protocol error, and the model usually cannot fix it. A tool failure comes back as a normal result with the error flag set, and the specification says clients should show it to the model so it can correct itself and try again.
-  - kind: statement
-    heading: "Check the version"
-    text: "This follows the November 2025 spec. A July 2026 version changes the handshake, so match your client."
-    narration: >
-      One warning. This video follows the November 2025 version of the specification, which many servers still speak. A newer version from July 2026 changes how the handshake works, so always check which version your client expects.
-      For real projects, use a library, because our parsing here is deliberately simplified.
-  - kind: statement
-    heading: "Takeaway"
-    text: "A tool is a name, a schema and a JSON-RPC call."
-    narration: >
-      So a tool is just a name, a description of its inputs, and a message you can answer. The specification also says a human should be able to deny tool calls, and in the next video on this playlist, we will see why, by attacking an AI agent with prompt injection.
+- kind: hook
+  text: Your AI app can call *your code* through one small protocol. The whole conversation is *five steps*.
+  sub: Model Context Protocol, from scratch
+  pad: 0.3
+  narration: Your AI app can now call your code as a tool, through one small protocol called M C P. And
+    the whole conversation is just five steps. Let us build the server in plain Java, with no framework,
+    so you can see every one of them.
+- kind: flow
+  heading: The whole conversation
+  nodes:
+  - text: initialize
+    sub: agree on a version
+  - text: initialized
+    sub: client is ready
+  - text: tools/list
+    sub: what can you do?
+  - text: tools/call
+    sub: run count_words
+  - text: result
+    sub: four words
+  narration: It starts with initialize, where client and server agree on a protocol version. The client
+    then says it is ready. It asks the server what tools it has. It calls one, with its arguments. And
+    the server answers with a result. That is the whole thing.
+- kind: code
+  file: McpDemo.java
+  lines:
+  - 36
+  - 45
+  caption: The server's front door
+  steps:
+  - - 36
+    - 39
+  - - 40
+    - 43
+  - - 44
+    - 45
+  narration: Here is the front door. One message comes in per line, and we switch on the method name.
+    Initialize replies with our protocol version and what we can do. The initialized message is a notification,
+    so we send nothing back.
+- kind: code
+  file: McpDemo.java
+  lines:
+  - 46
+  - 53
+  caption: Listing and calling tools
+  steps:
+  - - 46
+    - 47
+  - - 48
+    - 49
+  - - 50
+    - 53
+  narration: Tools list returns our one tool. Tools call runs it. And anything we do not know gets a method
+    not found error.
+- kind: code
+  file: McpDemo.java
+  lines:
+  - 61
+  - 72
+  caption: Running the tool
+  steps:
+  - - 61
+    - 65
+  - - 66
+    - 69
+  - - 70
+    - 72
+  narration: Here is the tool itself. First we check the name. An unknown tool is a protocol error. Then
+    we check the argument. If it is missing, we do not fail the protocol. We return a normal result, flagged
+    as an error, so the model can read what went wrong and try again. If everything is fine, we count
+    the words and reply.
+- kind: output
+  heading: Real output from this run
+  narration: And here is the real output. You can see each message, in order. Notice the last two lines,
+    a tool error and a protocol error. They look similar, but they are different, and the next screen
+    explains why.
+- kind: statement
+  heading: Two kinds of errors
+  text: A bad tool name breaks the protocol. A bad argument is something the model can read and fix.
+  narration: A bad tool name is a protocol error, because that is a mistake in the request itself. A bad
+    argument is a tool error, and it travels inside a normal result, so the model can read it and fix
+    its next call. Mixing these up is a common beginner mistake.
+- kind: statement
+  heading: Takeaway
+  text: MCP is JSON lines plus a few rules.
+  narration: 'So M C P is just JSON messages, plus a few rules. This follows the November twenty twenty
+    five version of the spec. A newer revision changes the startup handshake, so check the current spec
+    before you ship. Next: five Java bugs that pass code review.'

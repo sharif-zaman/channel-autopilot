@@ -1,67 +1,135 @@
 id: 001-token-sampling
-title: "How ChatGPT Picks Its Next Word (Java Code Included)"
-description: |
-  A language model writes one word at a time. This video builds the final step in plain Java:
+title: How ChatGPT Picks Its Next Word (Java Code Included)
+description: 'A language model writes one word at a time. This video builds the final step in plain Java:
+
   softmax, temperature and top-k sampling, then runs it so you can see what each setting does.
 
+
   Code: see the repository linked on the channel page, folder videos/001-token-sampling.
-tags: [LLM, Java, sampling, temperature, softmax, machine learning, AI explained]
-category_id: "28"
-playlist: "LLM Internals in Java: Sampling, Embeddings, RAG"
-thumbnail_text: "PICKING THE NEXT WORD"
-thumbnail_sub: "Temperature in Java"
+
+  '
+tags:
+- LLM
+- Java
+- sampling
+- temperature
+- softmax
+- machine learning
+- AI explained
+category_id: '28'
+playlist: 'LLM Internals in Java: Sampling, Embeddings, RAG'
+thumbnail_text: '*PICKING* THE NEXT WORD'
+thumbnail_sub: Temperature in Java
 main_class: Sampler
-# The pipeline stops if the real program output does not contain every line below.
-# These lines back up numbers quoted in the narration.
 expect:
-  - "974 of 1000"
-  - "266 of 1000"
+- 974 of 1000
+- 266 of 1000
 scenes:
-  - kind: title
-    heading: "How an LLM picks its next word"
-    sub: "Softmax, temperature and top-k in Java"
-    narration: >
-      A language model never writes a sentence in one go. It picks one word at a time.
-      In the next few minutes I will show you exactly how that pick works, with about forty lines of Java you can run yourself.
-  - kind: bullets
-    heading: "What happens at each step"
+- kind: hook
+  text: ChatGPT never writes a sentence. It *rolls a weighted dice* for every single word.
+  sub: Softmax, temperature and top-k
+  pad: 0.3
+  narration: ChatGPT never writes a sentence. It rolls a weighted dice for every single word. And one
+    setting, called temperature, decides how wild that dice is. Let me show you, with a few dozen lines
+    of Java you can run yourself.
+- kind: flow
+  heading: One word, five steps
+  nodes:
+  - text: Score every word
+    sub: raw numbers
+  - text: Softmax
+    sub: scores become odds
+  - text: Temperature
+    sub: sharpen or flatten
+  - text: Top-k
+    sub: drop the long tail
+  - text: Draw one
+    sub: weighted random pick
+  narration: At every step, the model scores every candidate word. Softmax turns those scores into odds
+    that add up to one. Temperature then sharpens or flattens the odds. Top-k throws away the unlikely
+    words. And finally, one word is drawn at random, weighted by those odds.
+- kind: code
+  file: Sampler.java
+  lines:
+  - 5
+  - 17
+  caption: Softmax with temperature
+  steps:
+  - - 5
+    - 8
+  - - 9
+    - 14
+  - - 15
+    - 17
+  narration: Here is softmax. First we find the biggest score and subtract it, so the numbers stay stable.
+    Then comes the important line. We divide each score by the temperature before we exponentiate. A small
+    temperature makes the gaps between scores huge. A big one makes them shrink. At the end, we divide
+    by the total, so the odds add up to one.
+- kind: code
+  file: Sampler.java
+  lines:
+  - 33
+  - 41
+  caption: Drawing one word
+  steps:
+  - - 33
+    - 35
+  - - 36
+    - 41
+  narration: Now the dice. We pick a random number between zero and one. Then we walk through the words,
+    adding up their odds, until the running total passes our number. Likely words own a big slice of that
+    range, so they win more often. But never every time.
+- kind: bars
+  heading: How often each word wins, out of 1000 draws
+  series:
+  - caption: Temperature 0.2
     items:
-      - "The model scores every candidate word"
-      - "Softmax turns scores into probabilities"
-      - "Temperature sharpens or flattens them"
-      - "Top-k drops the unlikely words"
-      - "One word is drawn at random"
-    narration: >
-      At every step the model gives each candidate word a raw score. Softmax turns those scores into probabilities that add up to one.
-      Temperature then controls how confident the choice is, top-k throws away the long tail, and finally one word is drawn at random.
-  - kind: code
-    file: Sampler.java
-    lines: [5, 17]
-    caption: "Softmax with temperature"
-    narration: >
-      Here is softmax. We subtract the biggest score first so the exponentials stay stable.
-      Then we divide every score by the temperature before exponentiating. A small temperature makes the gaps between scores huge. A large one makes them shrink.
-  - kind: code
-    file: Sampler.java
-    lines: [33, 41]
-    caption: "Drawing one word"
-    narration: >
-      Sampling is a loop over a running total. We pick a random number between zero and one, and walk through the words until the total passes it.
-      Likely words own a big slice of that range, so they win more often, but never every time.
-  - kind: output
-    heading: "Real output from this run"
-    narration: >
-      This is the real output of the program. At temperature point two, the word the is picked nine hundred seventy four times out of a thousand.
-      At one point five, it drops to two hundred sixty six, and the other words get a much bigger share.
-  - kind: statement
-    heading: "The failure to watch for"
-    text: "At low temperature one word wins almost every time. In a real model that becomes repetitive text."
-    narration: >
-      Notice what low temperature does. The model almost never picks anything but the top word.
-      In a real language model that shows up as repetitive text, because the same likely word keeps winning, again and again.
-  - kind: statement
-    heading: "Takeaway"
-    text: "Temperature decides how much the model gambles."
-    narration: >
-      So temperature decides how much the model gambles. Low means safe and repetitive, high means varied and sometimes wrong.
-      In the next video we look at how words become numbers in the first place, with embeddings and vector search.
+    - - the
+      - 974
+    - - a
+      - 21
+    - - cat
+      - 4
+    - - dog
+      - 1
+  - caption: Temperature 1.0
+    items:
+    - - the
+      - 385
+    - - a
+      - 227
+    - - cat
+      - 147
+    - - dog
+      - 110
+  - caption: Temperature 1.5
+    items:
+    - - the
+      - 266
+    - - a
+      - 204
+    - - cat
+      - 163
+    - - dog
+      - 137
+  max: 1000
+  narration: Now watch what temperature does. At point two, the word the wins nine hundred seventy four
+    times out of a thousand. Everything else is almost invisible. At temperature one, the still leads,
+    but a, cat and dog all get real chances. And at one point five, the drops to two hundred sixty six,
+    and the other words are fighting for it.
+- kind: output
+  heading: Real output from this run
+  narration: This is the real output of the program, so you can check my numbers. Same code, same random
+    seed, three temperatures.
+- kind: statement
+  heading: The failure to watch for
+  text: Low temperature means repeating yourself.
+  narration: Here is the catch with low temperature. The model almost never picks anything but the top
+    word. In a real model, that shows up as repetitive, boring text, because the same likely word keeps
+    winning, again and again.
+- kind: statement
+  heading: Takeaway
+  text: Temperature decides how much the model gambles.
+  narration: So temperature decides how much the model gambles. Low is safe and repetitive. High is varied,
+    and sometimes wrong. Next up, how words become numbers in the first place. Subscribe, so you do not
+    miss it.

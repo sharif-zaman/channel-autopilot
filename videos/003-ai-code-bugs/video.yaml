@@ -1,67 +1,95 @@
 id: 003-ai-code-bugs
-title: "5 Java Bugs That Slip Past Code Review (AI or Human)"
-description: |
-  AI assistants write a lot of code now, and code that looks right at a glance is exactly what slips
+title: 5 Java Bugs That Slip Past Code Review (AI or Human)
+description: 'AI assistants write a lot of code now, and code that looks right at a glance is exactly
+  what slips
+
   through review. This video runs five classic Java bugs against small tests, shows each one failing,
+
   then shows the fix passing.
 
+
   Code: see the repository linked on the channel page, folder videos/003-ai-code-bugs.
-tags: [Java, code review, AI generated code, testing, bugs, integer overflow, software engineering]
-category_id: "28"
-playlist: "Can You Trust AI-Generated Code?"
-thumbnail_text: "5 JAVA BUGS"
-thumbnail_sub: "That slip past review"
+
+  '
+tags:
+- Java
+- code review
+- AI generated code
+- testing
+- bugs
+- integer overflow
+- software engineering
+category_id: '28'
+playlist: Can You Trust AI-Generated Code?
+thumbnail_text: 5 JAVA BUGS *AI MISSES*
+thumbnail_sub: And humans too
 main_class: Bugs
 expect:
-  - "-97483648"
-  - "0.30000000000000004"
-  - "6 passed, 5 failed"
+- '-97483648'
+- '0.30000000000000004'
+- 6 passed, 5 failed
 scenes:
-  - kind: title
-    heading: "5 Java bugs that slip past code review"
-    sub: "Small tests that catch each one"
-    narration: >
-      Code that looks right at a glance is the code that slips through review, whether a person or an AI assistant wrote it.
-      In this video we run five classic Java bugs against small tests, watch each one fail, and then watch the fix pass.
-  - kind: bullets
-    heading: "The five bugs"
-    items:
-      - "Midpoint overflow"
-      - "Money in floating point"
-      - "Comparing Integers with =="
-      - "Split dropping empty fields"
-      - "The missing last page"
-    narration: >
-      The five bugs are a midpoint that overflows, money stored as a double, integers compared with double equals, a split that drops empty fields, and a pagination formula that loses the last page.
-      None of them looks wrong, which is the whole problem.
-  - kind: code
-    file: Bugs.java
-    lines: [11, 17]
-    caption: "Bugs 1 and 2: overflow and floating point"
-    narration: >
-      The first bug adds two numbers before dividing. If the sum is bigger than about two point one billion, the integer wraps around and goes negative.
-      The second stores money as a double. Computers cannot store point one or point two exactly in binary, so adding them gives a number that is very slightly off. The fix is to count cents as whole numbers.
-  - kind: code
-    file: Bugs.java
-    lines: [19, 29]
-    caption: "Bugs 3 to 5: references, split, rounding"
-    narration: >
-      The third bug compares two Integer objects with double equals. That compares references, and Java only reuses objects for small values.
-      The fourth uses split, which quietly removes empty fields at the end unless you pass a negative limit. The fifth divides items by page size, and integer division rounds down, so a partly filled last page disappears.
-  - kind: output
-    heading: "Real output from this run"
-    narration: >
-      Here is the real run. The buggy midpoint returns a negative number instead of two point zero five billion. The money sum comes out as zero point three, followed by a long tail of digits, so it does not equal zero point three.
-      Every fixed version passes. In total, six checks pass and five fail, and the five failures are exactly the five buggy versions.
-  - kind: statement
-    heading: "Why a quick test misses it"
-    text: "Integer == passes for 100 and fails for 1000. A test with small numbers says all is well."
-    narration: >
-      Look at the Integer comparison. With the number one hundred it passes, because Java reuses small Integer objects. With one thousand it fails.
-      A quick test with friendly numbers would have told you everything was fine. That is why edge cases matter more than the happy path.
-  - kind: statement
-    heading: "Takeaway"
-    text: "Ask for the edge cases, then run them."
-    narration: >
-      So when you review code, from a person or from an AI, do not just read it. Ask what the edge cases are, big numbers, empty fields, partial pages and money, and write a small test for each.
-      In the next video on this playlist we will go further, with property based tests that find edge cases for you.
+- kind: hook
+  text: Five Java bugs that *compile*, *look fine*, and *pass code review*.
+  sub: AI or human, same traps
+  pad: 0.3
+  narration: Here are five Java bugs that compile without a warning, look perfectly fine, and sail through
+    a quick code review. AI tools can write them. So can people. Let us see if you can spot them before
+    the program does.
+- kind: bullets
+  heading: The five bugs
+  items:
+  - 'Midpoint: the sum overflows'
+  - 'Money: 0.1 plus 0.2'
+  - Integer compared with ==
+  - Split drops trailing fields
+  - 'Paging: the last page vanishes'
+  narration: Bug one, the midpoint, where adding two big numbers overflows. Bug two, money in floating
+    point. Bug three, comparing Integer objects with double equals. Bug four, split quietly dropping empty
+    trailing fields. And bug five, a page count that rounds the last page away.
+- kind: code
+  file: Bugs.java
+  lines:
+  - 11
+  - 17
+  caption: Bugs one and two
+  steps:
+  - - 11
+    - 13
+  - - 15
+    - 17
+  narration: Bug one. Adding the two numbers before dividing can overflow past two billion, and you get
+    a negative midpoint. The fix is to add half the gap instead. Bug two. Point one plus point two is
+    not exactly point three in binary floating point. For money, count in cents, with whole numbers.
+- kind: code
+  file: Bugs.java
+  lines:
+  - 19
+  - 29
+  caption: Bugs three, four and five
+  steps:
+  - - 19
+    - 21
+  - - 23
+    - 25
+  - - 27
+    - 29
+  narration: Bug three. Double equals on Integer objects compares references, and Java only caches small
+    values. Use equals. Bug four. Split throws away empty strings at the end, unless you pass a negative
+    limit. And bug five. Integer division rounds down, so twenty one items in pages of ten gives two pages,
+    not three.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output. Every buggy version fails except one. Look at the line for same
+    small buggy, and keep it in mind for the next screen.
+- kind: statement
+  heading: The scary one
+  text: The Integer bug passes with 100 and fails with 1000.
+  narration: That one passing line is the scary part. Comparing two Integers works for a hundred, because
+    small values are cached. It fails for a thousand. A test with a friendly number would tell you everything
+    is fine.
+- kind: statement
+  heading: Takeaway
+  text: Test the edges, not the friendly numbers.
+  narration: So test the edges, big values, empty values, and the last item. Not just the friendly numbers.
+    Next, a way to let the computer find bugs like these for you.

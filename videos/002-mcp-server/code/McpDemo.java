@@ -52,6 +52,12 @@ public class McpDemo {
         }
     }
 
+    // A tool result: text for the model, plus a flag saying whether it is an error.
+    static String result(String id, String text, boolean isError) {
+        return ok(id, "{\"content\":[{\"type\":\"text\",\"text\":\"" + text + "\"}],"
+            + "\"isError\":" + isError + "}");
+    }
+
     static String call(String id, String line) {
         String name = find(line, "name");
         if (!"count_words".equals(name)) {
@@ -59,10 +65,10 @@ public class McpDemo {
         }
         String text = find(line, "text");
         if (text == null) {
-            return ok(id, "{\"content\":[{\"type\":\"text\",\"text\":\"Missing argument: text\"}],\"isError\":true}");
+            return result(id, "Missing argument: text", true);
         }
         int words = text.isBlank() ? 0 : text.trim().split("\\s+").length;
-        return ok(id, "{\"content\":[{\"type\":\"text\",\"text\":\"" + words + " words\"}],\"isError\":false}");
+        return result(id, words + " words", false);
     }
 
     static void send(String label, String request) {

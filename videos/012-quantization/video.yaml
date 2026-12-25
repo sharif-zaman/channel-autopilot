@@ -1,11 +1,15 @@
 id: 012-quantization
 title: LLM Quantization Explained With Java Code
-description: |-
-  Quantization stores model weights in fewer bits to save memory. This video quantizes a few thousand random weights to 8-bit integers in plain Java, then measures the memory saved and the error it adds to a dot product.
+description: 'Quantization stores model weights in fewer bits to save memory. This video quantizes a few
+  thousand random weights to 8-bit integers in plain Java, then measures the memory saved and the error
+  it adds to a dot product.
 
-  The weights are random numbers, not a real model, so the exact error is only an example. Real quantization schemes are more careful.
 
-  Code: see the repository linked on the channel page, folder videos/012-quantization.
+  The weights are random numbers, not a real model, so the exact error is only an example. Real quantization
+  schemes are more careful.
+
+
+  Code: see the repository linked on the channel page, folder videos/012-quantization.'
 tags:
 - quantization
 - int8
@@ -15,59 +19,75 @@ tags:
 - AI explained
 category_id: '28'
 playlist: 'LLM Internals in Java: Sampling, Embeddings, RAG'
-thumbnail_text: QUANTIZATION
-thumbnail_sub: Four times smaller, nearly as good
+thumbnail_text: '*4X* SMALLER MODELS'
+thumbnail_sub: Quantization in Java
 main_class: Quantize
 expect:
 - 'float32 size: 16384 bytes'
 - 'int8 size:    4096 bytes (plus one scale)'
 scenes:
-- kind: title
-  heading: Quantization, explained in Java
-  sub: Smaller models, a little less precision
-  narration: >-
-    Large language models are big mostly because of their weights, the billions of numbers inside them.
-    Quantization stores those numbers in fewer bits. Let us quantize some weights in plain Java and measure
-    what we gain and what we lose.
+- kind: hook
+  text: Store the same numbers in *four times less memory*. The trick is *rounding*, and it costs very
+    little.
+  sub: Quantization explained
+  pad: 0.3
+  narration: Store the same numbers in four times less memory. The trick is rounding, and it costs surprisingly
+    little. That is quantization, and it is why big models can run on a laptop. Let us do it in Java.
 - kind: bullets
   heading: The recipe
   items:
   - Find the largest weight
   - Divide it by 127 to get a scale
-  - Store each weight as a small integer
-  - Multiply back by the scale when you use it
-  narration: >-
-    The recipe is short. Find the largest weight. Divide it by one hundred twenty seven, which gives a
-    scale. Store each weight as a small integer, by dividing by the scale and rounding. When you need
-    the value, multiply the integer by the scale again.
+  - Store each weight as one byte
+  - Multiply by the scale to use it
+  narration: The recipe is short. Find the largest weight. Divide it by one hundred twenty seven, which
+    gives a scale. Store each weight as a single byte, by dividing by the scale and rounding. When you
+    need the value back, multiply by the scale again.
 - kind: code
   file: Quantize.java
   lines:
   - 14
   - 26
-  caption: Quantize and compare
-  narration: >-
-    Here is the core. We find the scale, then store every weight as a single byte. Then we compute the
-    same dot product twice, once with the exact weights, and once with the rounded ones, and track the
-    worst error on any single weight.
+  caption: Quantize, then compare
+  steps:
+  - - 14
+    - 16
+  - - 18
+    - 19
+  - - 21
+    - 26
+  narration: Here is the core. We find the scale. We store every weight as a single byte. Then we compute
+    the same dot product twice, once with the exact weights and once with the rounded ones, and we track
+    the worst error on any single weight.
+- kind: bars
+  heading: Memory for 4096 weights, in bytes
+  series:
+  - caption: float32 versus int8
+    items:
+    - - float32
+      - 16384
+    - - int8
+      - 4096
+  max: 16384
+  fmt: '{:,.0f}'
+  tones:
+  - warn
+  - good
+  narration: Our four thousand ninety six weights take sixteen thousand three hundred eighty four bytes
+    as floats. As bytes, they take four thousand ninety six, plus one scale. That is four times smaller.
 - kind: output
   heading: Real output from this run
-  narration: >-
-    We use four thousand ninety six random weights, so this is a demo, not a real model. As floats they
-    take sixteen thousand three hundred eighty four bytes. As bytes, they take four thousand ninety six,
-    plus one scale. That is four times smaller. The worst error on any single weight is under one thousandth.
-    And the dot product barely moves, from negative one point six one four four to negative one point
-    six zero five eight.
+  narration: And the price? The worst error on any single weight is under one thousandth. And the dot
+    product barely moves, from negative one point six one four four to negative one point six zero five
+    eight. These are random weights, not a real model, so treat the exact error as an example.
 - kind: statement
   heading: Why it matters
   text: Memory is often the limit, not compute.
-  narration: >-
-    This is why you can run big models on a laptop. Memory is often the limit, and four times less memory
-    can be the difference between fitting and not fitting. The cost is a small error, and real methods
-    work hard to keep it small, for example by using a separate scale for each small group of weights.
+  narration: This matters because memory is often the limit. Four times less memory can be the difference
+    between a model that fits and one that does not. Real methods work hard to keep the error small, for
+    example by using a separate scale for each small group of weights.
 - kind: statement
   heading: Takeaway
-  text: Quantization trades a little precision for a lot of memory.
-  narration: >-
-    So quantization trades a little precision for a lot of memory. That is the end of this set of videos
-    about the inside of language models, and the next ones go deeper.
+  text: A little precision for a lot of memory.
+  narration: So quantization trades a little precision for a lot of memory. That wraps up this first set
+    of videos. If you want more, subscribe, and tell me in the comments what to build next.

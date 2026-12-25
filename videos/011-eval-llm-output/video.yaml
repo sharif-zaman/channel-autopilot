@@ -1,11 +1,14 @@
 id: 011-eval-llm-output
 title: 'How to Evaluate LLM Output: A Tiny Eval Harness in Java'
-description: |-
-  Changing a prompt or model can fix one answer and break another. This video builds a tiny evaluation harness in Java that runs fixed test cases against two model versions and reports regressions, not just a score.
+description: 'Changing a prompt or model can fix one answer and break another. This video builds a tiny
+  evaluation harness in Java that runs fixed test cases against two model versions and reports regressions,
+  not just a score.
+
 
   The two model versions are scripted stand-ins so the numbers are repeatable.
 
-  Code: see the repository linked on the channel page, folder videos/011-eval-llm-output.
+
+  Code: see the repository linked on the channel page, folder videos/011-eval-llm-output.'
 tags:
 - LLM evaluation
 - evals
@@ -15,56 +18,78 @@ tags:
 - AI explained
 category_id: '28'
 playlist: Can You Trust AI-Generated Code?
-thumbnail_text: EVALS
-thumbnail_sub: Is the new version better?
+thumbnail_text: DID IT GET *WORSE*?
+thumbnail_sub: A tiny eval harness
 main_class: Eval
 expect:
 - 'v1: 3 of 5 passed'
 - 'v2: 3 of 5 passed'
 - 'regressions in v2: [Chemical symbol for gold?]'
 scenes:
-- kind: title
-  heading: Evaluating LLM output
-  sub: A tiny eval harness in Java
-  narration: >-
-    You change a prompt, or switch to a newer model. Is it better? Looking at a few answers by eye will
-    not tell you. You need a fixed set of test cases that you run every time. Let us build one in Java.
-- kind: bullets
-  heading: An eval in four parts
-  items:
-  - A fixed list of test cases
-  - A check for each case
-  - A score per model version
-  - A list of what got worse
-  narration: >-
-    An eval has four parts. A fixed list of test cases. A check for each one. A score for each model version.
-    And the most important part, a list of what got worse.
+- kind: hook
+  text: You changed one prompt. The score *did not move*. So nothing changed, *right*?
+  sub: Evaluating LLM output
+  pad: 0.3
+  narration: You changed one prompt. The score did not move. So nothing changed, right? Wrong. Something
+    broke, and the score hid it. Here is a tiny test harness in Java that shows you what.
+- kind: bars
+  heading: Test cases passed, out of five
+  series:
+  - caption: Looks like nothing changed
+    items:
+    - - version 1
+      - 3
+    - - version 2
+      - 3
+  max: 5
+  fmt: '{:.0f} of 5'
+  tones:
+  - ok
+  - ok
+  narration: Here are two versions of a model, run on the same five fixed questions. Version one passes
+    three. Version two also passes three. If you only look at the score, you would say nothing changed.
 - kind: code
   file: Eval.java
   lines:
   - 35
-  - 50
-  caption: Run and compare
-  narration: >-
-    Here is the runner. It sends every question to a model, and records which cases passed. In main, we
-    run two versions, and then subtract. The cases version one passed, minus the cases version two passed,
-    are the regressions.
+  - 43
+  caption: Run the cases
+  steps:
+  - - 35
+    - 36
+  - - 37
+    - 40
+  - - 41
+    - 43
+  narration: Here is the runner. It sends every question to a model, and records which cases passed. It
+    also prints how many passed.
+- kind: code
+  file: Eval.java
+  lines:
+  - 45
+  - 51
+  caption: Compare two versions
+  steps:
+  - - 45
+    - 47
+  - - 48
+    - 51
+  narration: Then in main, we run two versions and subtract. The cases version one passed, minus the cases
+    version two passed, are the regressions.
 - kind: output
   heading: Real output from this run
-  narration: >-
-    The two model versions here are scripted, so the numbers are repeatable. Version one passes three
-    of five cases. Version two also passes three of five. If you only looked at the score, you would say
-    nothing changed. But the last line shows that version two broke the question about the chemical symbol
-    for gold, which version one got right. It fixed the question about the largest planet, and broke the one about gold.
+  narration: And here is the real output. The last line is the important one. Version two broke the question
+    about the chemical symbol for gold, which version one got right. It fixed the question about the largest
+    planet, and broke the one about gold.
 - kind: statement
   heading: Why it matters
   text: The score hides the regressions.
-  narration: >-
-    That is why the list of regressions matters more than the score. A flat score can hide a real problem.
-    Keep your test cases in version control, and add a case every time something breaks in production.
+  narration: That is why the list of regressions matters more than the score. A flat score can hide a
+    real problem. Keep your test cases in version control, and add a new case every time something breaks
+    in production.
 - kind: statement
   heading: Takeaway
-  text: If you cannot measure it, you cannot change it safely.
-  narration: >-
-    So if you cannot measure the change, you cannot ship it safely. Real eval tools add fuzzy matching
-    and model graded checks, but they all start from this loop.
+  text: If you cannot measure a change, you cannot ship it safely.
+  narration: So if you cannot measure the change, you cannot ship it safely. Real eval tools add fuzzy
+    matching and model graded checks, but they all start from this loop. Next, how models get small enough
+    to run on a laptop.

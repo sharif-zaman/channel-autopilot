@@ -12,6 +12,7 @@ ACCENT = (63, 193, 201)
 WARM = (242, 184, 75)
 GREEN = (158, 206, 106)
 HILITE = (28, 58, 66)
+RED = (232, 104, 104)
 
 FONT_DIRS = ["/usr/share/fonts/truetype/dejavu/", "/usr/share/fonts/dejavu/"]
 
@@ -49,7 +50,9 @@ def wrap(draw, text, fnt, max_width):
 
 JAVA_KEYWORDS = {
     "import", "public", "class", "static", "double", "int", "void", "for", "if", "return",
-    "new", "String", "final", "private", "else", "while", "this", "long", "boolean",
+    "new", "String", "final", "private", "else", "while", "this", "long", "boolean", "record", "var",
+    "switch", "case", "yield", "float", "byte", "char", "throw", "try", "catch", "null", "true", "false",
+    "break", "continue", "extends", "implements", "interface", "throws",
 }
 TOKEN = re.compile(r'(//.*)|("[^"]*")|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)|(.)')
 
@@ -72,3 +75,8 @@ def tokens(line):
 
 def dedent(lines):
     return textwrap.dedent("\n".join(lines)).split("\n")
+
+
+def mix(a, b, f):
+    """Blend colour a toward colour b by fraction f."""
+    return tuple(int(x + (y - x) * f) for x, y in zip(a, b))

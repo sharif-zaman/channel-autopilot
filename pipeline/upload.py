@@ -80,12 +80,42 @@ if playlist_name:
         print(f"::warning::Could not add to playlist '{playlist_name}' ({e.resp.status}). "
               "The token probably lacks the youtube scope. Regenerate YT_REFRESH_TOKEN, or add it by hand in Studio.")
 
+short_id = None
+short = out / "short.mp4"
+if short.exists():
+    short_body = {
+        "snippet": {
+            "title": (s["title"] if len(s["title"]) <= 88 else s["title"][:85] + "...") + " #Shorts",
+            "description": f"Full video: https://www.youtube.com/watch?v={video_id}\n\n#Shorts #Java #AI",
+            "tags": s.get("tags", []) + ["Shorts"],
+            "categoryId": str(s.get("category_id", "28")),
+        },
+        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False},
+    }
+    req = yt.videos().insert(part="snippet,status", body=short_body,
+                             media_body=MediaFileUpload(str(short), chunksize=8 * 1024 * 1024, resumable=True))
+    resp, tries = None, 0
+    while resp is None:
+        try:
+            _, resp = req.next_chunk()
+        except HttpError as e:
+            tries += 1
+            if e.resp.status < 500 or tries > 5:
+                print(f"::warning::The Short was not uploaded ({e.resp.status}).")
+                break
+            time.sleep(2 ** tries)
+    if resp:
+        short_id = resp["id"]
+        print(f"Uploaded Short https://www.youtube.com/shorts/{short_id} (private)")
+
 done = state()
 done[vid] = {
     "youtube_id": video_id,
     "uploaded_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
     "privacy": status["privacyStatus"],
 }
+if short_id:
+    done[vid]["short_youtube_id"] = short_id
 if playlist_ok is not None:
     done[vid]["playlist"] = playlist_name
     done[vid]["playlist_added"] = playlist_ok

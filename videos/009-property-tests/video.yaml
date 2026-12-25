@@ -1,11 +1,14 @@
 id: 009-property-tests
 title: 'Property-Based Testing in Java: Find Bugs Your Tests Miss'
-description: |-
-  Example-based tests only check inputs you thought of. A property test generates many random inputs and checks a rule that must always hold, then shrinks a failure to the smallest example. This video builds a tiny property tester in plain Java and uses it to find an integer overflow bug.
+description: 'Example-based tests only check inputs you thought of. A property test generates many random
+  inputs and checks a rule that must always hold, then shrinks a failure to the smallest example. This
+  video builds a tiny property tester in plain Java and uses it to find an integer overflow bug.
+
 
   The random generator uses a fixed seed so the run is repeatable.
 
-  Code: see the repository linked on the channel page, folder videos/009-property-tests.
+
+  Code: see the repository linked on the channel page, folder videos/009-property-tests.'
 tags:
 - property based testing
 - Java
@@ -16,67 +19,86 @@ tags:
 - AI explained
 category_id: '28'
 playlist: Can You Trust AI-Generated Code?
-thumbnail_text: PROPERTY TESTS
-thumbnail_sub: Find bugs you did not think of
+thumbnail_text: THE BUG *TESTS MISS*
+thumbnail_sub: Property-based testing
 main_class: Props
 expect:
 - 'example test: pass'
 - failed on run 4
 - 'shrunk to: [1991376913, -1021814956]'
 scenes:
-- kind: title
-  heading: Property-based testing in Java
-  sub: Find the bugs your examples miss
-  narration: >-
-    AI written code often passes the example you give it. The hard part is the input nobody thought of.
-    Property based testing helps, because the computer invents the inputs. Let us build a tiny version
-    in plain Java.
-- kind: bullets
-  heading: The idea
-  items:
-  - State a rule that must always hold
-  - Generate many random inputs
-  - Check the rule for each one
-  - Shrink a failure to the smallest case
-  narration: >-
-    Instead of checking one example, you state a rule that must always be true. Then you generate many
-    random inputs and check the rule on each. When one fails, you shrink it, removing items until the
-    smallest failing case remains.
+- kind: hook
+  text: This function *passes its test*. It still has a *bug*. A computer finds it in *four tries*.
+  sub: Property-based testing in Java
+  pad: 0.3
+  narration: This function passes its example test. It still has a bug. And a computer finds that bug
+    on its fourth random try, by checking a rule instead of an example.
+- kind: flow
+  heading: Property-based testing
+  nodes:
+  - text: Random input
+    sub: invented by the computer
+  - text: Run the code
+    sub: your function
+  - text: Check the rule
+    sub: must always hold
+  - text: Shrink
+    sub: smallest failing case
+    tone: warn
+  narration: Instead of checking one example, you state a rule that must always be true. The computer
+    invents random inputs and runs your code on each. It checks the rule every time. And when the rule
+    breaks, it shrinks the input, until only the smallest failing case is left.
 - kind: code
   file: Props.java
   lines:
   - 6
+  - 14
+  caption: The code under test
+  steps:
+  - - 6
+    - 9
+  - - 10
+    - 14
+  narration: Here is a method that should sort a list and remove duplicates. It looks fine. It sorts,
+    and then keeps a number only if it is bigger than the one before it.
+- kind: code
+  file: Props.java
+  lines:
+  - 16
   - 22
-  caption: The code and its properties
-  narration: >-
-    Here is a method that should sort a list and remove duplicates. It looks fine. Below it is the property,
-    which says three things. The output has no duplicates, it contains exactly the same values as the
-    input, and it is strictly increasing.
+  caption: The rules it must obey
+  steps:
+  - - 16
+    - 17
+  - - 18
+    - 22
+  narration: And here is the property, which states three rules. The output has no duplicates. It contains
+    exactly the same values as the input. And it is strictly increasing.
 - kind: code
   file: Props.java
   lines:
   - 24
   - 36
   caption: Shrinking
-  narration: >-
-    And here is shrinking. We try removing one item at a time, and keep the smaller list whenever it still
-    fails. We repeat until nothing more can be removed.
+  steps:
+  - - 24
+    - 29
+  - - 30
+    - 36
+  narration: And here is shrinking. We try removing one item at a time. Whenever the smaller list still
+    fails, we keep it. We repeat, until nothing more can be removed.
 - kind: output
   heading: Real output from this run
-  narration: >-
-    The example test, with three, one, two, one, passes. That is why the bug survives code review. The
-    random tests fail on the fourth run, with seven numbers. After shrinking, only two numbers remain,
-    one billion nine hundred ninety one million and negative one billion twenty one million. Subtracting
-    them overflows an integer, so the method wrongly treats them as duplicates and drops one.
+  narration: The example test, with three, one, two, one, passes. That is why the bug survives code review.
+    The random tests fail on the fourth run, with seven numbers. After shrinking, only two numbers remain.
+    Subtracting them overflows an integer, so the method wrongly treats them as duplicates and drops one.
 - kind: statement
   heading: Why it matters
   text: Fixed seed in, same failure out.
-  narration: >-
-    Because the random generator uses a fixed seed, the failure is repeatable, so you can debug it. Real
-    libraries like jqwik for Java do this and more, but the core idea fits on one screen.
+  narration: Because the random generator uses a fixed seed, the failure is repeatable, so you can debug
+    it. Real libraries like jqwik for Java do this and more, but the core idea fits on one screen.
 - kind: statement
   heading: Takeaway
-  text: Do not test examples. Test rules.
-  narration: >-
-    So do not only test examples, test rules. It is one of the best ways to check code you did not write
-    yourself, whether a person or an AI wrote it.
+  text: Do not only test examples. Test rules.
+  narration: So do not only test examples. Test rules. It is one of the best ways to check code you did
+    not write yourself, whether a person or an AI wrote it.

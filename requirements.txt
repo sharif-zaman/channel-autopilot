@@ -1,6 +1,8 @@
 pillow
 pyyaml
+numpy
+soundfile
+kokoro-onnx
 google-api-python-client
 google-auth
 google-auth-oauthlib
-piper-tts

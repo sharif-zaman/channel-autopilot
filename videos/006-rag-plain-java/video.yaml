@@ -1,11 +1,15 @@
 id: 006-rag-plain-java
 title: 'RAG Explained: Build It in Plain Java'
-description: |-
-  Retrieval augmented generation means finding relevant text first, then putting it in the prompt. This video builds the whole retrieval step in plain Java, with a simple word-count stand-in for embeddings, and shows the exact prompt that would go to a model.
+description: 'Retrieval augmented generation means finding relevant text first, then putting it in the
+  prompt. This video builds the whole retrieval step in plain Java, with a simple word-count stand-in
+  for embeddings, and shows the exact prompt that would go to a model.
 
-  The retrieval here uses word counts to keep the demo small. Real systems use embeddings, as in the previous video on this playlist.
 
-  Code: see the repository linked on the channel page, folder videos/006-rag-plain-java.
+  The retrieval here uses word counts to keep the demo small. Real systems use embeddings, as in the previous
+  video on this playlist.
+
+
+  Code: see the repository linked on the channel page, folder videos/006-rag-plain-java.'
 tags:
 - RAG
 - retrieval augmented generation
@@ -15,7 +19,7 @@ tags:
 - embeddings
 category_id: '28'
 playlist: 'LLM Internals in Java: Sampling, Embeddings, RAG'
-thumbnail_text: RAG IN PLAIN JAVA
+thumbnail_text: '*RAG* IN PLAIN JAVA'
 thumbnail_sub: No framework
 main_class: Rag
 expect:
@@ -23,49 +27,53 @@ expect:
 - '- Standard shipping takes 5 business days inside the country.'
 - '- Express shipping takes 2 business days and costs extra.'
 scenes:
-- kind: title
-  heading: RAG in plain Java
-  sub: Retrieval augmented generation, step by step
-  narration: >-
-    A language model only knows what it was trained on, and it knows nothing about your own documents.
-    Retrieval augmented generation fixes that by finding the right text first and handing it to the model.
-    Let us build the retrieval part in plain Java.
-- kind: bullets
-  heading: The three steps
-  items:
-  - Split your documents into chunks
-  - Find the chunks closest to the question
-  - Put them in the prompt
-  narration: >-
-    There are only three steps. Split your documents into chunks. Find the chunks closest to the question.
-    Then paste those chunks into the prompt, so the model answers from them instead of guessing.
+- kind: hook
+  text: A language model has never read *your documents*. RAG fixes that in *three steps*.
+  sub: Retrieval augmented generation
+  pad: 0.3
+  narration: A language model has never read your documents. Retrieval augmented generation fixes that,
+    and it only takes three steps. Let us build the retrieval part in plain Java.
+- kind: flow
+  heading: RAG in four boxes
+  nodes:
+  - text: Chunks
+    sub: split your documents
+  - text: Search
+    sub: find the closest chunks
+  - text: Prompt
+    sub: paste them above the question
+  - text: Model
+    sub: answers from them
+  narration: First, split your documents into chunks. Second, search for the chunks closest to the question.
+    Third, paste those chunks into the prompt, above the question. Then the model answers from them, instead
+    of guessing.
 - kind: code
   file: Rag.java
   lines:
-  - 4
-  - 33
-  caption: Retrieve and build the prompt
-  narration: >-
-    To keep the demo small, we turn each text into a count of its words, and compare them with cosine
-    similarity. Real systems use embeddings from a model, like in the previous video. The retrieve method
-    scores every chunk against the question and keeps the top few. Then build prompt places those chunks
-    above the question, with an instruction to use only that context.
+  - 22
+  - 34
+  caption: Retrieve, then build the prompt
+  steps:
+  - - 22
+    - 27
+  - - 29
+    - 34
+  narration: For this demo I turn each chunk into a count of its words, and compare with cosine similarity,
+    like in the vector search video. Real systems use embeddings from a model. The retrieve method scores
+    every chunk against the question and keeps the top two. Then build prompt places those chunks above
+    the question, with one instruction. Use only this context.
 - kind: output
   heading: Real output from this run
-  narration: >-
-    We have five chunks about shipping, refunds and passwords, and we ask how many days shipping takes.
-    The search returns two of the five chunks, the two about shipping. Below that is the exact prompt
-    that would go to the model. The refund and password chunks never reach it, which keeps the prompt
-    short and on topic.
+  narration: We have five chunks about shipping, refunds, gift cards and passwords. We ask how many days
+    shipping takes. The search keeps two of the five chunks, the two about shipping. Below that is the
+    exact prompt that would go to the model. The refund and password chunks never reach it.
 - kind: statement
-  heading: Why it matters
+  heading: The lesson
   text: Most RAG problems are retrieval problems.
-  narration: >-
-    Here is the practical lesson. If the model gives a wrong answer, check what was retrieved before you
+  narration: Here is the practical lesson. If the answer is wrong, look at what was retrieved before you
     blame the model. If the right chunk is not in the prompt, no model can use it.
 - kind: statement
   heading: Takeaway
   text: RAG is search plus a prompt.
-  narration: >-
-    So RAG is search plus a prompt. Everything else, like chunk size and ranking, is tuning around that
-    idea. In the next video we look at how text becomes tokens in the first place.
+  narration: So RAG is search plus a prompt. Everything else, like chunk size and ranking, is tuning around
+    that idea. Next, we look at how text becomes tokens in the first place.

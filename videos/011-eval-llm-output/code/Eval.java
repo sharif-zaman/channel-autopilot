@@ -35,7 +35,8 @@ public class Eval {
     static Set<String> run(String name, Function<String, String> model) {
         Set<String> passed = new TreeSet<>();
         for (Case c : CASES) {
-            if (model.apply(c.question()).contains(c.mustContain())) passed.add(c.question());
+            String answer = model.apply(c.question());
+            if (answer.contains(c.mustContain())) passed.add(c.question());
         }
         System.out.println(name + ": " + passed.size() + " of " + CASES.size() + " passed");
         return passed;

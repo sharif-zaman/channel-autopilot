@@ -10,15 +10,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install piper-tts
-      - name: Make a sample with each voice
+      - run: pip install kokoro-onnx soundfile
+      - name: Make a sample with each male voice
         run: |
-          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US
-          for v in john norman; do
-            curl -fL -o "$v.onnx" "$base/$v/medium/en_US-$v-medium.onnx"
-            curl -fL -o "$v.onnx.json" "$base/$v/medium/en_US-$v-medium.onnx.json"
-            echo "A language model never writes a sentence in one go. It picks one word at a time, and in the next few minutes I will show you exactly how that pick works." | python -m piper -m "$v.onnx" -f "sample-$v.wav"
-          done
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -fL -o kokoro-v1.0.onnx "$base/kokoro-v1.0.onnx"
+          curl -fL -o voices-v1.0.bin "$base/voices-v1.0.bin"
+          python - <<'PY'
+          import soundfile as sf
+          from kokoro_onnx import Kokoro
+          k = Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin")
+          text = ("A language model never writes a sentence in one go. It picks one word at a time, "
+                  "and in the next few minutes I will show you exactly how that pick works.")
+          for v in ["am_michael", "am_adam", "am_eric", "am_liam", "am_onyx", "am_fenrir"]:
+              a, sr = k.create(text, voice=v, speed=1.0, lang="en-us")
+              sf.write(f"sample-{v}.wav", a, sr)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: voice-samples

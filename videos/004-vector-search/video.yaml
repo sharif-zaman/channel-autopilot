@@ -1,68 +1,117 @@
 id: 004-vector-search
-title: "Vector Search Without a Vector Database (Java)"
-description: |
-  Embeddings turn meaning into numbers, and vector search finds the closest ones. This video builds
+title: Vector Search Without a Vector Database (Java)
+description: 'Embeddings turn meaning into numbers, and vector search finds the closest ones. This video
+  builds
+
   cosine similarity and a brute-force top results search in plain Java, then times it to show why
+
   databases build indexes.
 
-  The four-number vectors in the first demo are made up to show the idea. Real embeddings come from a model.
+
+  The four-number vectors in the first demo are made up to show the idea. Real embeddings come from a
+  model.
+
 
   Code: see the repository linked on the channel page, folder videos/004-vector-search.
-tags: [embeddings, vector search, cosine similarity, Java, RAG, machine learning, AI explained]
-category_id: "28"
-playlist: "LLM Internals in Java: Sampling, Embeddings, RAG"
-thumbnail_text: "VECTOR SEARCH"
-thumbnail_sub: "No database needed"
+
+  '
+tags:
+- embeddings
+- vector search
+- cosine similarity
+- Java
+- RAG
+- machine learning
+- AI explained
+category_id: '28'
+playlist: 'LLM Internals in Java: Sampling, Embeddings, RAG'
+thumbnail_text: '*VECTOR* SEARCH'
+thumbnail_sub: No database needed
 main_class: VectorSearch
 expect:
-  - "dog    0.994"
-  - "384,000 multiply-adds"
-  - "38,400,000 multiply-adds"
+- dog    0.994
+- 384,000 multiply-adds
+- 38,400,000 multiply-adds
 scenes:
-  - kind: title
-    heading: "Vector search without a vector database"
-    sub: "Embeddings and cosine similarity in Java"
-    narration: >
-      Search used to mean matching words. Today, apps match meaning, using lists of numbers called embeddings.
-      In this video we build that search in plain Java, with no database, and then time it to see where it starts to hurt.
-  - kind: bullets
-    heading: "The idea"
+- kind: hook
+  text: How does an app know that *puppy* means *dog*, when they share *no letters*?
+  sub: Embeddings and cosine similarity
+  pad: 0.3
+  narration: How does an app know that puppy means dog, when the two words share no letters? With numbers.
+    In this video we build that search from scratch in Java, and then see why real systems need a database
+    for it.
+- kind: code
+  file: VectorSearch.java
+  lines:
+  - 6
+  - 16
+  caption: Cosine similarity
+  steps:
+  - - 6
+    - 9
+  - - 10
+    - 14
+  - - 15
+    - 16
+  narration: Text becomes a list of numbers called an embedding, and similar meanings get similar numbers.
+    To compare two embeddings, we use cosine similarity. We multiply the lists together number by number
+    and add it up. Then we divide by the length of each list. A score near one means the same direction.
+    Near zero means unrelated.
+- kind: code
+  file: VectorSearch.java
+  lines:
+  - 18
+  - 30
+  caption: Brute-force top results
+  steps:
+  - - 18
+    - 21
+  - - 22
+    - 25
+  - - 26
+    - 30
+  narration: And here is the search. We score every stored vector against the query. We sort the scores
+    from best to worst. Then we keep the top few. It is not clever, but it is correct.
+- kind: bars
+  heading: 'Similarity to the query: puppy'
+  series:
+  - caption: 'Toy vectors: animal, food, vehicle, royalty'
     items:
-      - "A model turns text into a list of numbers"
-      - "Similar meaning gives similar numbers"
-      - "Cosine similarity scores the match"
-      - "Search means scoring every stored vector"
-    narration: >
-      A model turns a piece of text into a list of numbers called an embedding. Text with similar meaning ends up with similar numbers.
-      To compare two embeddings we use cosine similarity, which scores how closely they point in the same direction. Searching then simply means scoring every stored vector against the query.
-  - kind: code
-    file: VectorSearch.java
-    lines: [6, 16]
-    caption: "Cosine similarity"
-    narration: >
-      Here is cosine similarity. We multiply the two lists together number by number and add up the results, then divide by the length of each list.
-      A score near one means the two point the same way. A score near zero means they are unrelated.
-  - kind: code
-    file: VectorSearch.java
-    lines: [18, 30]
-    caption: "Brute-force top results"
-    narration: >
-      And here is the search. We score every stored vector against the query, sort the scores from best to worst, and keep the top few.
-      It is not clever, but it is correct, and for small collections it is plenty.
-  - kind: output
-    heading: "Real output from this run"
-    narration: >
-      First, a toy example. I made up four numbers for each word, to stand for animal, food, vehicle and royalty. Searching for puppy puts dog at the top with a score of point nine nine four, then wolf, and the king is far behind.
-      Notice that puppy and dog share no letters in common order, only meaning. Real embeddings come from a model, but the search works the same way.
-      Below that, the same search over random vectors with three hundred eighty four numbers each. A thousand vectors needs about three hundred eighty four thousand multiply adds. A hundred thousand needs thirty eight point four million.
-  - kind: statement
-    heading: "Where it hurts"
-    text: "100 times more vectors means 100 times more work. Databases build indexes to avoid checking everything."
-    narration: >
-      That is the catch. A hundred times more vectors means a hundred times more work, because we check every single one. The timings on screen will differ on your machine, but the ratio of work will not.
-      Vector databases build indexes so they can skip most vectors, trading a little accuracy for a lot of speed.
-  - kind: statement
-    heading: "Takeaway"
-    text: "Embeddings turn meaning into distance."
-    narration: >
-      So embeddings turn meaning into distance, and search is just finding the nearest points. In the next video on this playlist, we use exactly this search to build retrieval augmented generation in plain Java.
+    - - dog
+      - 0.994
+    - - wolf
+      - 0.963
+    - - king
+      - 0.11
+  max: 1
+  fmt: '{:.3f}'
+  narration: First, a toy example. I made up four numbers for each word, standing for animal, food, vehicle
+    and royalty. Real embeddings come from a model, not from me. Searching for puppy puts dog on top at
+    point nine nine four, wolf close behind, and the king far away.
+- kind: bars
+  heading: Work for one search, in multiply-adds
+  series:
+  - caption: Random vectors, 384 numbers each
+    items:
+    - - 1,000 vectors
+      - 384000
+    - - 100,000 vectors
+      - 38400000
+  max: 38400000
+  narration: Now the catch. With a thousand vectors, one search takes about three hundred eighty four
+    thousand multiply adds. With a hundred thousand, it takes thirty eight point four million. A hundred
+    times more vectors, a hundred times more work, because we check every single one.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output. The timings on your machine will differ, but the amount of work
+    will not.
+- kind: statement
+  heading: Why databases exist
+  text: Vector databases build an index, so they can skip most vectors.
+  narration: That is why vector databases exist. They build an index, so they can skip most vectors and
+    still find the closest ones. They trade a little accuracy for a lot of speed.
+- kind: statement
+  heading: Takeaway
+  text: Embeddings turn meaning into distance.
+  narration: So embeddings turn meaning into distance, and search is just finding the nearest points.
+    Next, we use exactly this search to build retrieval augmented generation. Subscribe to catch it.

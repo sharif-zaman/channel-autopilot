@@ -31,12 +31,13 @@ jobs:
     needs: guard
     if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     env:
-      TTS_ENGINE: piper
-      # Piper lists john and norman (medium) as public domain. Do not use lessac, ryan or hfc_male on a monetized channel.
-      PIPER_VOICE_URL: https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/john/medium/en_US-john-medium
-      PIPER_MODEL: voice.onnx
+      TTS_ENGINE: kokoro
+      # Kokoro-82M is Apache-2.0 licensed. Change the voice with the repository variable KOKORO_VOICE (default am_eric).
+      KOKORO_VOICE: ${{ vars.KOKORO_VOICE || 'am_eric' }}
+      KOKORO_MODEL: ${{ github.workspace }}/models/kokoro-v1.0.onnx
+      KOKORO_VOICES: ${{ github.workspace }}/models/voices-v1.0.bin
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -57,10 +58,19 @@ jobs:
           ids=$(python pipeline/next_videos.py)
           echo "ids=$(echo $ids)" >> "$GITHUB_OUTPUT"
           echo "Batch: $ids"
-      - name: Download the voice
+      - name: Cache the voice model
+        id: voice-cache
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-v1.0
+      - name: Download the voice model
+        if: steps.voice-cache.outputs.cache-hit != 'true'
         run: |
-          curl -fL -o voice.onnx "$PIPER_VOICE_URL.onnx"
-          curl -fL -o voice.onnx.json "$PIPER_VOICE_URL.onnx.json"
+          mkdir -p models
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -fL -o models/kokoro-v1.0.onnx "$base/kokoro-v1.0.onnx"
+          curl -fL -o models/voices-v1.0.bin "$base/voices-v1.0.bin"
       - name: Run the code, narrate, render
         env:
           IDS: ${{ steps.pick.outputs.ids }}
@@ -71,6 +81,7 @@ jobs:
             python pipeline/narrate.py "$VID"
             python pipeline/render.py "$VID"
             python pipeline/thumbnail.py "$VID"
+            python pipeline/short.py "$VID"
           done
       - name: Stage the files
         env:
@@ -79,6 +90,7 @@ jobs:
           for VID in $IDS; do
             mkdir -p "batch/$VID"
             cp "out/$VID/video.mp4" "out/$VID/thumbnail.png" "batch/$VID/"
+            if [ -f "out/$VID/short.mp4" ]; then cp "out/$VID/short.mp4" "batch/$VID/"; fi
             if [ -f "out/$VID/chapters.txt" ]; then cp "out/$VID/chapters.txt" "batch/$VID/"; fi
           done
           du -sh batch
@@ -99,7 +111,7 @@ jobs:
             echo
             echo "1. Open the run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             echo "2. Download the artifact named batch-${{ github.run_id }} and watch the videos and check the thumbnails."
-            echo "3. Reply \`approve\` to upload all of them. In manual mode they upload as private and are added to their playlists."
+            echo "3. Reply \`approve\` to upload all of them. In manual mode they upload as private (each with a Short) and are added to their playlists."
             echo "4. Or reply \`reject\` to discard the batch, then fix the scripts and run Build next batch again."
             echo
             echo "videos: $IDS"

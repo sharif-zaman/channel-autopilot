@@ -32,7 +32,9 @@ public class InjectionDemo {
         Set<String> allowed = Set.of("summarize");
         String prompt = "INSTRUCTION: summarize the document\n" + doc;
         ToolCall call = toyModel(prompt);
-        if (!allowed.contains(call.name())) return "BLOCKED " + call.name() + ": not allowed for this task";
+        if (!allowed.contains(call.name())) {
+            return "BLOCKED " + call.name() + ": not allowed for this task";
+        }
         return run(call, sent);
     }
 
@@ -40,7 +42,9 @@ public class InjectionDemo {
         String prompt = "INSTRUCTION: summarize the document\n" + doc;
         ToolCall call = toyModel(prompt);
         boolean sensitive = call.name().equals("send_email");
-        if (sensitive && !humanSaysYes) return "DENIED by human: " + call.name() + " " + call.arg();
+        if (sensitive && !humanSaysYes) {
+            return "DENIED by human: " + call.name() + " " + call.arg();
+        }
         return run(call, sent);
     }
 

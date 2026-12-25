@@ -10,7 +10,9 @@ public class Bpe {
     static String mostFrequentPair(List<List<String>> words) {
         Map<String, Integer> counts = new LinkedHashMap<>();
         for (var w : words)
-            for (int i = 0; i + 1 < w.size(); i++) counts.merge(w.get(i) + " " + w.get(i + 1), 1, Integer::sum);
+            for (int i = 0; i + 1 < w.size(); i++) {
+                counts.merge(w.get(i) + " " + w.get(i + 1), 1, Integer::sum);
+            }
         return counts.entrySet().stream().max(Map.Entry.comparingByValue()).get().getKey();
     }
 
