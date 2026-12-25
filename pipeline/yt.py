@@ -42,9 +42,19 @@ def playlist_id(yt, title):
 
 
 def add_to_playlist(yt, title, video_id):
+    """Add a video to the named playlist. Retries, because YouTube can answer 409 for a few seconds after a playlist is created."""
+    import time
+    from googleapiclient.errors import HttpError
+
     pid = playlist_id(yt, title)
-    yt.playlistItems().insert(
-        part="snippet",
-        body={"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
-    ).execute()
-    return pid
+    body = {"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": video_id}}}
+    for attempt in range(1, 6):
+        try:
+            yt.playlistItems().insert(part="snippet", body=body).execute()
+            return pid
+        except HttpError as e:
+            if b"videoAlreadyInPlaylist" in (e.content or b""):
+                return pid
+            if e.resp.status not in (409, 500, 502, 503) or attempt == 5:
+                raise
+            time.sleep(5 * attempt)
