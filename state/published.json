@@ -2,21 +2,23 @@
   "001-token-sampling": {
     "youtube_id": "Etf5DZimxFQ",
     "uploaded_at": "2026-12-24T23:16:48+00:00",
-    "privacy": "private"
+    "privacy": "private",
+    "playlist": "LLM Internals in Java: Sampling, Embeddings, RAG",
+    "playlist_added": true
   },
   "002-mcp-server": {
     "youtube_id": "5bcdd69cWJI",
     "uploaded_at": "2026-12-25T04:04:26+00:00",
     "privacy": "private",
     "playlist": "AI Agents and MCP in Java",
-    "playlist_added": false
+    "playlist_added": true
   },
   "003-ai-code-bugs": {
     "youtube_id": "0nrRohO8Hio",
     "uploaded_at": "2026-12-25T04:04:30+00:00",
     "privacy": "private",
     "playlist": "Can You Trust AI-Generated Code?",
-    "playlist_added": false
+    "playlist_added": true
   },
   "004-vector-search": {
     "youtube_id": "GCPO68mnBNA",
