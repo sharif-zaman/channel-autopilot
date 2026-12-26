@@ -94,5 +94,101 @@
     "short_youtube_id": "FEEIm_JVQF8",
     "playlist": "LLM Internals in Java: Sampling, Embeddings, RAG",
     "playlist_added": true
+  },
+  "013-attention": {
+    "youtube_id": "0egq2UZ9xhU",
+    "uploaded_at": "2026-12-26T19:49:28+00:00",
+    "privacy": "private",
+    "short_youtube_id": "YwjaecEzSRg",
+    "playlist": "LLM Internals in Java: Sampling, Embeddings, RAG",
+    "playlist_added": true
+  },
+  "014-context-budget": {
+    "youtube_id": "xsz5sCD4o78",
+    "uploaded_at": "2026-12-26T19:49:35+00:00",
+    "privacy": "private",
+    "short_youtube_id": "H-zgiXUXYOg",
+    "playlist": "LLM Internals in Java: Sampling, Embeddings, RAG",
+    "playlist_added": true
+  },
+  "015-retry-backoff": {
+    "youtube_id": "tF-d9zuzop0",
+    "uploaded_at": "2026-12-26T19:49:42+00:00",
+    "privacy": "private",
+    "short_youtube_id": "Ohrs0kyrRrY",
+    "playlist": "AI Agents and MCP in Java",
+    "playlist_added": true
+  },
+  "016-semantic-cache": {
+    "youtube_id": "8iGdKeKbplI",
+    "uploaded_at": "2026-12-26T19:49:49+00:00",
+    "privacy": "private",
+    "short_youtube_id": "zBYIiEst5iU",
+    "playlist": "AI Agents and MCP in Java",
+    "playlist_added": true
+  },
+  "017-streaming-sse": {
+    "youtube_id": "KNeT6sHnHoE",
+    "uploaded_at": "2026-12-26T19:49:56+00:00",
+    "privacy": "private",
+    "short_youtube_id": "vvFruNhFQcc",
+    "playlist": "LLM Internals in Java: Sampling, Embeddings, RAG",
+    "playlist_added": true
+  },
+  "018-token-cost": {
+    "youtube_id": "JrEpQqX1kjU",
+    "uploaded_at": "2026-12-26T19:50:02+00:00",
+    "privacy": "private",
+    "short_youtube_id": "Wk3Nf-V26NM",
+    "playlist": "AI Agents and MCP in Java",
+    "playlist_added": true
+  },
+  "019-chunk-size": {
+    "youtube_id": "FEXRD_KvDPc",
+    "uploaded_at": "2026-12-26T19:50:15+00:00",
+    "privacy": "private",
+    "short_youtube_id": "rXOnNi4619E",
+    "playlist": "Measured: LLM Experiments in Java",
+    "playlist_added": true
+  },
+  "020-temp-vs-top-p": {
+    "youtube_id": "jkdpvi4PwRc",
+    "uploaded_at": "2026-12-26T19:50:22+00:00",
+    "privacy": "private",
+    "short_youtube_id": "3hsw4zjkOsg",
+    "playlist": "Measured: LLM Experiments in Java",
+    "playlist_added": true
+  },
+  "021-int8-vs-int4": {
+    "youtube_id": "a3G1rfSNz3U",
+    "uploaded_at": "2026-12-26T19:50:30+00:00",
+    "privacy": "private",
+    "short_youtube_id": "tsjNYaAv_ns",
+    "playlist": "LLM Internals in Java: Sampling, Embeddings, RAG",
+    "playlist_added": true
+  },
+  "022-brute-vs-lsh": {
+    "youtube_id": "dQ7yiborhDY",
+    "uploaded_at": "2026-12-26T19:50:36+00:00",
+    "privacy": "private",
+    "short_youtube_id": "XDrqPDclZfM",
+    "playlist": "Measured: LLM Experiments in Java",
+    "playlist_added": true
+  },
+  "023-greedy-vs-beam": {
+    "youtube_id": "MlDU8OA-CC0",
+    "uploaded_at": "2026-12-26T19:50:43+00:00",
+    "privacy": "private",
+    "short_youtube_id": "yjWoyow5vvQ",
+    "playlist": "LLM Internals in Java: Sampling, Embeddings, RAG",
+    "playlist_added": true
+  },
+  "024-cosine-dot-euclid": {
+    "youtube_id": "m-mP7oUUDFM",
+    "uploaded_at": "2026-12-26T19:50:50+00:00",
+    "privacy": "private",
+    "short_youtube_id": "HLE11-TCS0Q",
+    "playlist": "Measured: LLM Experiments in Java",
+    "playlist_added": true
   }
 }
