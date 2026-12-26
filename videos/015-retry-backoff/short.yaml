@@ -1,0 +1,17 @@
+title: Never Retry an AI API Like This
+expect:
+- 'total wait: 1663 ms'
+scenes:
+- kind: hook
+  text: Retry *instantly* on a 429 and you make it *worse*.
+  sub: Java demo
+  pad: 0.3
+  narration: Retry instantly on a four twenty nine, and you make it worse.
+- kind: output
+  heading: Real output
+  narration: Three failures, then success. The waits are random, under a ceiling that doubles. Total wait,
+    sixteen hundred sixty three milliseconds.
+- kind: statement
+  heading: Takeaway
+  text: Back off. Add *jitter*. Stop eventually.
+  narration: Back off. Add jitter. Stop eventually.

@@ -1,0 +1,17 @@
+title: The RAG Chunk Size Test
+expect:
+- 'size  60 step  30: 16 chunks, found  6 of 12,  60 words sent'
+scenes:
+- kind: hook
+  text: We tested *five ways* to split a document for RAG.
+  sub: Java demo
+  pad: 0.3
+  narration: We tested five ways to split a document for RAG.
+- kind: output
+  heading: Real output
+  narration: Sixty word chunks with overlap found six answers. Ninety word chunks without overlap found
+    three. A small toy test, so measure on your own documents.
+- kind: statement
+  heading: Takeaway
+  text: Do not guess a chunk size. *Measure it.*
+  narration: Do not guess a chunk size. Measure it.

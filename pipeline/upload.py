@@ -10,10 +10,12 @@ import os
 import sys
 import time
 
+import yaml
+
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
-from common import outdir, save_state, spec, state
+from common import ROOT, outdir, save_state, spec, state
 
 vid = sys.argv[1]
 s = spec(vid)
@@ -83,9 +85,11 @@ if playlist_name:
 short_id = None
 short = out / "short.mp4"
 if short.exists():
+    solo = ROOT / "videos" / vid / "short.yaml"
+    short_title = yaml.safe_load(solo.read_text())["title"] if solo.exists() else s["title"]
     short_body = {
         "snippet": {
-            "title": (s["title"] if len(s["title"]) <= 88 else s["title"][:85] + "...") + " #Shorts",
+            "title": (short_title if len(short_title) <= 88 else short_title[:85] + "...") + " #Shorts",
             "description": f"Full video: https://www.youtube.com/watch?v={video_id}\n\n#Shorts #Java #AI",
             "tags": s.get("tags", []) + ["Shorts"],
             "categoryId": str(s.get("category_id", "28")),

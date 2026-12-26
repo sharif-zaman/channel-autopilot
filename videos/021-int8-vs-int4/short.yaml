@@ -1,0 +1,17 @@
+title: 'int8 vs int4: The Error Cost'
+expect:
+- int4 groups 32  5.0 bits/weight  mean error 0.00458  dot error 0.4221
+scenes:
+- kind: hook
+  text: '8 bits to 4 bits: *18 times* more error.'
+  sub: Java demo
+  pad: 0.3
+  narration: From eight bits to four bits, about eighteen times more error.
+- kind: output
+  heading: Real output
+  narration: Groups of thirty two win most of it back, for one extra bit per weight. Random weights, so
+    check real models.
+- kind: statement
+  heading: Takeaway
+  text: Fewer bits cost accuracy. *Groups buy it back.*
+  narration: Fewer bits cost accuracy. Groups buy it back.

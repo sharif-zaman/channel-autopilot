@@ -1,0 +1,118 @@
+id: 022-brute-vs-lsh
+title: 'Vector Search: Brute Force vs LSH, Measured in Java'
+description: 'Exact vector search compares your query with every vector. LSH (locality-sensitive hashing)
+  compares with only a small group of likely matches. We built both in Java and counted comparisons and
+  accuracy on 20,000 vectors.
+
+
+  The vectors are random and every query is a noisy copy of a stored vector, so real data will behave
+  differently. We counted comparisons, not seconds.
+
+
+  Code: see the repository linked on the channel page, folder videos/022-brute-vs-lsh.'
+tags:
+- vector search
+- LSH
+- approximate nearest neighbor
+- embeddings
+- experiment
+- Java
+- AI explained
+category_id: '28'
+playlist: 'Measured: LLM Experiments in Java'
+thumbnail_text: '*BRUTE FORCE* VS *LSH*'
+thumbnail_sub: Vector search measured in Java
+main_class: LshSearch
+expect:
+- LSH compares 212 vectors per query on average
+- LSH found the exact best match for 172 of 200 queries
+scenes:
+- kind: hook
+  text: Compare against *20,000 vectors*, or just *212*? We measured what that *shortcut costs*.
+  sub: Exact vs approximate search
+  pad: 0.3
+  narration: Compare a query against twenty thousand vectors, or just two hundred twelve? We measured
+    what that shortcut costs, in plain Java.
+- kind: flow
+  heading: How LSH takes the shortcut
+  nodes:
+  - text: Random planes
+    sub: ten per table
+  - text: Hash
+    sub: which side of each plane?
+    tone: warn
+  - text: Bucket
+    sub: similar vectors tend to share one
+    tone: good
+  - text: Compare only the bucket
+    sub: across 8 tables
+    tone: good
+  narration: Here is the trick. Pick some random planes. For any vector, ask which side of each plane
+    it is on. That gives a short code, the hash. Similar vectors tend to land on the same sides, so they
+    often share a code, and a bucket. At search time, we only compare the query with the vectors in its
+    bucket. We use eight tables with different planes, to give a good match more chances.
+- kind: code
+  file: LshSearch.java
+  lines:
+  - 16
+  - 22
+  caption: 'The hash: one bit per plane'
+  steps:
+  - - 17
+    - 20
+  - - 21
+    - 21
+  narration: The hash is short. For each plane, we take the dot product with the vector. If it is positive,
+    we set one bit. Ten planes give a ten bit number. Vectors that point in similar directions get the
+    same bits most of the time.
+- kind: code
+  file: LshSearch.java
+  lines:
+  - 62
+  - 72
+  caption: Only compare the candidates
+  steps:
+  - - 62
+    - 66
+  - - 67
+    - 72
+  narration: At query time, we hash the query in every table, and collect the vectors from the matching
+    buckets. Those are the candidates. Then we compare the query to only those, and keep the best one.
+    The exact search does the same, but over all twenty thousand.
+- kind: bars
+  heading: Vectors compared per query
+  series:
+  - caption: fewer is faster
+    items:
+    - - brute force
+      - 20000
+    - - LSH
+      - 212
+  max: 20000
+  fmt: '{:,.0f}'
+  tones:
+  - bad
+  - good
+  narration: Here is the saving. Brute force compares all twenty thousand vectors for each query. LSH
+    compares two hundred twelve on average. That is about one percent.
+- kind: output
+  heading: Real output from this run
+  narration: And the real output. LSH found the exact same best match as brute force for one hundred seventy
+    two of two hundred queries. That is eighty six percent. So we compared about one percent of the vectors,
+    and missed the best answer about one time in seven.
+- kind: bullets
+  heading: What to take from this
+  items:
+  - About 1% of the work, 86% exact matches
+  - 'More tables or fewer bits: more accurate, slower'
+  - We counted comparisons, not seconds
+  - 'Random test data: tune on your own vectors'
+  narration: So what is the trade? About one percent of the work, for eighty six percent exact matches.
+    You can tune it. More tables, or fewer bits, finds more, but compares more. We counted comparisons,
+    not seconds, because hashing and memory cost time too. And the data here is random, with a planted
+    match, so tune this on your own vectors.
+- kind: statement
+  heading: Takeaway
+  text: Approximate search trades a little accuracy for a lot of work.
+  narration: So approximate search trades a little accuracy for a lot less work. Next, a different kind
+    of search, how a model picks whole sentences, greedy search against beam search.

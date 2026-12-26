@@ -1,0 +1,16 @@
+title: Why Your Chatbot Forgets
+expect:
+- kept 3 of 6 messages (43 tokens)
+scenes:
+- kind: hook
+  text: Your chatbot *forgets* the start of the chat. Here is why.
+  sub: Java demo
+  pad: 0.3
+  narration: Your chatbot forgets the start of the chat. Here is why.
+- kind: output
+  heading: Real output
+  narration: Only three of the six messages fit in the budget. The oldest three are gone.
+- kind: statement
+  heading: Takeaway
+  text: Context is a *budget*. Spend it on purpose.
+  narration: Context is a budget. Spend it on purpose.

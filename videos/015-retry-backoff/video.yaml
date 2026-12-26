@@ -1,0 +1,110 @@
+id: 015-retry-backoff
+title: Retries With Backoff and Jitter for LLM API Calls (Java)
+description: 'LLM APIs sometimes answer with rate limit errors. This video shows retries with exponential
+  backoff and full jitter in Java, using a simulated API that fails three times and then succeeds.
+
+
+  The API is simulated and the waits are only printed, not slept, so the demo runs instantly.
+
+
+  Code: see the repository linked on the channel page, folder videos/015-retry-backoff.'
+tags:
+- retry
+- exponential backoff
+- jitter
+- rate limit
+- LLM API
+- Java
+- AI explained
+category_id: '28'
+playlist: AI Agents and MCP in Java
+thumbnail_text: '*429* TOO MANY REQUESTS'
+thumbnail_sub: Backoff and jitter in Java
+main_class: Backoff
+expect:
+- answer on call 4
+- 'total wait: 1663 ms'
+scenes:
+- kind: hook
+  text: The AI API just said *429*. If you *retry instantly*, you make it *worse*.
+  sub: Retries done right
+  pad: 0.3
+  narration: The AI API just said four twenty nine, too many requests. If you retry instantly, you make
+    it worse. Here is the standard fix, in Java.
+- kind: flow
+  heading: One retry loop
+  nodes:
+  - text: Call the API
+    sub: may fail
+  - text: Failed?
+    sub: 429 or 5xx
+    tone: warn
+  - text: Wait a random time
+    sub: up to a growing ceiling
+  - text: Try again
+    sub: up to a limit
+  loop: true
+  loop_label: stop after a few attempts
+  narration: Here is the loop. Call the API. If it fails with a rate limit or a server error, wait, and
+    then try again, up to a limit. The important part is how long we wait. The ceiling doubles with each
+    failure, which is exponential backoff. And the actual wait is a random number below that ceiling,
+    which is called jitter.
+- kind: code
+  file: Backoff.java
+  lines:
+  - 18
+  - 28
+  caption: Ceiling doubles, wait is random
+  steps:
+  - - 18
+    - 21
+  - - 22
+    - 24
+  - - 25
+    - 28
+  narration: In code, the ceiling is the base, five hundred milliseconds, shifted left by the attempt
+    number, so it doubles each time, with a cap. The wait is a random fraction of that ceiling. We add
+    it up, and print it. In real code you would sleep here instead.
+- kind: bars
+  heading: Wait ceiling and actual wait, in ms
+  series:
+  - caption: ceiling
+    items:
+    - - try 1
+      - 500
+    - - try 2
+      - 1000
+    - - try 3
+      - 2000
+  - caption: actual wait
+    items:
+    - - try 1
+      - 363
+    - - try 2
+      - 683
+    - - try 3
+      - 617
+  max: 2000
+  fmt: '{:,.0f}'
+  tones:
+  - warn
+  - good
+  narration: Here are the three waits from our run. The ceilings are five hundred, one thousand, and two
+    thousand milliseconds. The actual waits are random, and always below the ceiling. Three hundred sixty
+    three, six hundred eighty three, and six hundred seventeen.
+- kind: output
+  heading: Real output from this run
+  narration: And the real output. The first three calls fail. The fourth call works, after a total wait
+    of sixteen hundred sixty three milliseconds. The API here is simulated, and we only printed the waits,
+    so this ran instantly.
+- kind: statement
+  heading: Why jitter
+  text: Without jitter, every client retries together.
+  narration: Why the randomness? Imagine a thousand clients that all failed at the same moment. Without
+    jitter, they all wait the same time, and all retry together, and the server gets hit by the same wave
+    again. Jitter spreads them out.
+- kind: statement
+  heading: Takeaway
+  text: Back off, add jitter, and stop eventually.
+  narration: So back off, add jitter, and stop eventually. If the server sends a retry after header, follow
+    it. Next, a way to avoid some calls altogether. A semantic cache.

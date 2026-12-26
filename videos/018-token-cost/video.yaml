@@ -1,0 +1,108 @@
+id: 018-token-cost
+title: Track LLM Token Costs and Set a Budget Limit in Java
+description: 'LLM APIs charge per token, and output tokens usually cost more than input tokens. This video
+  tracks the cost of each request in Java and blocks any request that would go over a budget.
+
+
+  The prices are made-up example prices, not any real model''s. Costs are counted in millionths of a dollar
+  to avoid rounding errors.
+
+
+  Code: see the repository linked on the channel page, folder videos/018-token-cost.'
+tags:
+- token cost
+- LLM pricing
+- budget
+- LLM API
+- Java
+- AI explained
+category_id: '28'
+playlist: AI Agents and MCP in Java
+thumbnail_text: STOP *OVERSPENDING* ON LLMS
+thumbnail_sub: Token cost tracker in Java
+main_class: CostTracker
+expect:
+- 'request 4: BLOCKED, would cost 40500 and only 12950 is left'
+- spent $0.0371 of $0.0500
+scenes:
+- kind: hook
+  text: One runaway loop can *burn your whole AI budget*. Here is a *short guard* that stops it.
+  sub: Token cost budget
+  pad: 0.3
+  narration: One runaway loop can burn through your whole AI budget. Here is a short guard in Java that
+    stops it.
+- kind: flow
+  heading: Check before you spend
+  nodes:
+  - text: Count tokens
+    sub: input and output
+  - text: Price them
+    sub: output costs more
+  - text: Fits the budget?
+    sub: spent plus cost
+    tone: warn
+  - text: 'Yes: run it'
+    sub: add to the total
+    tone: good
+  - text: 'No: block it'
+    sub: skip the call
+    tone: bad
+  narration: The plan has three steps. Count the tokens of the request, input and output. Price them,
+    and note that output tokens usually cost more. Then check that the cost still fits in the budget.
+    If it does, run it and add to the total. If not, block it.
+- kind: code
+  file: CostTracker.java
+  lines:
+  - 11
+  - 21
+  caption: Price it, then check the budget
+  steps:
+  - - 11
+    - 13
+  - - 14
+    - 17
+  - - 18
+    - 20
+  narration: In code, we keep money as whole numbers, in millionths of a dollar, so there are no rounding
+    errors. The cost is the input tokens times the input price, plus the output tokens times the output
+    price, divided by a million. If the total spent plus this cost goes over the budget, we print a block
+    message, and skip it. Otherwise, we add it to the total.
+- kind: bars
+  heading: Where the 50,000 budget went
+  series:
+  - caption: millionths of a dollar
+    items:
+    - - request 1
+      - 8100
+    - - request 2
+      - 24000
+    - - request 3
+      - 4950
+    - - left
+      - 12950
+  max: 50000
+  fmt: '{:,.0f}'
+  tones:
+  - warn
+  - warn
+  - warn
+  - good
+  narration: Here is where the budget went. The first three requests cost eight thousand one hundred,
+    twenty four thousand, and four thousand nine hundred fifty. That leaves twelve thousand nine hundred
+    fifty.
+- kind: output
+  heading: Real output from this run
+  narration: And the real output. Request four would cost forty thousand five hundred, and only twelve
+    thousand nine hundred fifty is left, so it is blocked. Request five is blocked too. We spent three
+    point seven one cents of a five cent budget. The prices here are made up, so check your provider's
+    real prices.
+- kind: statement
+  heading: Why it matters
+  text: Budgets turn surprises into errors.
+  narration: This matters because a budget turns a surprise bill into an error you can handle. Real systems
+    keep a budget per user, or per day, and log every call, so you can see where the money goes.
+- kind: statement
+  heading: Takeaway
+  text: Count it, price it, cap it.
+  narration: So count it, price it, and cap it. That is three more tools for your AI toolbox. Next, we
+    start running experiments, beginning with how to split documents for retrieval.

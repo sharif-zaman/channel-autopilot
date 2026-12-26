@@ -1,0 +1,17 @@
+title: Greedy Search Fails Here
+expect:
+- 'beam width 2: I can help   probability 0.360'
+scenes:
+- kind: hook
+  text: The *best next word* can give a *worse sentence*.
+  sub: Java demo
+  pad: 0.3
+  narration: The best next word can give you a worse sentence.
+- kind: output
+  heading: Real output
+  narration: Greedy picks, I will try, at point one seven. Beam search keeps two paths, and finds, I can
+    help, at point three six. Made up probabilities.
+- kind: statement
+  heading: Takeaway
+  text: Look ahead, or paint yourself into a *corner*.
+  narration: Look ahead, or paint yourself into a corner.

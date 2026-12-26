@@ -1,0 +1,114 @@
+id: 014-context-budget
+title: Your LLM Context Window Is a Budget (Java Demo)
+description: 'Every model has a limit on how much text it can read at once. This video builds a small
+  context budget in Java: reserve room for the answer, then keep as much recent chat history as fits.
+
+
+  Token counts here are a rough estimate (about 1.3 per word), not a real tokenizer.
+
+
+  Code: see the repository linked on the channel page, folder videos/014-context-budget.'
+tags:
+- context window
+- tokens
+- LLM
+- chatbot
+- Java
+- AI explained
+category_id: '28'
+playlist: 'LLM Internals in Java: Sampling, Embeddings, RAG'
+thumbnail_text: '*CONTEXT* WINDOW = BUDGET'
+thumbnail_sub: Trim chat history in Java
+main_class: ContextBudget
+expect:
+- 'history budget: 48 tokens'
+- kept 3 of 6 messages (43 tokens)
+scenes:
+- kind: hook
+  text: Your chatbot *forgets* the start of the conversation. Here is *why*, and how to choose what it
+    forgets.
+  sub: The context window
+  pad: 0.3
+  narration: Your chatbot forgets the start of the conversation. Here is why, and how to choose what it
+    forgets, in Java.
+- kind: flow
+  heading: Where the window goes
+  nodes:
+  - text: System prompt
+    sub: always included
+  - text: Answer reserve
+    sub: room for the reply
+    tone: warn
+  - text: History
+    sub: newest first
+  - text: Dropped
+    sub: oldest messages
+    tone: bad
+  narration: A model can only read so much text at once. That limit is the context window, and it is shared.
+    The system prompt takes some. You must reserve room for the answer, or it gets cut off. Whatever is
+    left is for the chat history, and we fill it from the newest message backwards. Anything that does
+    not fit is dropped.
+- kind: bullets
+  heading: Counting tokens
+  items:
+  - Models count tokens, not words
+  - A token is a piece of a word
+  - 'Here: words times 1.3, a rough guess'
+  - Real code uses the model's tokenizer
+  narration: First, we need to count. Models count tokens, which are pieces of words. In this demo we
+    guess by multiplying the word count by one point three. That is only an estimate. Real code should
+    use the tokenizer of the model it calls.
+- kind: code
+  file: ContextBudget.java
+  lines:
+  - 20
+  - 28
+  caption: Newest first, until it is full
+  steps:
+  - - 20
+    - 22
+  - - 23
+    - 25
+  - - 26
+    - 28
+  narration: Here is the core. The budget is the window, minus the answer reserve, minus the system prompt.
+    Then we walk the history from the newest message to the oldest. If the next message does not fit,
+    we stop. Otherwise we keep it, and add its cost.
+- kind: bars
+  heading: A 100 token window
+  series:
+  - caption: tokens
+    items:
+    - - system
+      - 12
+    - - answer reserve
+      - 40
+    - - history kept
+      - 43
+    - - free
+      - 5
+  max: 100
+  fmt: '{:.0f}'
+  tones:
+  - warn
+  - warn
+  - good
+  - good
+  narration: Here is how our hundred token window is spent. Twelve tokens for the system prompt, forty
+    reserved for the answer, forty three for the history we kept, and five left over.
+- kind: output
+  heading: Real output from this run
+  narration: And the output. The history budget is forty eight tokens. Of six messages, three fit, using
+    forty three tokens. The oldest one we kept is the answer about adding methods to a record. The first
+    three messages are gone, so the model no longer sees that the chat started with a question about records.
+- kind: statement
+  heading: Why it matters
+  text: What you drop changes the answer.
+  narration: This matters because what you drop changes the answer. Dropping the oldest message is the
+    simplest rule. Better rules summarize old messages, or always keep the first one. Either way, you
+    are making a choice, so make it on purpose.
+- kind: statement
+  heading: Takeaway
+  text: Treat the window as a budget.
+  narration: So treat the context window as a budget, and spend it on purpose. Next, what happens when
+    the model's API is busy and says no. Retries with backoff.

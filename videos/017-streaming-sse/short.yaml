@@ -1,0 +1,16 @@
+title: Why AI Types Word by Word
+expect:
+- 'answer: Streaming is just text'
+scenes:
+- kind: hook
+  text: Why does the AI type *word by word*?
+  sub: Java demo
+  pad: 0.3
+  narration: Why does the AI type word by word?
+- kind: output
+  heading: Real output
+  narration: Each piece arrives as a tiny text event. Join them, and you get the answer.
+- kind: statement
+  heading: Takeaway
+  text: Streaming is *just text*, in small events.
+  narration: Streaming is just text, in small events.

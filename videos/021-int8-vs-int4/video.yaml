@@ -1,0 +1,111 @@
+id: 021-int8-vs-int4
+title: 'int8 vs int4 Quantization: How Much Error Do You Pay? (Java)'
+description: 'Quantization stores model weights with fewer bits. We compared int8, int4, and int4 with
+  small groups on 4096 random weights and measured the error.
+
+
+  The weights are random numbers with a few large outliers, not weights from a real model. Real results
+  depend on the model.
+
+
+  Code: see the repository linked on the channel page, folder videos/021-int8-vs-int4.'
+tags:
+- quantization
+- int8
+- int4
+- LLM
+- experiment
+- Java
+- AI explained
+category_id: '28'
+playlist: 'LLM Internals in Java: Sampling, Embeddings, RAG'
+thumbnail_text: '*INT8* VS *INT4*'
+thumbnail_sub: How much error? Measured
+main_class: BitsCompared
+expect:
+- int8 whole      8.0 bits/weight  mean error 0.00178  dot error 0.1287
+- int4 groups 32  5.0 bits/weight  mean error 0.00458  dot error 0.4221
+scenes:
+- kind: hook
+  text: Going from *8 bits to 4 bits* made the error *eighteen times bigger*. One trick *wins most of
+    it back*.
+  sub: int8 vs int4
+  pad: 0.3
+  narration: Going from eight bits to four bits made the error about eighteen times bigger. And one trick
+    wins most of it back. We measured it in Java.
+- kind: flow
+  heading: Round-trip test
+  nodes:
+  - text: Weights
+    sub: 4096 random numbers
+  - text: Quantize
+    sub: round to few levels
+    tone: warn
+  - text: Dequantize
+    sub: scale back up
+  - text: Compare
+    sub: against the originals
+    tone: good
+  narration: The test is a round trip. We take the weights, round them to a small set of levels, which
+    is quantization. Then scale them back up, and compare with the originals. The scale is the largest
+    weight, divided by the largest level. Eight bits has a hundred twenty seven levels each side. Four
+    bits has only seven.
+- kind: code
+  file: BitsCompared.java
+  lines:
+  - 6
+  - 17
+  caption: Scale, round, scale back
+  steps:
+  - - 6
+    - 8
+  - - 9
+    - 11
+  - - 12
+    - 15
+  narration: Here is the code. For each group of weights, we find the largest absolute value. The scale
+    is that value, divided by the largest level. Then each weight is divided by the scale, rounded to
+    a whole number, and multiplied back. A group can be the whole array, or just thirty two weights.
+- kind: bullets
+  heading: The test setup
+  items:
+  - 4096 random weights, bell shaped
+  - Eight big outliers, twelve times larger
+  - 200 random inputs
+  - 'Error: typical gap in the dot product'
+  narration: The setup. Four thousand ninety six random weights, bell shaped. Every five hundred twelfth
+    weight is made twelve times larger, so there are eight outliers, like real models often have. Then
+    two hundred random inputs. The error we report is the typical gap between the exact dot product and
+    the quantized one.
+- kind: bars
+  heading: Typical error in the dot product
+  series:
+  - caption: lower is better
+    items:
+    - - int8 whole
+      - 0.13
+    - - int4 whole
+      - 2.36
+    - - int4 groups of 32
+      - 0.42
+  max: 2.5
+  fmt: '{:.2f}'
+  tones:
+  - good
+  - bad
+  - warn
+  narration: Here are the results. Int eight has a typical error of point one three. Int four, over the
+    whole array, is two point three six. That is about eighteen times worse. But int four with groups
+    of thirty two is point four two, about five and a half times better than the whole array version.
+- kind: output
+  heading: Real output from this run
+  narration: And the real output, with the memory cost on each line. Int eight uses eight bits per weight.
+    Int four uses four. The grouped version uses five, because each group of thirty two weights also stores
+    a thirty two bit scale. Real systems often use smaller scales, so it costs less. The outliers are
+    why the whole array version suffers. One big weight sets the scale for everyone.
+- kind: statement
+  heading: Takeaway
+  text: Fewer bits cost accuracy. Groups buy some back.
+  narration: So fewer bits cost accuracy, and groups buy some of it back for a little extra memory. The
+    weights here are random, so check any real model on real tasks. Next, we compare two ways of searching
+    vectors, exact search and a fast approximate one.

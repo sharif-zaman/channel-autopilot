@@ -1,0 +1,17 @@
+title: Cosine vs Dot vs Euclidean
+expect:
+- 'all length 1    : cosine/dot 10.0, cosine/euclid 10.0, dot/euclid 10.0 (of 10)'
+scenes:
+- kind: hook
+  text: Three similarity scores. They *disagree*. Unless you *normalize*.
+  sub: Java demo
+  pad: 0.3
+  narration: Three similarity scores. They disagree. Unless you normalize.
+- kind: output
+  heading: Real output
+  narration: With different lengths, the top ten lists barely overlap. Make every vector length one, and
+    all three agree, ten out of ten. Random vectors, so check your embedding model.
+- kind: statement
+  heading: Takeaway
+  text: Normalize, and the argument *goes away*.
+  narration: Normalize, and the argument goes away.

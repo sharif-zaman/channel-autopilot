@@ -1,0 +1,17 @@
+title: Temperature vs Top-p, Measured
+expect:
+- temp 1.0, top-p 0.9 top word 42.2%  distinct  5  odd picks  0.0%
+scenes:
+- kind: hook
+  text: Temperature or top-p. Which one *stops the weird words*?
+  sub: Java demo
+  pad: 0.3
+  narration: Temperature or top p. Which one stops the weird words?
+- kind: output
+  heading: Real output
+  narration: Temperature one with top p point nine never picked an odd word. Made up scores, ten thousand
+    picks each.
+- kind: statement
+  heading: Takeaway
+  text: Temperature *spreads*. Top-p *trims*.
+  narration: Temperature spreads. Top p trims.

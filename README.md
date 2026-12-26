@@ -89,3 +89,10 @@ You need Java 21, ffmpeg and the DejaVu fonts. The video appears in `out/001-tok
 - Burned-in captions, quiet music and sound effects.
 - A vertical Short (hook, output, takeaway) uploaded as private next to the video.
 - `PROGRESS.md` tracks the build status. `tools/gen_scripts.py` wrote the first scene lists. Edit `videos/*/video.yaml` directly now.
+
+## Standalone Shorts
+
+Besides the Short cut from each video, a video can have its own Short script: `videos/<id>/short.yaml`
+(see `tools/examples/short.yaml.example`). It has a `title` and a few `scenes` (hook, output, statement, code),
+inherits `main_class` and `expect` from `video.yaml`, and is rendered by the same engine. The build uses it instead
+of the cut-down Short and uploads it private with the title from `short.yaml`.

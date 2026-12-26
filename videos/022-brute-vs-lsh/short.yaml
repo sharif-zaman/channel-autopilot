@@ -1,0 +1,17 @@
+title: Search 1 Percent of the Vectors
+expect:
+- LSH found the exact best match for 172 of 200 queries
+scenes:
+- kind: hook
+  text: Search *1 percent* of the vectors. Still find *86 percent* of best matches.
+  sub: Java demo
+  pad: 0.3
+  narration: Search one percent of the vectors, and still find eighty six percent of the best matches.
+- kind: output
+  heading: Real output
+  narration: LSH compared about two hundred twelve of twenty thousand vectors, and found the exact best
+    match for one hundred seventy two of two hundred queries. Random test data.
+- kind: statement
+  heading: Takeaway
+  text: A *little accuracy* buys a lot less work.
+  narration: A little accuracy buys a lot less work.

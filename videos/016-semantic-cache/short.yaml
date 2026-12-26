@@ -1,0 +1,17 @@
+title: 5 Questions, 2 Model Calls
+expect:
+- 'model calls: 2 of 5'
+scenes:
+- kind: hook
+  text: Five questions. *Two* model calls.
+  sub: Java demo
+  pad: 0.3
+  narration: Five questions. Two model calls.
+- kind: output
+  heading: Real output
+  narration: The cache answered three of them for free. This toy counts words. Real embeddings also catch
+    paraphrases.
+- kind: statement
+  heading: Takeaway
+  text: Same question, same answer, *no new bill*.
+  narration: Same question, same answer, no new bill.

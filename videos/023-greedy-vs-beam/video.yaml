@@ -1,0 +1,108 @@
+id: 023-greedy-vs-beam
+title: 'Greedy vs Beam Search: Why the Best Next Word Is Not Enough (Java)'
+description: 'Picking the most likely next word at every step does not always give the most likely sentence.
+  This video shows greedy search failing and beam search fixing it, on a tiny hand-made word table in
+  Java.
+
+
+  The probabilities are invented to show the idea, not taken from a real model.
+
+
+  Code: see the repository linked on the channel page, folder videos/023-greedy-vs-beam.'
+tags:
+- beam search
+- greedy decoding
+- LLM
+- decoding
+- Java
+- AI explained
+category_id: '28'
+playlist: 'LLM Internals in Java: Sampling, Embeddings, RAG'
+thumbnail_text: '*GREEDY* FAILS HERE'
+thumbnail_sub: Beam search in Java
+main_class: BeamSearch
+expect:
+- 'beam width 1: I will try   probability 0.170'
+- 'beam width 2: I can help   probability 0.360'
+scenes:
+- kind: hook
+  text: Always picking the *best next word* gives you a *worse sentence*. Here is the proof, in *Java*.
+  sub: Greedy vs beam search
+  pad: 0.3
+  narration: Always picking the best next word can give you a worse sentence. Here is a small proof, in
+    Java.
+- kind: flow
+  heading: A tiny word table
+  nodes:
+  - text: I
+    sub: start
+  - text: will 0.5
+    sub: then try 0.34, go 0.33, see 0.33
+    tone: warn
+  - text: can 0.4
+    sub: then help 0.9
+    tone: good
+  - text: may 0.1
+    sub: then help 0.6
+  narration: Here is a tiny made-up language model. After the word I, the next word is will with probability
+    point five, can with point four, or may with point one. After will, the options are almost evenly
+    split. After can, the word help has probability point nine. So which two word continuation is the
+    most likely overall?
+- kind: code
+  file: BeamSearch.java
+  lines:
+  - 16
+  - 26
+  caption: Keep the best few paths
+  steps:
+  - - 16
+    - 17
+  - - 18
+    - 22
+  - - 25
+    - 26
+  narration: Beam search keeps several paths at once. The number is the beam width. At each step, every
+    path in the beam is extended by every possible next word, and the score is the sum of log probabilities.
+    Then we sort, and keep only the best few. With a width of one, this is greedy search.
+- kind: bars
+  heading: Probability of the sentence found
+  series:
+  - caption: higher is better
+    items:
+    - - width 1 (greedy)
+      - 0.17
+    - - width 2
+      - 0.36
+    - - width 3
+      - 0.36
+  max: 0.4
+  fmt: '{:.3f}'
+  tones:
+  - bad
+  - good
+  - good
+  narration: Greedy search picks will, because point five beats point four. Then the best of three nearly
+    equal words, try, at point three four. The sentence has probability point one seven. Beam search with
+    width two also keeps can, which leads to help at point nine. That sentence has probability point three
+    six, more than double.
+- kind: output
+  heading: Real output from this run
+  narration: And the real output. Width one gives, I will try, at point one seven oh. Width two gives,
+    I can help, at point three six oh. And width three finds the same. A wider beam cost more work, since
+    we track more paths, but here a width of two was enough.
+- kind: bullets
+  heading: What to take from this
+  items:
+  - Best word at each step is not best sentence
+  - Beam search tracks several paths
+  - Cost grows with the width
+  - Real chat models often sample instead
+  narration: So the best word at each step does not always make the best sentence. Beam search tracks
+    several paths at once, and the cost grows with the width. As far as I know, beam search is common
+    in tasks like translation, while chat models more often sample, which is what we measured last time.
+    The table here is made up, so the point is the idea.
+- kind: statement
+  heading: Takeaway
+  text: Look ahead, or you can paint yourself into a corner.
+  narration: So greedy search can paint itself into a corner, and beam search looks ahead. Next, the last
+    experiment in this series. Three ways to compare vectors, and whether they agree.

@@ -1,0 +1,108 @@
+id: 016-semantic-cache
+title: 'Semantic Cache for LLM Answers: Skip Repeat API Calls (Java)'
+description: 'A semantic cache reuses an earlier answer when a new question means nearly the same thing.
+  This video builds one in Java: turn each question into a vector, compare with cosine similarity, and
+  only call the model on a miss.
+
+
+  The vectors here are simple word counts, not real embeddings, so it only matches questions that share
+  words. Real embeddings also match paraphrases.
+
+
+  Code: see the repository linked on the channel page, folder videos/016-semantic-cache.'
+tags:
+- semantic cache
+- LLM cost
+- cosine similarity
+- embeddings
+- Java
+- AI explained
+category_id: '28'
+playlist: AI Agents and MCP in Java
+thumbnail_text: '*CACHE* YOUR LLM ANSWERS'
+thumbnail_sub: Semantic cache in Java
+main_class: SemanticCache
+expect:
+- HIT  0.87  Reverse a Java string please
+- 'model calls: 2 of 5'
+scenes:
+- kind: hook
+  text: Five questions. *Two* model calls. The other *three* answers were *free*.
+  sub: Semantic cache
+  pad: 0.3
+  narration: Five questions came in. Only two of them needed the model. The other three answers were free.
+    Here is how a semantic cache does that, in Java.
+- kind: flow
+  heading: Check the cache first
+  nodes:
+  - text: New question
+    sub: turn it into a vector
+  - text: Compare
+    sub: cosine similarity to saved ones
+  - text: Close enough?
+    sub: above a threshold
+    tone: warn
+  - text: 'Hit: reuse'
+    sub: no model call
+    tone: good
+  - text: 'Miss: ask model'
+    sub: then save the answer
+    tone: bad
+  narration: Here is the idea. A new question comes in. We turn it into a vector, and compare it to the
+    questions we saved before, using cosine similarity. If one is close enough, above a threshold, we
+    reuse its answer, and skip the model. If not, we call the model, and save the new answer for next
+    time.
+- kind: code
+  file: SemanticCache.java
+  lines:
+  - 16
+  - 24
+  caption: Cosine similarity
+  steps:
+  - - 16
+    - 17
+  - - 18
+    - 20
+  - - 21
+    - 23
+  narration: Cosine similarity first. We add up the products of matching words to get the dot product.
+    Then we measure the length of each vector. And dividing one by the other gives a number from zero
+    to one. One means the same direction, so the same words.
+- kind: code
+  file: SemanticCache.java
+  lines:
+  - 38
+  - 51
+  caption: Best match above the threshold
+  steps:
+  - - 38
+    - 40
+  - - 41
+    - 44
+  - - 45
+    - 51
+  narration: Now the lookup. We turn the question into a vector. We find the saved question with the highest
+    similarity. If it is at least point eight, that is a hit, and we print it. Otherwise it is a miss.
+    We count a model call, and save this question with its new answer.
+- kind: output
+  heading: Real output from this run
+  narration: And the real output. The first question is a miss, because the cache is empty. The same question
+    in different words is a hit, with a similarity of one. What is a Java record is a miss, since it shares
+    only one word. Reverse a Java string, please, is a hit at point eight seven. And the last one is a
+    hit. Two model calls for five questions.
+- kind: bullets
+  heading: What this toy cannot do
+  items:
+  - It counts words, not meaning
+  - A paraphrase with new words would miss
+  - Real embeddings catch those
+  - Pick the threshold with real data
+  narration: Now the honest part. This toy counts words, not meaning. A question that says the same thing
+    with different words would be a miss. Real embeddings fix that, because similar meanings get similar
+    vectors. And the threshold matters. Too low, and you return the wrong answer. Too high, and you never
+    hit. Test it on your own questions.
+- kind: statement
+  heading: Takeaway
+  text: Same question, same answer, no new bill.
+  narration: So a semantic cache means the same question gets the same answer, without a new bill. Next,
+    how streaming works, so that answers appear word by word.

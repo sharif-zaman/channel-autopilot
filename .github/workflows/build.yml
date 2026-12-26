@@ -82,6 +82,11 @@ jobs:
             python pipeline/render.py "$VID"
             python pipeline/thumbnail.py "$VID"
             python pipeline/short.py "$VID"
+            if [ -f "videos/$VID/short.yaml" ]; then
+              python pipeline/narrate.py "$VID~short"
+              python pipeline/render.py "$VID~short"
+              python pipeline/short_solo.py "$VID"
+            fi
           done
       - name: Stage the files
         env:

@@ -12,3 +12,15 @@ order:
   - 010-structured-output
   - 011-eval-llm-output
   - 012-quantization
+  - 013-attention
+  - 014-context-budget
+  - 015-retry-backoff
+  - 016-semantic-cache
+  - 017-streaming-sse
+  - 018-token-cost
+  - 019-chunk-size
+  - 020-temp-vs-top-p
+  - 021-int8-vs-int4
+  - 022-brute-vs-lsh
+  - 023-greedy-vs-beam
+  - 024-cosine-dot-euclid

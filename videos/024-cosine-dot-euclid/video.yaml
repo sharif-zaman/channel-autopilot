@@ -1,0 +1,121 @@
+id: 024-cosine-dot-euclid
+title: 'Cosine vs Dot Product vs Euclidean Distance: Do They Rank the Same? (Java)'
+description: 'Vector search can score matches with cosine similarity, dot product, or Euclidean distance.
+  We compared the top-10 results of all three on random vectors in Java, with and without equal vector
+  lengths.
+
+
+  The vectors are random, not from a real embedding model. Check what your own embedding model recommends.
+
+
+  Code: see the repository linked on the channel page, folder videos/024-cosine-dot-euclid.'
+tags:
+- cosine similarity
+- dot product
+- euclidean distance
+- embeddings
+- vector search
+- Java
+- AI explained
+category_id: '28'
+playlist: 'Measured: LLM Experiments in Java'
+thumbnail_text: '*COSINE* VS *DOT* VS *EUCLID*'
+thumbnail_sub: Do they rank the same?
+main_class: Metrics
+expect:
+- 'different lengths: cosine/dot 1.8, cosine/euclid 3.3, dot/euclid 0.1 (of 10)'
+- 'all length 1    : cosine/dot 10.0, cosine/euclid 10.0, dot/euclid 10.0 (of 10)'
+scenes:
+- kind: hook
+  text: Three ways to score a match. On the *same data* they agree on *almost nothing*. Unless you do
+    *one thing*.
+  sub: Which similarity?
+  pad: 0.3
+  narration: Three ways to score a match. On the same data, they agree on almost nothing. Unless you do
+    one thing first. We measured it in Java.
+- kind: flow
+  heading: Three scores for the same pair
+  nodes:
+  - text: Cosine
+    sub: angle only, ignores length
+  - text: Dot product
+    sub: angle times lengths
+    tone: warn
+  - text: Euclidean
+    sub: straight line distance
+    tone: warn
+  narration: Here are the three. Cosine similarity looks only at the angle between two vectors, and ignores
+    their length. The dot product multiplies the angle and the lengths, so long vectors score higher.
+    And Euclidean distance is the straight line distance between the two points, so it depends on both
+    angle and length.
+- kind: code
+  file: Metrics.java
+  lines:
+  - 12
+  - 20
+  caption: Three scores, one loop
+  steps:
+  - - 13
+    - 14
+  - - 15
+    - 19
+  narration: In code, we need the dot product, and the squared length of each vector. The dot score is
+    the dot product. Cosine divides it by both lengths. And for Euclidean, the squared distance is the
+    sum of the two squared lengths, minus two times the dot product. We use the negative, so higher is
+    better for all three.
+- kind: code
+  file: Metrics.java
+  lines:
+  - 47
+  - 52
+  caption: Compare the top ten lists
+  steps:
+  - - 48
+    - 50
+  - - 51
+    - 51
+  narration: The test. For each query, we take the top ten results under each score, and count how many
+    results two scores share. Out of ten. We do this for a hundred queries over two thousand vectors,
+    and average.
+- kind: bars
+  heading: Shared top-10 results, different lengths
+  series:
+  - caption: average overlap, out of 10
+    items:
+    - - cosine and dot
+      - 1.8
+    - - cosine and Euclidean
+      - 3.3
+    - - dot and Euclidean
+      - 0.1
+  max: 10
+  fmt: '{:.1f}'
+  tones:
+  - bad
+  - warn
+  - bad
+  narration: With vectors of different lengths, the lists barely agree. Cosine and dot share one point
+    eight results of ten. Cosine and Euclidean share three point three. And dot and Euclidean share one
+    tenth of a result. They are asking different questions.
+- kind: output
+  heading: Real output from this run
+  narration: And the real output. On the second line, we made every vector the same length, one. Now all
+    three scores agree on all ten results, every time. That is not luck. When lengths are equal, the squared
+    Euclidean distance is two minus two times the cosine, and the dot product equals the cosine. So the
+    order is the same.
+- kind: bullets
+  heading: What to take from this
+  items:
+  - 'Different lengths: the scores disagree'
+  - 'All length 1: all three give the same order'
+  - 'Normalize, then use dot product: it is the fastest'
+  - Check which one your embedding model expects
+  narration: So what should you do? If your vectors have different lengths, the scores disagree, so pick
+    on purpose. If you normalize every vector to length one, all three give the same order, and you can
+    use the dot product, which is the cheapest. And check the documentation of your embedding model, because
+    it says which one it was built for. Our vectors are random, so this shows the maths, not a real model.
+- kind: statement
+  heading: Takeaway
+  text: Normalize, and the argument goes away.
+  narration: So normalize your vectors, and the argument goes away. That finishes the measured series
+    for this batch. Thanks for watching, and see you in the next video.

@@ -1,0 +1,127 @@
+id: 019-chunk-size
+title: 'RAG Chunk Size Experiment: What Size Finds the Answer? (Java)'
+description: 'We measured how chunk size changes whether a RAG retriever finds the right answer. A small
+  test document with twelve services, twelve questions, and five chunking settings, all in plain Java.
+
+
+  This is a toy: the retriever counts words instead of using real embeddings, and the document is synthetic,
+  so the exact numbers will differ on your data. The method is the point.
+
+
+  Code: see the repository linked on the channel page, folder videos/019-chunk-size.'
+tags:
+- RAG
+- chunk size
+- chunking
+- retrieval
+- experiment
+- Java
+- AI explained
+category_id: '28'
+playlist: 'Measured: LLM Experiments in Java'
+thumbnail_text: '*CHUNK SIZE* TESTED'
+thumbnail_sub: RAG experiment in Java
+main_class: ChunkSize
+expect:
+- 'size 250 step 250:  2 chunks, found  7 of 12, 250 words sent'
+- 'size  60 step  30: 16 chunks, found  6 of 12,  60 words sent'
+scenes:
+- kind: hook
+  text: Split your documents the *wrong way* and the answer *disappears*. We *measured* five ways.
+  sub: RAG chunk size
+  pad: 0.3
+  narration: Split your documents the wrong way, and the answer disappears. We measured five ways of splitting,
+    in plain Java.
+- kind: flow
+  heading: The experiment
+  nodes:
+  - text: Document
+    sub: twelve services, one fact each
+  - text: Split into chunks
+    sub: five settings
+  - text: Ask 12 questions
+    sub: best chunk per question
+    tone: warn
+  - text: Count
+    sub: answer inside the chunk?
+    tone: good
+  narration: Here is the experiment. One document describes twelve services, and each has a retry limit.
+    We split it into chunks five different ways. Then we ask twelve questions, one per service. For each
+    question we take the best matching chunk, and count how often the right answer is inside it.
+- kind: code
+  file: ChunkSize.java
+  lines:
+  - 44
+  - 48
+  caption: Cut the words into chunks
+  steps:
+  - - 44
+    - 45
+  - - 46
+    - 47
+  narration: The splitting is simple. We walk along the words. Each chunk takes a number of words, called
+    the size. And the step says how far we move before the next chunk. If the step is smaller than the
+    size, chunks overlap.
+- kind: code
+  file: ChunkSize.java
+  lines:
+  - 50
+  - 62
+  caption: Retrieve, then check the answer
+  steps:
+  - - 50
+    - 53
+  - - 54
+    - 57
+  - - 58
+    - 61
+  narration: For each question, we score every chunk and keep the best one. We also add up how many words
+    that chunk holds, since that is what we would send to the model. Then we check one thing. Does the
+    chunk contain the full right answer sentence?
+- kind: bars
+  heading: Answers found, out of 12
+  series:
+  - caption: questions answered
+    items:
+    - - 10 words
+      - 2
+    - - 30 words
+      - 4
+    - - 90 words
+      - 3
+    - - 250 words
+      - 7
+    - - 60, overlap
+      - 6
+  max: 12
+  fmt: '{:.0f}'
+  tones:
+  - bad
+  - warn
+  - warn
+  - good
+  - good
+  narration: Here are the results. Ten word chunks found two answers out of twelve. Thirty words found
+    four. Ninety words found three. Two hundred fifty words found seven. And sixty word chunks with overlap
+    found six.
+- kind: output
+  heading: Real output from this run
+  narration: And the real output. Look at the last two lines. Two hundred fifty word chunks found seven
+    answers, but sent two hundred fifty words with every question. Sixty word chunks with overlap found
+    six, and sent only sixty words. That is a much better deal.
+- kind: bullets
+  heading: What to take from this
+  items:
+  - Tiny chunks lose the context
+  - Huge chunks cost more and dilute
+  - 'Overlap helped: 6 found at 60 words vs 3 at 90'
+  - 'Small test, noisy: measure on your own documents'
+  narration: So what did we learn? Tiny chunks lose the context, like which service a number belongs to.
+    Huge chunks work better here, but cost more, and in real documents they can dilute the match. Overlap
+    helped a lot. And one caution. This is a small test with a word counting retriever, so the numbers
+    are noisy. Measure on your own documents.
+- kind: statement
+  heading: Takeaway
+  text: Do not guess a chunk size. Measure it.
+  narration: So do not guess a chunk size. Measure it, with questions you know the answers to. Next, we
+    measure what temperature and top p really do to a model's word choices.

@@ -1,0 +1,16 @@
+title: Stop AI Overspending in Java
+expect:
+- 'request 4: BLOCKED, would cost 40500 and only 12950 is left'
+scenes:
+- kind: hook
+  text: A runaway loop can *burn your AI budget*.
+  sub: Java demo
+  pad: 0.3
+  narration: A runaway loop can burn through your whole AI budget.
+- kind: output
+  heading: Real output
+  narration: Request four would go over the budget, so it is blocked. The prices here are made up.
+- kind: statement
+  heading: Takeaway
+  text: Count it. Price it. *Cap it.*
+  narration: Count it. Price it. Cap it.

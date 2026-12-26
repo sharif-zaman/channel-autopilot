@@ -1,0 +1,118 @@
+id: 013-attention
+title: Attention From Scratch in Java (What Makes LLMs Work)
+description: 'Attention is how a language model decides which earlier words matter for the word it is
+  working on. This video computes attention for three words in plain Java: scores, softmax, and a weighted
+  mix.
+
+
+  The vectors are small hand-made numbers, not learned by a real model, so only the method is real.
+
+
+  Code: see the repository linked on the channel page, folder videos/013-attention.'
+tags:
+- attention
+- transformer
+- LLM
+- softmax
+- Java
+- AI explained
+category_id: '28'
+playlist: 'LLM Internals in Java: Sampling, Embeddings, RAG'
+thumbnail_text: '*ATTENTION* IN 40 LINES'
+thumbnail_sub: Built from scratch in Java
+main_class: Attention
+expect:
+- cat  score 1.04  weight 0.56
+- 'output: [0.56, 0.26]'
+scenes:
+- kind: hook
+  text: This is the one idea behind *every modern LLM*. We can build it in *forty lines* of Java.
+  sub: Attention from scratch
+  pad: 0.3
+  narration: This is the one idea behind every modern language model, and we can build it in about forty
+    lines of Java. It is called attention.
+- kind: flow
+  heading: Attention for one word
+  nodes:
+  - text: Query
+    sub: what am I looking for?
+  - text: Keys
+    sub: what does each word offer?
+  - text: Scores
+    sub: query dot key
+  - text: Softmax
+    sub: scores become weights
+  - text: Mix values
+    sub: weighted sum
+  narration: Here is the idea. The word we are working on makes a query, like a question. Every earlier
+    word has a key, which says what it offers. We score each key against the query. Softmax turns the
+    scores into weights that add up to one. And the output is a mix of the words' values, using those
+    weights.
+- kind: code
+  file: Attention.java
+  lines:
+  - 10
+  - 20
+  caption: 'Softmax: scores to weights'
+  steps:
+  - - 10
+    - 13
+  - - 14
+    - 17
+  - - 18
+    - 19
+  narration: Softmax first. We subtract the largest score so the exponentials stay small and safe. Then
+    we take the exponential of each score. And finally we divide by the total, so everything adds up to
+    one.
+- kind: code
+  file: Attention.java
+  lines:
+  - 26
+  - 37
+  caption: Score, softmax, mix
+  steps:
+  - - 26
+    - 26
+  - - 28
+    - 32
+  - - 34
+    - 37
+  narration: Now the main part. The query is a small list of numbers. For each word, the score is the
+    dot product of the query and that word's key, divided by the square root of the vector size, which
+    keeps the numbers from growing. Softmax turns scores into weights. Then the output is each word's
+    value, multiplied by its weight, and added up.
+- kind: bars
+  heading: How much attention each word gets
+  series:
+  - caption: weights, add up to 1
+    items:
+    - - the
+      - 0.21
+    - - cat
+      - 0.56
+    - - sat
+      - 0.23
+  max: 1
+  fmt: '{:.2f}'
+  tones:
+  - warn
+  - good
+  - warn
+  narration: Here are the weights. The word cat gets fifty six percent of the attention, because its key
+    matches the query best. The other two words share the rest.
+- kind: output
+  heading: Real output from this run
+  narration: And here is the real output. Cat scored one point oh four, and got a weight of point five
+    six. The mixed output is point five six, point two six, which is mostly the value of cat. The numbers
+    here were made by hand, so a real model learns them instead. But the method is exactly this.
+- kind: statement
+  heading: Why it matters
+  text: Each word looks back and picks what matters.
+  narration: So attention lets each word look back at the other words and pick what matters. A real model
+    does this for every word, with many sets of queries, keys and values at once, and stacks it many layers
+    deep.
+- kind: statement
+  heading: Takeaway
+  text: Scores, softmax, weighted mix.
+  narration: That is attention. Scores, softmax, weighted mix. Next, we look at something that limits
+    all of this, the context window, and how to treat it as a budget.

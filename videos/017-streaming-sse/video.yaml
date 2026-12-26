@@ -1,0 +1,91 @@
+id: 017-streaming-sse
+title: 'How LLM Streaming Works: Server-Sent Events in Java'
+description: 'Chat apps show an answer word by word because the API streams it as server-sent events.
+  This video parses a simulated stream in Java, including the tricky part: network chunks do not line
+  up with events.
+
+
+  The stream is a hard-coded string, not a real API call.
+
+
+  Code: see the repository linked on the channel page, folder videos/017-streaming-sse.'
+tags:
+- streaming
+- server-sent events
+- SSE
+- LLM API
+- Java
+- AI explained
+category_id: '28'
+playlist: 'LLM Internals in Java: Sampling, Embeddings, RAG'
+thumbnail_text: '*STREAMING* IS JUST TEXT'
+thumbnail_sub: Server-sent events in Java
+main_class: Streaming
+expect:
+- 'answer: Streaming is just text'
+- 'network chunks: 8, events: 6'
+scenes:
+- kind: hook
+  text: Why does the AI answer *word by word*? Because the reply is *a stream of tiny text events*.
+  sub: LLM streaming
+  pad: 0.3
+  narration: Why does the AI type its answer word by word? Because the reply arrives as a stream of tiny
+    text events. Let us parse one in Java.
+- kind: flow
+  heading: What the server sends
+  nodes:
+  - text: 'data: {token}'
+    sub: one event per piece
+  - text: Blank line
+    sub: ends the event
+  - text: 'data: {token}'
+    sub: next event
+  - text: 'data: [DONE]'
+    sub: the end marker
+    tone: good
+  narration: The format is called server-sent events. It is plain text. Each event is a line that starts
+    with data, then a blank line. The data holds one small piece of the answer. And a special data line,
+    DONE, says the stream has ended.
+- kind: code
+  file: Streaming.java
+  lines:
+  - 16
+  - 25
+  caption: Read chunks into a buffer
+  steps:
+  - - 18
+    - 20
+  - - 21
+    - 25
+  narration: Here is the catch. The network does not deliver one event at a time. It delivers chunks,
+    and a chunk can end in the middle of an event. So we append each chunk to a buffer. Then, while the
+    buffer holds a blank line, we cut off one complete event, and handle it.
+- kind: code
+  file: Streaming.java
+  lines:
+  - 26
+  - 32
+  caption: Pull out the token
+  steps:
+  - - 26
+    - 27
+  - - 28
+    - 31
+  narration: To handle an event, if it is the DONE marker, we skip it. Otherwise, a regular expression
+    finds the token field. We add it to the answer, and print it. In a chat app, this is the moment the
+    word appears on the screen.
+- kind: output
+  heading: Real output from this run
+  narration: And the real output. Five tokens arrive, one by one. Together they spell, streaming is just
+    text. The stream came in eight network chunks, but held six events. They did not line up, and the
+    buffer handled it.
+- kind: statement
+  heading: Why it matters
+  text: Users see the first words in a moment.
+  narration: Why stream at all? Because the total time to finish an answer does not change, but the user
+    sees the first words almost at once. That makes the app feel much faster.
+- kind: statement
+  heading: Takeaway
+  text: Buffer the chunks, split on blank lines.
+  narration: So buffer the chunks, and split on blank lines. The same idea works for any streaming API.
+    Next, how to keep your bill under control. A token cost tracker.

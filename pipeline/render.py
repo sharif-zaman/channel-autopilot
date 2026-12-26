@@ -14,7 +14,7 @@ import soundfile as sf
 from PIL import Image, ImageDraw
 
 import audio
-from common import ROOT, config, duration, outdir, spec
+from common import ROOT, config, duration, outdir, spec, split_id
 from theme import (ACCENT, BG, GREEN, HILITE, MUTED, PANEL, RED, TEXT, WARM, dedent, mix, mono,
                    sans, tokens, wrap)
 
@@ -29,7 +29,7 @@ frames = out / "frames"
 frames.mkdir(exist_ok=True)
 for old in frames.glob("*.png"):
     old.unlink()
-run_text = (out / "run.txt").read_text().splitlines()
+run_text = (outdir(split_id(vid)[0]) / "run.txt").read_text().splitlines()
 TONES = {"ok": ACCENT, "warn": WARM, "bad": RED, "good": GREEN}
 
 
@@ -165,7 +165,7 @@ def sc_bullets(sc, secs, sents):
 
 
 def sc_code(sc, secs, sents):
-    src = (ROOT / "videos" / vid / "code" / sc["file"]).read_text().splitlines()
+    src = (ROOT / "videos" / split_id(vid)[0] / "code" / sc["file"]).read_text().splitlines()
     a, b = sc["lines"]
     lines = dedent(src[a - 1:b])
     steps = sc.get("steps")

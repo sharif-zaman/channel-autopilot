@@ -1,0 +1,128 @@
+id: 020-temp-vs-top-p
+title: 'Temperature vs Top-p: What Each One Really Does (Measured in Java)'
+description: 'Temperature and top-p both change how an LLM picks the next word. We ran ten thousand picks
+  for five settings on one fixed set of scores and counted what happened.
+
+
+  The ten words and their scores are made up, not from a real model, so this shows how the two settings
+  behave, not how any real model answers.
+
+
+  Code: see the repository linked on the channel page, folder videos/020-temp-vs-top-p.'
+tags:
+- temperature
+- top-p
+- sampling
+- LLM
+- experiment
+- Java
+- AI explained
+category_id: '28'
+playlist: 'Measured: LLM Experiments in Java'
+thumbnail_text: '*TEMPERATURE* VS *TOP-P*'
+thumbnail_sub: Measured in Java
+main_class: Sampling
+expect:
+- temp 2.0           top word 24.4%  distinct 10  odd picks 21.1%
+- temp 1.0, top-p 0.9 top word 42.2%  distinct  5  odd picks  0.0%
+scenes:
+- kind: hook
+  text: Same scores. Five settings. *Ten thousand picks* each. Which one *stops the weird words*?
+  sub: Temperature vs top-p
+  pad: 0.3
+  narration: Same scores, five settings, ten thousand picks each. Which one stops the weird words? We
+    measured it in Java.
+- kind: flow
+  heading: Two different knobs
+  nodes:
+  - text: Scores
+    sub: one per word
+  - text: Temperature
+    sub: reshapes the odds
+    tone: warn
+  - text: Top-p
+    sub: cuts the unlikely tail
+    tone: bad
+  - text: Pick
+    sub: randomly from what is left
+    tone: good
+  narration: Both settings change how the next word is picked, but in different ways. Temperature reshapes
+    the odds. A low temperature makes the likely words even more likely. A high temperature flattens them.
+    Top p works differently. It keeps only the most likely words, until their odds add up to p, and throws
+    the rest away.
+- kind: code
+  file: Sampling.java
+  lines:
+  - 10
+  - 15
+  caption: 'Temperature: divide the scores'
+  steps:
+  - - 10
+    - 13
+  - - 14
+    - 14
+  narration: In code, temperature divides every score before the exponential. Small temperature, bigger
+    gaps between scores. Large temperature, smaller gaps. Then we divide by the sum, so the odds add up
+    to one.
+- kind: code
+  file: Sampling.java
+  lines:
+  - 24
+  - 31
+  caption: 'Top-p: keep the top until p'
+  steps:
+  - - 24
+    - 28
+  - - 30
+    - 31
+  narration: For top p, we go through the words from most likely to least likely. We keep each one, and
+    add up their odds. As soon as the total reaches p, we stop. Everything else stays at zero. Then we
+    scale the kept odds so they add up to one.
+- kind: bars
+  heading: 'Odd picks: sixth most likely word or lower'
+  series:
+  - caption: percent of 10,000 picks
+    items:
+    - - temp 0.5
+      - 0.7
+    - - temp 1.0
+      - 7.2
+    - - temp 2.0
+      - 21.1
+    - - 2.0 + top-p
+      - 13.6
+    - - 1.0 + top-p
+      - 0.0
+  max: 25
+  fmt: '{:.1f}%'
+  tones:
+  - good
+  - warn
+  - bad
+  - warn
+  - good
+  narration: We counted odd picks, meaning picks of the sixth most likely word or lower. At temperature
+    point five, that is under one percent. At one, seven percent. At two, twenty one percent. Add top
+    p point nine to temperature two, and it drops to thirteen point six. And top p point nine at temperature
+    one gives zero.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output. Look at the last two lines. Temperature two with top p still picks
+    odd words thirteen point six percent of the time, because top p kept seven words. Temperature one
+    with top p kept only five words, and never picked an odd one. The top word was chosen forty two percent
+    of the time.
+- kind: bullets
+  heading: What to take from this
+  items:
+  - Temperature changes the odds of every word
+  - Top-p removes the unlikely tail
+  - Together they interact
+  - 'Made-up scores: the pattern is the lesson'
+  narration: So what do these do? Temperature changes the odds of every word. Top p removes the unlikely
+    tail. And together they interact. A high temperature makes the tail bigger, so top p has to keep more
+    words. Remember, the scores are made up, so the pattern is the lesson, not the exact numbers.
+- kind: statement
+  heading: Takeaway
+  text: Temperature spreads. Top-p trims.
+  narration: Temperature spreads the odds. Top p trims the tail. Next, we measure what you give up when
+    you shrink a model from eight bits to four.

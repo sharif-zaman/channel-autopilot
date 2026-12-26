@@ -1,0 +1,17 @@
+title: This Hidden Line Hijacked an AI Agent
+expect:
+- 'naive:     SENT email to attacker@example.invalid'
+- 'allowlist: BLOCKED send_email'
+scenes:
+- kind: hook
+  text: One hidden line made this agent *email an attacker*.
+  sub: Java demo, 20 seconds
+  pad: 0.3
+  narration: One hidden line in a document made this agent email an attacker.
+- kind: output
+  heading: What the agent did
+  narration: Naive agent, sent. With a tool allowlist, blocked. The model never got a vote.
+- kind: statement
+  heading: The rule
+  text: Don't trust the *model* to refuse. Limit what its tools can do.
+  narration: Do not rely on the model to refuse. Limit what its tools can do.

@@ -1,0 +1,17 @@
+title: Attention in 40 Lines of Java
+expect:
+- cat  score 1.04  weight 0.56
+scenes:
+- kind: hook
+  text: The idea behind *every LLM*, in one screen of Java.
+  sub: Java demo
+  pad: 0.3
+  narration: The idea behind every modern language model, in one screen of Java.
+- kind: output
+  heading: Real output
+  narration: The word cat gets fifty six percent of the attention. Scores, softmax, weighted mix. That
+    is the whole method.
+- kind: statement
+  heading: Takeaway
+  text: Attention is a *weighted mix* of earlier words.
+  narration: Attention is a weighted mix of earlier words.
