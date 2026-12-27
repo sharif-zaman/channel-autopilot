@@ -286,5 +286,101 @@
     "short_youtube_id": "Y47FG0vNDCk",
     "playlist": "AI Agents and MCP in Java",
     "playlist_added": true
+  },
+  "037-matrix-multiply": {
+    "youtube_id": "EW3zSm28IRg",
+    "uploaded_at": "2026-12-27T21:42:39+00:00",
+    "privacy": "private",
+    "short_youtube_id": "7FxTwNf6gJQ",
+    "playlist": "Mini LLM in Java",
+    "playlist_added": true
+  },
+  "038-gradient-descent": {
+    "youtube_id": "mOYEFXMtaU4",
+    "uploaded_at": "2026-12-27T21:42:45+00:00",
+    "privacy": "private",
+    "short_youtube_id": "OsIxPjpUepc",
+    "playlist": "Mini LLM in Java",
+    "playlist_added": true
+  },
+  "039-cross-entropy": {
+    "youtube_id": "Hb2xSE8b1ko",
+    "uploaded_at": "2026-12-27T21:42:52+00:00",
+    "privacy": "private",
+    "short_youtube_id": "Krqk0bWBwbI",
+    "playlist": "Mini LLM in Java",
+    "playlist_added": true
+  },
+  "040-training-loop": {
+    "youtube_id": "yW7w-4yP6Ho",
+    "uploaded_at": "2026-12-27T21:43:01+00:00",
+    "privacy": "private",
+    "short_youtube_id": "iwYQrCWTjkg",
+    "playlist": "Mini LLM in Java",
+    "playlist_added": true
+  },
+  "041-embedding-layer": {
+    "youtube_id": "3BzG_0R0at8",
+    "uploaded_at": "2026-12-27T21:43:10+00:00",
+    "privacy": "private",
+    "short_youtube_id": "1w_Dk9S0t1A",
+    "playlist": "Mini LLM in Java",
+    "playlist_added": true
+  },
+  "042-positional-encoding": {
+    "youtube_id": "fV7o9jZkDw8",
+    "uploaded_at": "2026-12-27T21:43:17+00:00",
+    "privacy": "private",
+    "short_youtube_id": "jXUmU-H-9fI",
+    "playlist": "Mini LLM in Java",
+    "playlist_added": true
+  },
+  "043-transformer-block": {
+    "youtube_id": "snIt_N_YtOY",
+    "uploaded_at": "2026-12-27T21:43:24+00:00",
+    "privacy": "private",
+    "short_youtube_id": "jZHxmKz3sWE",
+    "playlist": "Mini LLM in Java",
+    "playlist_added": true
+  },
+  "044-kv-cache": {
+    "youtube_id": "y9Hu3YESK7U",
+    "uploaded_at": "2026-12-27T21:43:31+00:00",
+    "privacy": "private",
+    "short_youtube_id": "SHMJpCn50B4",
+    "playlist": "Mini LLM in Java",
+    "playlist_added": true
+  },
+  "045-sampling-loop": {
+    "youtube_id": "0gAQ6gjO5To",
+    "uploaded_at": "2026-12-27T21:43:37+00:00",
+    "privacy": "private",
+    "short_youtube_id": "UmIlzZisJbs",
+    "playlist": "Mini LLM in Java",
+    "playlist_added": true
+  },
+  "046-perplexity": {
+    "youtube_id": "wH-M4kfsoS8",
+    "uploaded_at": "2026-12-27T21:43:44+00:00",
+    "privacy": "private",
+    "short_youtube_id": "i56tABFRgOU",
+    "playlist": "Mini LLM in Java",
+    "playlist_added": true
+  },
+  "047-save-load-weights": {
+    "youtube_id": "cnMZVkU3edc",
+    "uploaded_at": "2026-12-27T21:43:51+00:00",
+    "privacy": "private",
+    "short_youtube_id": "Fr-t-61pBOw",
+    "playlist": "Mini LLM in Java",
+    "playlist_added": true
+  },
+  "048-mini-llm-end-to-end": {
+    "youtube_id": "xTbkYJ53iPg",
+    "uploaded_at": "2026-12-27T21:43:58+00:00",
+    "privacy": "private",
+    "short_youtube_id": "m4-uqjAuTLE",
+    "playlist": "Mini LLM in Java",
+    "playlist_added": true
   }
 }
