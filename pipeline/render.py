@@ -206,6 +206,8 @@ def sc_code(sc, secs, sents):
 
 def sc_output(sc, secs, sents):
     lines = run_text
+    if sc.get("only"):  # optional: show only output lines containing one of these strings
+        lines = [x for x in run_text if any(k in x for k in sc["only"])] or run_text
     fnt, size = fit_mono(len(lines) + 2, max(len(x) for x in lines) + 3, W - 96 * 2 - 80, CONTENT_BOTTOM - 150 - 70)
     step_h = int(size * 1.5)
     expect = s.get("expect", [])

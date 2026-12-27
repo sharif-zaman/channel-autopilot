@@ -1,0 +1,121 @@
+id: 030-word-vectors
+title: 'Word Vectors Explained: From One-Hot to Embeddings (Java Demo)'
+description: 'Computers once treated every word as a separate symbol, so car and automobile were completely
+  unrelated. This video shows how counting neighbouring words gives similar words similar vectors, in
+  plain Java.
+
+
+  This is a simple counting method on a tiny made-up text, not word2vec. word2vec (Mikolov, Chen, Corrado
+  and Dean, Google, January 2013) learns vectors with a neural network, and the paper reports learning
+  from a 1.6 billion word data set in less than a day: https://arxiv.org/abs/1301.3781
+
+
+  Code: see the repository linked on the channel page, folder videos/030-word-vectors.'
+tags:
+- word vectors
+- embeddings
+- word2vec
+- cosine similarity
+- history of AI
+- Java
+- How we got here
+category_id: '28'
+playlist: How We Got Here
+thumbnail_text: '*CAR* = *AUTOMOBILE*?'
+thumbnail_sub: Word vectors in Java
+main_class: WordVectors
+expect:
+- car        automobile context 1.00, one-hot 0.00
+- car        dog        context 0.80, one-hot 0.00
+scenes:
+- kind: hook
+  text: To a computer, *car* and *automobile* were *completely unrelated*. Counting neighbours fixes that.
+  sub: 'How we got here: word vectors'
+  pad: 0.3
+  narration: To a computer, car and automobile were completely unrelated. Counting neighbours fixes that.
+    Here it is in Java.
+- kind: bullets
+  heading: 'The old way: one-hot'
+  items:
+  - Each word gets its own slot
+  - car = slot 5, automobile = slot 9
+  - 'Cosine similarity of any two words: 0'
+  - No way to say car is like automobile
+  narration: The old way is called one hot. Every word gets its own slot in a long list of zeros, with
+    a single one. Car is slot five, automobile is slot nine. The cosine similarity of any two different
+    words is exactly zero. So the computer has no way to say that car is like automobile.
+- kind: flow
+  heading: Context vectors
+  nodes:
+  - text: Sentences
+    sub: twelve short ones
+  - text: Window of 2
+    sub: words near each word
+  - text: Count neighbours
+    sub: one row per word
+  - text: Cosine
+    sub: compare two rows
+    tone: good
+  narration: Here is a better idea, an old one in linguistics. Words that appear in similar contexts have
+    similar meanings. So for each word, we look at the two words on each side, and count its neighbours.
+    That list of counts is the word's vector. Then we compare two words with cosine similarity, the same
+    measure we used in the semantic cache video.
+- kind: code
+  file: WordVectors.java
+  lines:
+  - 24
+  - 34
+  caption: Count the neighbours
+  steps:
+  - - 25
+    - 26
+  - - 27
+    - 31
+  narration: In code, we go through each sentence, and each word in it. For every word within two positions,
+    on either side, we add one to that neighbour's count, in this word's row. When we are done, every
+    word has a row of counts.
+- kind: bars
+  heading: Cosine similarity of context vectors
+  series:
+  - caption: 1 means identical contexts
+    items:
+    - - car and automobile
+      - 1.0
+    - - dog and cat
+      - 0.87
+    - - car and dog
+      - 0.8
+    - - car and repair
+      - 0.2
+  max: 1
+  fmt: '{:.2f}'
+  tones:
+  - good
+  - good
+  - warn
+  - bad
+  narration: Here are the results. Car and automobile score one point zero zero, because they appear in
+    the same contexts. Dog and cat score point eight seven. But car and dog score point eight, which is
+    too high. And car and repair, point two.
+- kind: output
+  heading: Real output from this run
+  narration: And the real output, with one hot for comparison. Car and automobile are one point zero zero
+    with context vectors, and zero with one hot. That is the improvement. But car and dog at point eight
+    zero shows the weakness. In a tiny text, common words like the, has, and new dominate the counts,
+    so unrelated words look similar.
+- kind: bullets
+  heading: From counting to word2vec
+  items:
+  - 'Our method: counts on 12 sentences'
+  - 'word2vec: a small neural network learns the vectors'
+  - Google researchers, January 2013
+  - Paper reports 1.6 billion words in under a day
+  narration: So how did this grow up? In January twenty thirteen, researchers at Google, Tomas Mikolov
+    and colleagues, published word two vec. It learns word vectors with a small neural network, instead
+    of counting. Their paper reports learning from a one point six billion word data set in less than
+    a day. Our version is only a sketch of the idea, on twelve sentences.
+- kind: statement
+  heading: Takeaway
+  text: Similar contexts, similar meaning.
+  narration: So words that live in similar contexts get similar vectors. That is the seed of embeddings.
+    Next, how models learned to remember a whole sentence, and why attention was needed.

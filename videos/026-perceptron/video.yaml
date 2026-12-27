@@ -1,0 +1,112 @@
+id: 026-perceptron
+title: 'The Perceptron (1958): The First Learning Machine, in Java'
+description: 'In 1958 Frank Rosenblatt''s perceptron made newspaper headlines as a machine that learns.
+  This video rebuilds a single perceptron in Java, trains it on AND and OR, and shows why it can never
+  learn XOR.
+
+
+  Sources: Cornell Chronicle, on Rosenblatt and the July 1958 demonstration (IBM 704, Office of Naval
+  Research): https://news.cornell.edu/node/313946 . Book: M. Minsky and S. Papert, Perceptrons, 1969.
+  How much that book changed the field is still debated.
+
+
+  Code: see the repository linked on the channel page, folder videos/026-perceptron.'
+tags:
+- perceptron
+- Rosenblatt
+- neural network
+- XOR
+- history of AI
+- Java
+- How we got here
+category_id: '28'
+playlist: How We Got Here
+thumbnail_text: THE *1958* LEARNING MACHINE
+thumbnail_sub: Perceptron in Java
+main_class: Perceptron
+expect:
+- 'AND: all 4 right after 5 epochs'
+- 'XOR: never all 4 right in 1000 epochs (best 2 of 4)'
+scenes:
+- kind: hook
+  text: In *1958*, the New York Times said a Navy device *learns by doing*. Here is its core idea in *Java*.
+  sub: 'How we got here: the perceptron'
+  pad: 0.3
+  narration: In nineteen fifty eight, the New York Times said a Navy device learns by doing. Here is the
+    core idea of that machine, in Java.
+- kind: bullets
+  heading: The 1958 perceptron
+  items:
+  - Frank Rosenblatt, Cornell Aeronautical Laboratory
+  - Shown in July 1958, US Office of Naval Research
+  - The demo ran on an IBM 704 computer
+  - After 50 trials, it told left-marked cards from right-marked
+  narration: The perceptron was the work of Frank Rosenblatt, a psychologist and engineer at the Cornell
+    Aeronautical Laboratory in Buffalo. In July nineteen fifty eight, the US Office of Naval Research
+    showed it. The first demonstration was a program on an IBM seven oh four computer, fed with punch
+    cards. After fifty trials, it had learned to tell cards marked on the left from cards marked on the
+    right.
+- kind: flow
+  heading: One perceptron
+  nodes:
+  - text: Inputs
+    sub: x1 and x2
+  - text: Weights
+    sub: one per input
+  - text: Add up
+    sub: plus a bias
+  - text: Above zero?
+    sub: step function
+    tone: warn
+  - text: Output
+    sub: 1 or 0
+    tone: good
+  narration: Here is a perceptron. It takes inputs, multiplies each by a weight, and adds them up, along
+    with a bias. If the total is above zero, it answers one. Otherwise it answers zero. That is all. Learning
+    means finding good weights.
+- kind: code
+  file: Perceptron.java
+  lines:
+  - 4
+  - 6
+  caption: The guess
+  steps:
+  - - 5
+    - 5
+  narration: In code, the guess is a single line. Weight one times input one, plus weight two times input
+    two, plus the bias. If it is above zero, the answer is one.
+- kind: code
+  file: Perceptron.java
+  lines:
+  - 12
+  - 17
+  caption: The learning rule
+  steps:
+  - - 13
+    - 13
+  - - 14
+    - 16
+  narration: The learning rule is just as short. The error is the right answer, minus the guess. Then
+    each weight moves by the error, times its input. And the bias moves by the error. If the guess was
+    right, nothing changes.
+- kind: output
+  heading: Real output from this run
+  narration: And the real result. AND is learned after five passes over the data. OR, after three. But
+    XOR never works. In a thousand passes, it never got all four answers right. The best it ever managed
+    was two of four.
+- kind: bullets
+  heading: Why XOR breaks it
+  items:
+  - One perceptron draws one straight line
+  - 'AND and OR: a line splits the 1s from the 0s'
+  - 'XOR: the 1s sit on opposite corners'
+  - No single line can separate them
+  narration: Why does XOR fail? A single perceptron draws one straight line through the inputs. For AND
+    and OR, one line can split the ones from the zeros. For XOR, the ones are on opposite corners, and
+    no single line works. In nineteen sixty nine, Minsky and Papert published a book, Perceptrons, that
+    analyzed limits like this. How much it changed the field is still debated by historians.
+- kind: statement
+  heading: Takeaway
+  text: One neuron, one line. XOR needs more.
+  narration: So one neuron means one line, and XOR needs more than that. Next, how adding a hidden layer,
+    and a method called backpropagation, solved it.

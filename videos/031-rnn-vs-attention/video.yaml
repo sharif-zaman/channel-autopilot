@@ -1,0 +1,121 @@
+id: 031-rnn-vs-attention
+title: 'Why Attention Replaced RNN Memory: A Toy Demo in Java'
+description: 'Older translation models squeezed a whole sentence into one fixed-size vector. In 2014 Bahdanau,
+  Cho and Bengio let the decoder look back at the source words instead, and in 2017 the Transformer used
+  attention alone. This video shows the difference with a toy in Java: a fading memory versus a direct
+  look-back.
+
+
+  The toy is a cartoon: random vectors, a fixed fading rate, and a look-back that already points at word
+  1. Real attention learns what to look for, and gated RNNs such as LSTMs remember longer than ours.
+
+
+  Sources: Bahdanau, Cho, Bengio, Neural Machine Translation by Jointly Learning to Align and Translate,
+  arXiv 1409.0473 (September 2014): https://arxiv.org/abs/1409.0473 . Vaswani et al., Attention Is All
+  You Need, arXiv 1706.03762 (June 2017): https://arxiv.org/abs/1706.03762
+
+
+  Code: see the repository linked on the channel page, folder videos/031-rnn-vs-attention.'
+tags:
+- attention
+- RNN
+- transformer
+- history of AI
+- Bahdanau
+- Java
+- How we got here
+category_id: '28'
+playlist: How We Got Here
+thumbnail_text: RNN *FORGETS*. ATTENTION *LOOKS BACK*
+thumbnail_sub: A toy demo in Java
+main_class: MemoryDemo
+expect:
+- ' 3 words: memory  0.57, look-back 0.99 (similarity to word 1)'
+- '12 words: memory -0.21, look-back 0.99 (similarity to word 1)'
+scenes:
+- kind: hook
+  text: Old models squeezed a whole sentence into *one small memory*. Attention let them *look back*.
+  sub: 'How we got here: attention'
+  pad: 0.3
+  narration: Old translation models squeezed a whole sentence into one small memory. Attention let them
+    look back at every word. Here is a toy of that difference, in Java.
+- kind: bullets
+  heading: Two papers
+  items:
+  - 'Sep 2014: Bahdanau, Cho, Bengio'
+  - A fixed-length vector is a bottleneck
+  - 'Fix: soft-search the source words'
+  - 'Jun 2017: Transformer, based solely on attention'
+  narration: Here is the history, from the papers themselves. In September twenty fourteen, Dzmitry Bahdanau,
+    Kyunghyun Cho and Yoshua Bengio wrote that encoding a sentence in a fixed length vector is a bottleneck.
+    Their fix was to let the model automatically soft search the source words that matter for each word
+    it writes. In June twenty seventeen, Vaswani and colleagues proposed the Transformer, based solely
+    on attention. They reported twenty eight point four BLEU on English to German translation, and forty
+    one point eight on English to French.
+- kind: flow
+  heading: Two ways to remember
+  nodes:
+  - text: Old way
+    sub: one memory, updated word by word
+  - text: Problem
+    sub: old words get mixed away
+    tone: bad
+  - text: Fix
+    sub: look back at every word
+    tone: warn
+  - text: Attention
+    sub: weighted mix, as in video 13
+    tone: good
+  narration: Here are the two ideas. A compressed memory keeps one state, and updates it with every new
+    word. Each update mixes the old state with the new word, so old words fade. Look back works differently.
+    At the end, it scores every earlier word against what it is looking for, and mixes the words using
+    those scores. That is attention, the same idea as video thirteen.
+- kind: code
+  file: MemoryDemo.java
+  lines:
+  - 26
+  - 34
+  caption: 'Compressed memory: it fades'
+  steps:
+  - - 28
+    - 31
+  narration: The compressed memory is one list of numbers. For every word, the new state is point seven
+    times the old state, plus point three times the new word. So after each word, the older words count
+    a little less.
+- kind: code
+  file: MemoryDemo.java
+  lines:
+  - 37
+  - 48
+  caption: Look back at every word
+  steps:
+  - - 39
+    - 42
+  - - 44
+    - 47
+  narration: The look back scores every word against the query, with a dot product, and turns the scores
+    into weights. Then it mixes all the words using those weights. No word fades, because every word is
+    still there to be looked at.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output. We measure how similar the result is to word one. With three words,
+    the fading memory still keeps point five seven. At twelve words, it is minus point two one, which
+    means nothing useful is left of word one. The look back keeps point nine nine at every length up to
+    twenty four words, and point nine eight at forty eight.
+- kind: bullets
+  heading: How honest is this toy?
+  items:
+  - Our query already points at word 1
+  - Real attention learns its queries
+  - LSTM-style gates make RNNs remember longer
+  - Random vectors, fixed fading rate
+  narration: Now the honesty check. This is a cartoon. Our look back already knows to look for word one,
+    while real attention learns what to look for. Real recurrent networks also have gates, as in the LSTM,
+    which let them remember much longer than our simple fading. And the words are random vectors. What
+    the toy does show is the shape of the problem. A single compressed memory loses old words, while a
+    look back keeps direct access to all of them.
+- kind: statement
+  heading: Takeaway
+  text: 'Next: how Java itself changed.'
+  narration: That is why attention won. Next, a short break from AI history, with the history of Java
+    itself, from classes with boilerplate to records and pattern matching.

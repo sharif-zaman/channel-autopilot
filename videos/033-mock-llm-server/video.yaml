@@ -1,0 +1,101 @@
+id: 033-mock-llm-server
+title: 'Test Your AI App Without an API Key: A Mock LLM Server in Java'
+description: 'You can test code that calls an LLM API without an API key, without paying, and without
+  waiting. This video builds a tiny mock server with the JDK''s built-in HTTP server, and tests a client
+  against it, including a 429 rate limit error that is retried.
+
+
+  The mock only checks your app''s logic. It says nothing about the quality of a real model, and real
+  APIs return richer JSON than our one-line reply.
+
+
+  Code: see the repository linked on the channel page, folder videos/033-mock-llm-server.'
+tags:
+- mock server
+- testing
+- LLM API
+- HttpServer
+- HttpClient
+- Java
+- AI explained
+category_id: '28'
+playlist: AI Agents and MCP in Java
+thumbnail_text: TEST AI *WITHOUT AN API KEY*
+thumbnail_sub: Mock LLM server in Java
+main_class: MockLlm
+expect:
+- attempt 1 -> HTTP 429
+- mock server saw 2 requests
+scenes:
+- kind: hook
+  text: Test your AI app *without an API key*, *without paying*, and *without waiting*.
+  sub: Mock LLM server
+  pad: 0.3
+  narration: You can test your AI app without an API key, without paying, and without waiting. Here is
+    how, in Java.
+- kind: flow
+  heading: The test setup
+  nodes:
+  - text: Your app
+    sub: the code under test
+  - text: HTTP request
+    sub: to localhost
+    tone: warn
+  - text: Mock server
+    sub: 'scripted replies: 429, then 200'
+    tone: good
+  - text: Your app
+    sub: retries and gets the answer
+  narration: Here is the setup. Your app thinks it is calling a language model over HTTP. But the address
+    is a small server on your own computer. We script what it says. The first reply is an error, four
+    twenty nine, too many requests. The second reply is a normal answer. Then we check that your app handled
+    it.
+- kind: bullets
+  heading: Why a mock
+  items:
+  - Free, fast and repeatable
+  - No API key in your tests
+  - 'You can force failures: 429, slow, bad JSON'
+  - It tests your code, not the model
+  narration: Why bother? A mock is free, fast, and gives the same answer every time. There is no API key
+    in your tests. And you can force failures that are hard to trigger on a real service, like rate limits,
+    slow replies, or broken data. The limit is that it tests your code, and says nothing about how good
+    a real model is.
+- kind: code
+  file: MockLlm.java
+  lines:
+  - 12
+  - 22
+  caption: A scripted server in the JDK
+  steps:
+  - - 13
+    - 14
+  - - 15
+    - 21
+  narration: The server is built into the JDK. We register a handler for the chat path. It saves the request
+    body, so we can check it later. It takes the next status from our script, either two twenty nine or
+    two hundred, and sends back a small JSON reply.
+- kind: code
+  file: ChatClient.java
+  lines:
+  - 12
+  - 23
+  caption: The app code under test
+  steps:
+  - - 13
+    - 17
+  - - 18
+    - 20
+  narration: Here is the app code we are testing. It sends the prompt, and looks at the status. If it
+    is two hundred, it returns the answer. Otherwise it prints the failure, and tries again, up to three
+    times. The way it reads the answer is a shortcut. Real code should use a JSON library.
+- kind: output
+  heading: Real output from this run
+  narration: And the real output. Attempt one got an HTTP four twenty nine. The second attempt worked,
+    and the answer is Paris. The mock server saw exactly two requests, and the last prompt is what we
+    sent. No network, no key, no cost.
+- kind: statement
+  heading: Takeaway
+  text: Script the failures. Test the retries.
+  narration: So script the failures, and test your retries, before you ever pay for a real call. Next,
+    we make prompts reusable, with prompt templates in Java.

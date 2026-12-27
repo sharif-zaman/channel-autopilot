@@ -1,0 +1,137 @@
+id: 029-tfidf-search
+title: 'TF-IDF (1972): How Search Worked Before Embeddings, in Java'
+description: 'Before embeddings, search ranked documents by the words they share with your query. This
+  video builds TF-IDF search in Java, shows why it beats plain word counts, and shows the problem it cannot
+  solve: different words with the same meaning.
+
+
+  History: Karen Spärck Jones proposed inverse document frequency in 1972, in the Journal of Documentation
+  28, pages 11-21. Its theoretical explanation came later. Reference list: https://www.staff.city.ac.uk/~sbrp622/idf.html
+
+
+  The six documents are tiny sentences we wrote.
+
+
+  Code: see the repository linked on the channel page, folder videos/029-tfidf-search.'
+tags:
+- TF-IDF
+- search
+- information retrieval
+- Spärck Jones
+- history of AI
+- Java
+- How we got here
+category_id: '28'
+playlist: How We Got Here
+thumbnail_text: '*TF-IDF* SEARCH'
+thumbnail_sub: The 1972 idea, in Java
+main_class: TfIdf
+expect:
+- tf-idf  doc0=2.9 doc2=2.2
+- tf-idf  doc3=1.8
+scenes:
+- kind: hook
+  text: Search engines once ranked by *counting words*. One *1972 idea* made that work far better.
+  sub: 'How we got here: TF-IDF'
+  pad: 0.3
+  narration: Search engines once ranked by counting words. One idea from nineteen seventy two made that
+    work far better. Here it is in Java.
+- kind: bullets
+  heading: The idea
+  items:
+  - Karen Spärck Jones, 1972
+  - Journal of Documentation, volume 28
+  - Rare words tell you more than common words
+  - The theory behind it came later
+  narration: In nineteen seventy two, Karen Spärck Jones published a paper in the Journal of Documentation
+    about term specificity. It proposed the weighting we now call inverse document frequency. The intuition
+    is that a word found in only a few documents tells you more than a word found everywhere. The theoretical
+    explanation of why it works came later, in the following years.
+- kind: flow
+  heading: TF-IDF score
+  nodes:
+  - text: Term frequency
+    sub: how often the word is in the document
+  - text: Inverse document frequency
+    sub: log of documents over documents with the word
+    tone: warn
+  - text: Multiply
+    sub: per query word
+  - text: Add up
+    sub: rank the documents
+    tone: good
+  narration: Here is the score. For each query word, take the term frequency, which is how many times
+    it appears in the document. Multiply it by the inverse document frequency, which is the log of the
+    number of documents divided by the number that contain the word. Add this up over the query words,
+    and rank the documents.
+- kind: code
+  file: TfIdf.java
+  lines:
+  - 16
+  - 22
+  caption: Inverse document frequency
+  steps:
+  - - 17
+    - 20
+  - - 21
+    - 21
+  narration: Here is the weight. We count how many documents contain the word. Then the weight is the
+    log of the number of documents, divided by that count. A word in every document gets the log of one,
+    which is zero.
+- kind: code
+  file: TfIdf.java
+  lines:
+  - 28
+  - 34
+  caption: Score every document
+  steps:
+  - - 29
+    - 31
+  - - 32
+    - 32
+  narration: For each query word and each document, we count the word in the document. The raw score just
+    adds the counts. The weighted score multiplies each count by the word's weight.
+- kind: bars
+  heading: 'Ranking for: the java compiler'
+  series:
+  - caption: plain counts
+    items:
+    - - doc 0, compiler
+      - 5
+    - - doc 1, cat and dog
+      - 4
+    - - doc 2, java
+      - 3
+  - caption: TF-IDF
+    items:
+    - - doc 0, compiler
+      - 2.9
+    - - doc 1, cat and dog
+      - 0
+    - - doc 2, java
+      - 2.2
+  max: 5
+  fmt: '{:.1f}'
+  tones:
+  - warn
+  - good
+  narration: Here is the effect. With plain counts, the document about a cat and a dog scores four, just
+    because it says the so often. With TF IDF, it scores zero, because the word the is in all six documents.
+    The two documents about Java keep their scores, two point nine and two point two.
+- kind: output
+  heading: Real output from this run
+  narration: And the real output. For the query the java compiler, plain counts rank the cat and dog document
+    second. TF IDF keeps only the two Java documents. But look at the second query, automobile repair.
+    Only document three matches, through the word repair. Document four, the mechanic fixing the car engine,
+    is about the same thing, but shares no word with the query, so it is never found.
+- kind: statement
+  heading: The catch
+  text: 'Same meaning, different words: no match.'
+  narration: That is the catch. This kind of search only matches exact words. A query about an automobile
+    cannot find a document about a car. The fix is to compare meanings, not words. That is what embeddings
+    do, and the next video shows how a computer can start to learn such meanings.
+- kind: statement
+  heading: Takeaway
+  text: 'Next: word vectors.'
+  narration: So TF IDF is a great step up from counting, and ideas from it still appear in many search
+    tools. Next, word vectors.

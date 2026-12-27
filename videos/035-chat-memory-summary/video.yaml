@@ -1,0 +1,100 @@
+id: 035-chat-memory-summary
+title: 'Chat Memory That Doesn''t Grow Forever: Summaries in Java'
+description: 'A chatbot that resends the whole conversation every turn gets slower and costlier, and eventually
+  hits the context limit. This video keeps the latest messages as they are and folds older ones into a
+  short summary, so the memory stays near a budget.
+
+
+  Honest notes: we count words, not real tokens, and our summarizer is a stand-in that keeps the first
+  four words of each message. A real app would ask a model to write the summary. Our stand-in loses details
+  such as the user''s name, which shows the main risk of summarizing.
+
+
+  Code: see the repository linked on the channel page, folder videos/035-chat-memory-summary.'
+tags:
+- chat memory
+- context window
+- summarization
+- LLM
+- Java
+- AI explained
+category_id: '28'
+playlist: AI Agents and MCP in Java
+thumbnail_text: CHAT MEMORY, *NOT FOREVER*
+thumbnail_sub: Summaries in Java
+main_class: ChatMemory
+expect:
+- 'msg 8: full history 91 words, kept 46'
+- 'recent kept: 2 messages'
+scenes:
+- kind: hook
+  text: Resend the *whole chat* every turn, and it gets *slower and costlier*.
+  sub: Chat memory
+  pad: 0.3
+  narration: If your chatbot resends the whole conversation every turn, it gets slower and costlier, until
+    it hits the limit. Here is a simple fix in Java.
+- kind: flow
+  heading: Recent messages plus a summary
+  nodes:
+  - text: New message
+    sub: added to recent
+  - text: Too big?
+    sub: over the word budget
+    tone: warn
+  - text: Fold oldest
+    sub: into the summary
+    tone: bad
+  - text: Prompt
+    sub: summary + recent messages
+    tone: good
+  narration: Here is the idea. Every new message goes into a list of recent messages. If the total is
+    over the budget, we take the oldest message out, and fold it into a short summary. The prompt is then
+    the summary, plus the recent messages. Old facts stay in compressed form, and the size stays near
+    the budget.
+- kind: code
+  file: ChatMemory.java
+  lines:
+  - 24
+  - 33
+  caption: 'The summarizer: a stand-in'
+  steps:
+  - - 26
+    - 31
+  narration: This is the summarizer. In a real app, you would ask a model to write the summary. Here it
+    is a stand in. It keeps the first four words of each message, so we can see the idea without a model
+    call.
+- kind: code
+  file: ChatMemory.java
+  lines:
+  - 35
+  - 42
+  caption: Add a message, trim the oldest
+  steps:
+  - - 36
+    - 36
+  - - 37
+    - 41
+  narration: Adding a message is short. Add it to the recent list. Then, while the total is over the budget,
+    and more than two messages are kept, remove the oldest and fold it into the summary. We always keep
+    the last two messages exactly as they were.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output for an eight message chat. The full history grows to ninety one words.
+    The memory we keep stops growing quickly, and ends at forty six. Two messages are kept as they are,
+    and the rest are in the summary.
+- kind: bullets
+  heading: Honest notes
+  items:
+  - We count words, real apps count tokens
+  - Our summary dropped the name, Sharif
+  - A model-written summary keeps more
+  - 'Facts to keep forever: store them separately'
+  narration: Now the honest notes. We counted words, but real apps count tokens. Look at the summary.
+    It dropped the user's name, Sharif, because our stand in only keeps four words. A model written summary
+    keeps much more, but any summary can lose details. For facts that must never be lost, like a name
+    or a setting, store them separately, and put them back into every prompt.
+- kind: statement
+  heading: Takeaway
+  text: Keep recent messages. Summarize the rest.
+  narration: So keep the recent messages, summarize the rest, and store the must keep facts separately.
+    Next, what to do when a model call is slow, or keeps failing.

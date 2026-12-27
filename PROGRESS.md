@@ -51,4 +51,22 @@ All chunks C1-C8 done. The user ran the update ("All went well"). Next work is n
 - [x] N5. Group 3 done: 019-chunk-size, 020-temp-vs-top-p, 021-int8-vs-int4 (measured experiments, Java ran, expect lines pass, silent test render OK: 2:17, 2:25, 2:27). Generator tools/gen_batch2_g3.py. Not yet in queue.yaml (add at N8). Honest results: chunk-size toy found 2/4/3/7/6 of 12, non-monotonic.
 - [x] N6. Group 4 done: 022-brute-vs-lsh, 023-greedy-vs-beam, 024-cosine-dot-euclid (Java ran, expect lines pass, silent test render OK: 2:23, 2:16, 2:34). Generator tools/gen_batch2_g4.py. All 12 batch-2 scripts exist (013-024); none in queue.yaml yet (add at N8). LSH counted comparisons not seconds.
 - [x] N7. Standalone Shorts done for 013-024: videos/<id>/short.yaml (hook, real output line, takeaway), 14-22 s each, silent test render OK. Generator tools/gen_shorts_g2.py. Note: code/output text in Shorts is small on a phone (video is scaled to 1080 wide) - consider zoom later.
-- [ ] N8. Test render (<= 8 per command), package update zip, Windows steps
+- [x] N8. channel-update-6.zip built and sent (148 files; no config.yaml, state, out, secrets). Queue has 001-024; next batch = 013-024 (verified with state of 001-012 published). Windows steps given. Remaining: user applies zip, runs Build next batch, approves, publishes in Studio.
+
+## Batch 3 (videos 025-036) - planned 2026-12-26, awaiting user OK of the list
+Needs fact research with sources for every history video (dates/names), listed in descriptions. Each video: runnable Java, expect lines, standalone short.yaml.
+How We Got Here (new playlist "How We Got Here"): 025 ELIZA (1966) in Java; 026 the perceptron (1958): learns AND/OR, fails XOR; 027 XOR solved: backpropagation in a tiny net; 028 n-gram language model (autocomplete); 029 TF-IDF keyword search -> embeddings; 030 word vectors: one-hot to embeddings; 031 RNNs forget, attention fixes it (simulated memory decay); 032 Java: from classes to records and pattern matching (verify versions).
+Practical: 033 mock LLM server for tests; 034 prompt templates in Java; 035 chat memory with summaries; 036 timeouts and circuit breakers for AI calls.
+- [x] B3-0. User approved the list 2026-12-26 (continue)
+- [x] B3-1. Done: 025-eliza, 026-perceptron, 027-backprop-xor. Facts researched and cited in descriptions (UMBC ELIZA paper page, Cornell Chronicle perceptron page, Wikipedia XOR/ANN history pages, ADS record of the 1986 Nature paper). Java ran, expect lines pass, silent test render OK (2:45, 2:20, 2:39). Generator tools/gen_batch3_g1.py. Backprop net converged from all 12 seeds tried.
+- [x] B3-2. Done: 028-ngram-model, 029-tfidf-search, 030-word-vectors. Facts cited in descriptions: IEEE Spectrum (Markov 1913, Shannon 1948), Robertson IDF page (Spärck Jones 1972), arXiv 1301.3781 (word2vec, Jan 2013). Java ran, expect lines pass, silent test render OK (2:53, 2:47, 2:33). Generator tools/gen_batch3_g2.py. Honest notes: 030 is a counting toy, not word2vec; car/dog 0.80 shown as a weakness.
+- [x] B3-3. Done: 031-rnn-vs-attention, 032-java-records-patterns, 033-mock-llm-server
+- [x] B3-4. Done: 034-prompt-templates, 035-chat-memory-summary, 036-timeouts-circuit-breaker. Java ran, expect lines pass, silent test render OK (2:24, 2:07, 2:41). Generator tools/gen_batch3_g4.py. Honest notes: 035 summarizer is a stand-in that loses the name; 036 is a teaching version, not thread-safe.
+- [x] B3-5. Done: short.yaml for 025-036 (tools/gen_shorts_g3.py), all rendered 1080x1920, 14-22 s. New optional `only:` on output scenes (035 uses it). Output text is small on phones for long outputs.
+- [ ] B3-6. Queue, test render, zip, Windows steps
+
+## Batch 4 (037-048) - rough draft only, not started
+Theme "Build a mini LLM stack in Java": vectors and matrices; gradient descent; loss and cross-entropy; softmax/temperature recap-free; a tiny training loop; embedding layer; one transformer block; KV cache; sampling loop; evaluation (perplexity); saving/loading weights; putting it together. Decide after batch 2 stats.
+
+## Where things live
+queue.yaml = order of all videos (a batch = next 12 unpublished, videos_per_batch in config.yaml); videos/<id>/video.yaml = one video's details; state/published.json = what is uploaded; PROGRESS.md = plans and progress.

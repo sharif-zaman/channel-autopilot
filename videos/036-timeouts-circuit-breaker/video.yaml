@@ -1,0 +1,122 @@
+id: 036-timeouts-circuit-breaker
+title: Timeouts and Circuit Breakers for AI Calls in Java
+description: 'AI APIs can be slow or down. Without a timeout, one slow call holds your thread. Without
+  a circuit breaker, you keep hammering a service that is failing. This video builds both in a small Java
+  class: a per-call timeout, and a breaker that opens after three failures, rejects calls instantly while
+  open, and lets a single trial call through after a cooldown.
+
+
+  Caveat: this is a teaching version. It is not thread-safe, and for production you would normally use
+  a tested library, such as Resilience4j.
+
+
+  Code: see the repository linked on the channel page, folder videos/036-timeouts-circuit-breaker.'
+tags:
+- circuit breaker
+- timeout
+- resilience
+- LLM API
+- Java
+- AI explained
+category_id: '28'
+playlist: AI Agents and MCP in Java
+thumbnail_text: WHEN THE AI *IS DOWN*
+thumbnail_sub: Timeouts and circuit breakers
+main_class: Breaker
+expect:
+- 'call 4: REJECTED (circuit open, no call made) -> OPEN'
+- 'call 6: ok: Paris -> CLOSED'
+scenes:
+- kind: hook
+  text: When the AI API is *slow or down*, your app should *not wait forever*.
+  sub: Timeouts and circuit breakers
+  pad: 0.3
+  narration: 'When an AI API is slow or down, your app should not wait forever. Two small tools help:
+    a timeout, and a circuit breaker. Here they are in Java.'
+- kind: bullets
+  heading: Two different problems
+  items:
+  - 'Slow call: holds your thread'
+  - 'Failing service: you keep hammering it'
+  - 'Timeout: give up on one call'
+  - 'Breaker: stop calling for a while'
+  narration: These are two different problems. A slow call holds your thread. A failing service gets hammered
+    by your retries. A timeout gives up on a single call. A circuit breaker stops calling the service
+    for a while, so it can recover, and so your users get an instant answer.
+- kind: flow
+  heading: The breaker's three states
+  nodes:
+  - text: Closed
+    sub: calls go through
+  - text: Open
+    sub: calls rejected at once
+    tone: bad
+  - text: Half open
+    sub: one trial call
+    tone: warn
+  - text: Closed again
+    sub: trial worked
+    tone: good
+  narration: The breaker has three states. Closed means calls go through. After three failures in a row,
+    it opens, and calls are rejected at once, without calling the service. After a cooldown, it goes half
+    open, and lets one trial call through. If the trial works, it closes again. If it fails, it opens
+    again.
+- kind: code
+  file: Breaker.java
+  lines:
+  - 24
+  - 30
+  caption: 'Open: reject without calling'
+  steps:
+  - - 25
+    - 29
+  narration: Here is the gate. If the breaker is open, and the cooldown has not passed, we return a rejection
+    immediately. No call is made. Once the cooldown has passed, we switch to half open, and let one call
+    through.
+- kind: code
+  file: Breaker.java
+  lines:
+  - 31
+  - 36
+  caption: A call with a timeout
+  steps:
+  - - 31
+    - 31
+  - - 33
+    - 35
+  narration: The call runs in another thread, and we wait for the result, but only up to the timeout.
+    If the answer arrives in time, the failure count goes back to zero and the breaker is closed.
+- kind: code
+  file: Breaker.java
+  lines:
+  - 37
+  - 45
+  caption: Count failures, maybe open
+  steps:
+  - - 38
+    - 39
+  - - 40
+    - 43
+  narration: If the call times out or fails, we cancel it and count a failure. If this was the half open
+    trial, or the failures reached the limit, the breaker opens, and we note the time.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output. The slow calls take half a second, but the timeout is a tenth of
+    a second. Calls one to three time out, and the third opens the breaker. Calls four and five are rejected
+    at once, with no call made. After the cooldown, call six is the trial. It works, so the breaker closes,
+    and call seven goes through normally.
+- kind: bullets
+  heading: Honest notes
+  items:
+  - Teaching version, not thread-safe
+  - 'Real apps: Resilience4j or similar'
+  - Retry with backoff, as in video 15
+  - Always have a fallback message
+  narration: Honest notes. This is a teaching version, and it is not thread safe. For real apps, use a
+    tested library such as Resilience4j. Combine it with retries and backoff, like in video fifteen. And
+    always have a fallback, such as a friendly message, for the moments when the breaker is open.
+- kind: statement
+  heading: Takeaway
+  text: Time out. Open the breaker. Fall back.
+  narration: So time out slow calls, open the breaker when a service keeps failing, and always have a
+    fallback. That completes this batch. Next, a build of a small language model stack in Java.

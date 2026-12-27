@@ -1,0 +1,135 @@
+id: 027-backprop-xor
+title: 'Backpropagation Explained: Solving XOR With a Tiny Neural Network (Java)'
+description: 'A single perceptron cannot learn XOR. A network with a hidden layer, trained with backpropagation,
+  can. This video builds that network in plain Java, with the forward pass, the backward pass and the
+  weight update.
+
+
+  History: Seppo Linnainmaa published an early form of the method in his 1970 master''s thesis. Paul Werbos
+  described it in his 1974 thesis and applied it to neural networks in 1982. Rumelhart, Hinton and Williams,
+  Learning representations by back-propagating errors, Nature 323, October 1986, helped make it widely
+  known: https://ui.adsabs.harvard.edu/abs/1986Natur.323..533R/abstract
+
+
+  Code: see the repository linked on the channel page, folder videos/027-backprop-xor.'
+tags:
+- backpropagation
+- neural network
+- XOR
+- history of AI
+- Java
+- How we got here
+category_id: '28'
+playlist: How We Got Here
+thumbnail_text: '*BACKPROP* SOLVES XOR'
+thumbnail_sub: A tiny network in Java
+main_class: BackpropXor
+expect:
+- epoch 10000  loss 0.0012
+- 0 xor 1 -> 0.98
+scenes:
+- kind: hook
+  text: XOR *broke* the perceptron. A trick called *backpropagation* fixed it. Here it is, in *Java*.
+  sub: 'How we got here: backpropagation'
+  pad: 0.3
+  narration: XOR broke the perceptron. A trick called backpropagation fixed it. Here it is, in Java.
+- kind: bullets
+  heading: A short history
+  items:
+  - '1970: Linnainmaa''s thesis, an early form'
+  - '1974: Werbos describes it in his PhD thesis'
+  - '1982: Werbos applies it to neural networks'
+  - '1986: Rumelhart, Hinton, Williams, in Nature'
+  narration: The history has several authors. Seppo Linnainmaa published an early form of the method in
+    his nineteen seventy master's thesis. Paul Werbos described it in his nineteen seventy four PhD thesis,
+    and applied it to neural networks in nineteen eighty two. Then in October nineteen eighty six, a paper
+    in Nature by Rumelhart, Hinton and Williams helped make it widely known.
+- kind: flow
+  heading: One training step
+  nodes:
+  - text: Forward
+    sub: inputs to output
+  - text: Error
+    sub: output minus target
+    tone: warn
+  - text: Backward
+    sub: blame each weight
+    tone: warn
+  - text: Update
+    sub: nudge the weights
+    tone: good
+  loop: true
+  loop_label: repeat 10,000 times
+  narration: Here is one training step. First, the forward pass. The inputs go through a hidden layer
+    to an output. Then we measure the error, which is the output minus the target. Then the backward pass
+    works out how much each weight is to blame, using the chain rule from calculus. And last, we nudge
+    every weight a little, to reduce the error.
+- kind: code
+  file: BackpropXor.java
+  lines:
+  - 27
+  - 34
+  caption: Forward pass
+  steps:
+  - - 28
+    - 33
+  - - 34
+    - 34
+  narration: The forward pass first. For each of three hidden units, we compute a weighted sum of the
+    inputs, and squash it with a sigmoid, so it lands between zero and one. Then the output unit does
+    the same with the hidden values.
+- kind: code
+  file: BackpropXor.java
+  lines:
+  - 35
+  - 46
+  caption: Backward pass and update
+  steps:
+  - - 35
+    - 37
+  - - 38
+    - 45
+  narration: Now the backward pass. The output error is multiplied by the slope of the sigmoid. For each
+    hidden unit, the blame is that error passed back through its weight, times its own slope. That is
+    the chain rule. Then every weight moves a little against its blame, by the learning rate, which is
+    point five.
+- kind: bars
+  heading: Loss while training
+  series:
+  - caption: total squared error
+    items:
+    - - epoch 0
+      - 1.0874
+    - - epoch 1000
+      - 0.2631
+    - - epoch 10000
+      - 0.0012
+  max: 1.1
+  fmt: '{:.4f}'
+  tones:
+  - bad
+  - warn
+  - good
+  narration: Here is the training. At the start, the total error is about one point one. After a thousand
+    rounds, it is point two six. After ten thousand, it is point zero zero one two.
+- kind: output
+  heading: Real output from this run
+  narration: And the answers. Zero XOR zero gives point zero one. Zero XOR one gives point nine eight.
+    One XOR zero, point nine eight. One XOR one, point zero two. The network learned XOR, which one perceptron
+    could not.
+- kind: bullets
+  heading: What to remember
+  items:
+  - 3 hidden units, sigmoid, learning rate 0.5
+  - Worked from all 12 random starts we tried
+  - The same idea trains today's much bigger networks
+  - Real projects use a library, not hand-written loops
+  narration: A few notes. We used three hidden units, a sigmoid, and a learning rate of point five. It
+    worked from all twelve random starting points we tried, though in general, training can get stuck.
+    The same idea, at a much bigger scale, trains today's networks. And real projects use a library, not
+    hand written loops.
+- kind: statement
+  heading: Takeaway
+  text: A hidden layer plus backprop solved XOR.
+  narration: So a hidden layer, plus backpropagation, solved XOR. Next, how computers learned to predict
+    the next word, with the n gram language model.

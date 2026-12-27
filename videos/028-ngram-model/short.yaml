@@ -1,0 +1,17 @@
+title: Predict the Next Word by Counting
+expect:
+- 'copied 4-word runs: 9 of 9'
+scenes:
+- kind: hook
+  text: Before neural nets, text was predicted by *counting*.
+  sub: Java demo
+  pad: 0.3
+  narration: Before neural networks, predicting the next word meant counting.
+- kind: output
+  heading: Real output
+  narration: With a longer memory, the text gets more fluent. But on this tiny corpus, order three copies
+    the training text almost word for word.
+- kind: statement
+  heading: Takeaway
+  text: More context, more fluent, and more *copying*.
+  narration: More context, more fluent, and more copying.

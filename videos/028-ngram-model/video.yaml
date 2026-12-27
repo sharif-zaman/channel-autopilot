@@ -1,0 +1,141 @@
+id: 028-ngram-model
+title: 'N-gram Language Models: Predicting the Next Word by Counting (Java)'
+description: 'Before neural networks, predicting the next word meant counting which words followed which.
+  This video builds an n-gram text generator in Java and shows what happens as the context grows from
+  0 to 3 words.
+
+
+  History: in 1913 Andrey Markov counted vowels and consonants in Pushkin''s Eugene Onegin, and in 1948
+  Claude Shannon generated text from letter and word statistics. Article: https://spectrum.ieee.org/andrey-markov-and-claude-shannon-built-the-first-language-generation-models
+
+
+  The training text is about 100 words we wrote ourselves, so the output is tiny-scale on purpose.
+
+
+  Code: see the repository linked on the channel page, folder videos/028-ngram-model.'
+tags:
+- n-gram
+- language model
+- Markov chain
+- Shannon
+- history of AI
+- Java
+- How we got here
+category_id: '28'
+playlist: How We Got Here
+thumbnail_text: '*COUNTING* THE NEXT WORD'
+thumbnail_sub: N-gram model in Java
+main_class: NgramModel
+expect:
+- 'order 3: code and the team fixes the bug the bug is small and'
+- 'copied 4-word runs: 9 of 9'
+scenes:
+- kind: hook
+  text: Before neural networks, predicting the next word meant *counting*. Here is the whole idea in *Java*.
+  sub: 'How we got here: n-grams'
+  pad: 0.3
+  narration: Before neural networks, predicting the next word meant counting. Here is the whole idea,
+    in Java.
+- kind: bullets
+  heading: The history
+  items:
+  - '1913: Markov counts letters in Eugene Onegin'
+  - 'He counted vowels and consonants: 43% vowels'
+  - '1948: Shannon generates text from letter and word statistics'
+  - His word-based text was the most English-like
+  narration: The idea is old. In nineteen thirteen, Andrey Markov took the first twenty thousand letters
+    of Pushkin's Eugene Onegin, and counted vowels and consonants. About forty three percent were vowels.
+    And a letter depended partly on the one before it. In nineteen forty eight, Claude Shannon built on
+    this. He generated text from letter statistics, and from word statistics. The word based text was
+    the most English like.
+- kind: flow
+  heading: An n-gram generator
+  nodes:
+  - text: Training text
+    sub: a few lines of words
+  - text: Count
+    sub: which words follow each context
+  - text: Pick
+    sub: one of them at random
+    tone: warn
+  - text: Append
+    sub: then repeat
+    tone: good
+  loop: true
+  loop_label: until 12 words
+  narration: The method is just counting. Read the training text. For every context, which is the last
+    few words, remember which words came next. To write, take the current context, pick one of the words
+    that followed it at random, add it, and repeat. The number of words in the context is the order.
+- kind: code
+  file: NgramModel.java
+  lines:
+  - 12
+  - 18
+  caption: Count what follows each context
+  steps:
+  - - 13
+    - 15
+  - - 16
+    - 17
+  narration: Here is the counting. For each position in the text, the context is the previous few words,
+    as many as the order says. We save the word that came next, in a list for that context. A word that
+    appears often after a context appears often in its list.
+- kind: code
+  file: NgramModel.java
+  lines:
+  - 22
+  - 28
+  caption: Pick the next word
+  steps:
+  - - 23
+    - 24
+  - - 25
+    - 27
+  narration: To generate, we look at the last few words. We get the list of words that followed this context
+    in the training text. Then we pick one from the list at random, and add it. If the context never appeared,
+    we stop.
+- kind: bars
+  heading: How much was copied from the training text
+  series:
+  - caption: 4-word runs found in the text, out of 9
+    items:
+    - - order 0
+      - 0
+    - - order 1
+      - 4
+    - - order 2
+      - 6
+    - - order 3
+      - 9
+  max: 9
+  fmt: '{:.0f}'
+  tones:
+  - bad
+  - warn
+  - warn
+  - good
+  narration: Now the interesting part. We generated twelve words at each order, and counted how many four
+    word runs also appear in the training text. Order zero, which is random words, copies nothing. Order
+    one copies four of nine. Order two, six. And order three copies all nine. It is just repeating the
+    training text.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output. Order zero is random words. Order one starts to look like the text,
+    but it loops, team ships the team ships. Order two reads better. And order three reads like real sentences,
+    because it is replaying the training text. With a text this small, a longer context means copying.
+- kind: bullets
+  heading: What to take from this
+  items:
+  - 'Longer context: more fluent, more copying'
+  - 'Unseen context: the model has nothing to say'
+  - 'Our text: about 100 words we wrote'
+  - Modern models learn patterns instead of counting
+  narration: So there is a trade. A longer context gives more fluent text, but more copying. And a context
+    the model has never seen gives it nothing to say. Our training text is only about a hundred words,
+    so this is the idea at tiny scale. Modern language models also predict the next word, but they learn
+    patterns instead of counting exact contexts.
+- kind: statement
+  heading: Takeaway
+  text: 'Next: search before embeddings.'
+  narration: That is where we start. Next, how search worked before embeddings, with an idea from nineteen
+    seventy two. TF IDF.

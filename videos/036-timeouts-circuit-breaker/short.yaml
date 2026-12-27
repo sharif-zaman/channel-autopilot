@@ -1,0 +1,17 @@
+title: 'When the AI API Is Down: Circuit Breakers'
+expect:
+- 'call 4: REJECTED (circuit open, no call made) -> OPEN'
+scenes:
+- kind: hook
+  text: When the AI is *down*, stop *calling it*.
+  sub: Java demo
+  pad: 0.3
+  narration: When the AI is down, stop calling it.
+- kind: output
+  heading: Real output
+  narration: Three timeouts open the breaker. Call four is rejected instantly, with no call made. After
+    the cooldown, one trial call closes it again.
+- kind: statement
+  heading: Takeaway
+  text: Time out. *Open the breaker.* Fall back.
+  narration: Time out. Open the breaker. Fall back.

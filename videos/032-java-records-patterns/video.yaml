@@ -1,0 +1,151 @@
+id: 032-java-records-patterns
+title: 'Java Records and Pattern Matching: Before vs After (Java 21)'
+description: 'Modern Java needs far less code for data classes and type checks. This video compares the
+  old way and the new way: a Point class as a 27-line class and as a one-line record, and a describe method
+  with instanceof casts and with a switch pattern.
+
+
+  Release history from Oracle''s Java language changes summary: switch expressions are final in Java 14;
+  records and pattern matching for instanceof in Java 16; sealed classes in Java 17; pattern matching
+  for switch and record patterns in Java 21. https://docs.oracle.com/en/java/javase/21/language/java-language-changes-summary.html
+
+
+  The new-style code needs Java 21 or newer.
+
+
+  Code: see the repository linked on the channel page, folder videos/032-java-records-patterns.'
+tags:
+- Java 21
+- records
+- pattern matching
+- sealed classes
+- Java
+- How we got here
+category_id: '28'
+playlist: How We Got Here
+thumbnail_text: '*27 LINES* TO *1 LINE*'
+thumbnail_sub: Java records and patterns
+main_class: Compare
+expect:
+- 'describe: int 7 | text hi | point 3,4 | other 2.5'
+- 'old and new give the same answers: true'
+scenes:
+- kind: hook
+  text: Java once needed *27 lines* for a point class. Now it takes *one*.
+  sub: 'How we got here: modern Java'
+  pad: 0.3
+  narration: Java once needed twenty seven lines for a simple point class. Now it takes one. Let us compare
+    the old way and the new way, with code that runs.
+- kind: flow
+  heading: When each feature became final
+  nodes:
+  - text: Java 14
+    sub: switch expressions
+  - text: Java 16
+    sub: records, instanceof patterns
+    tone: good
+  - text: Java 17
+    sub: sealed classes
+    tone: good
+  - text: Java 21
+    sub: switch patterns, record patterns
+    tone: good
+  narration: Here is when the features arrived, from Oracle's language changes summary. Switch expressions
+    became a standard feature in Java fourteen. Records, and pattern matching for instanceof, in Java
+    sixteen. Sealed classes in Java seventeen. And pattern matching for switch, with record patterns,
+    in Java twenty one. Most of them were previews in earlier releases first. The new style code in this
+    video needs Java twenty one.
+- kind: code
+  file: OldStyle.java
+  lines:
+  - 1
+  - 11
+  caption: 'Before: fields, constructor, getters'
+  steps:
+  - - 2
+    - 3
+  - - 5
+    - 8
+  - - 10
+    - 11
+  narration: Before records, a simple data class started like this. Two private final fields. A constructor
+    that copies the arguments. And a getter for each field.
+- kind: code
+  file: OldStyle.java
+  lines:
+  - 13
+  - 26
+  caption: 'Before: equals, hashCode, toString'
+  steps:
+  - - 13
+    - 18
+  - - 20
+    - 22
+  - - 24
+    - 26
+  narration: And then, by hand, you needed an equals method, a hash code method, and a to string method.
+    All of it is routine, and one wrong comparison is a bug. Total, twenty seven lines, for a class that
+    only holds two numbers.
+- kind: code
+  file: NewStyle.java
+  lines:
+  - 1
+  - 12
+  caption: 'After: a record and a switch'
+  steps:
+  - - 1
+    - 1
+  - - 5
+    - 10
+  narration: The same thing as a record is one line. The compiler writes the constructor, the getters,
+    equals, hash code and to string. And below it, the new describe method uses a switch with patterns.
+    Each case checks the type and names the value in one step. Even the record is taken apart in the case
+    line, which is a record pattern.
+- kind: code
+  file: OldStyle.java
+  lines:
+  - 30
+  - 42
+  caption: 'Before: instanceof and casts'
+  steps:
+  - - 31
+    - 33
+  - - 37
+    - 39
+  narration: For comparison, here is the old describe method. For every type, an instanceof check, then
+    a cast to a new variable, and only then can you use the value. Thirteen lines, against eight for the
+    switch.
+- kind: bars
+  heading: Lines of code, as shown on screen
+  series:
+  - caption: lines
+    items:
+    - - 'Point: old class'
+      - 27
+    - - 'Point: record'
+      - 1
+    - - 'describe: casts'
+      - 13
+    - - 'describe: switch'
+      - 8
+  max: 27
+  fmt: '{:.0f}'
+  tones:
+  - bad
+  - good
+  - bad
+  - good
+  narration: Here is the comparison, counted from the code on screen. The point class is twenty seven
+    lines the old way, and one line as a record. The describe method is thirteen lines with instanceof
+    and casts, and eight with a switch pattern.
+- kind: output
+  heading: Real output from this run
+  narration: And both versions behave the same. The old class and the record print almost the same text,
+    and both say equals is true. Describing an integer, a string, a point and a decimal number gives the
+    same four answers, and the program confirms that the old and new methods agree.
+- kind: statement
+  heading: Takeaway
+  text: Less boilerplate, same behavior.
+  narration: So modern Java gives you less boilerplate, with the same behavior. Sealed classes, which
+    we did not show here, add one more thing, a closed list of types, so the compiler can check you handled
+    every case. Next, back to AI work, with a fake language model server for testing.

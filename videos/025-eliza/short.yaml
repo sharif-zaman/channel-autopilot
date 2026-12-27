@@ -1,0 +1,17 @@
+title: The 1966 Chatbot in 60 Lines of Java
+expect:
+- 'eliza: How long have you been tired of your job?'
+scenes:
+- kind: hook
+  text: In *1966*, a chatbot held conversations with *no understanding*.
+  sub: Java demo
+  pad: 0.3
+  narration: In nineteen sixty six, a chatbot at M I T held conversations with no understanding at all.
+- kind: output
+  heading: Real output
+  narration: A few pattern rules, and a pronoun swap. I am tired of my job becomes, how long have you
+    been tired of your job.
+- kind: statement
+  heading: Takeaway
+  text: Rules can *sound* smart without *being* smart.
+  narration: Rules can sound smart without being smart.

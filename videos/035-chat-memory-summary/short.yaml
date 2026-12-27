@@ -1,0 +1,22 @@
+title: Chat Memory That Stays Small
+expect:
+- 'msg 8: full history 91 words, kept 46'
+scenes:
+- kind: hook
+  text: A chat that remembers, *without growing forever*.
+  sub: Java demo
+  pad: 0.3
+  narration: A chat that remembers, without growing forever.
+- kind: output
+  heading: Real output
+  narration: Ninety one words of history, folded down to forty six. A stand in summary, so a real app
+    would ask a model.
+  only:
+  - 'msg 1:'
+  - 'msg 4:'
+  - 'msg 8:'
+  - recent kept
+- kind: statement
+  heading: Takeaway
+  text: Keep *recent*. Summarize the *rest*.
+  narration: Keep recent messages. Summarize the rest.

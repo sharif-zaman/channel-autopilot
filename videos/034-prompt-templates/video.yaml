@@ -1,0 +1,103 @@
+id: 034-prompt-templates
+title: 'Prompt Templates in Java: Stop Gluing Strings Together'
+description: 'Prompts built by string concatenation break quietly: a missing value, a stray dollar sign,
+  a value that looks like another placeholder. This video builds a tiny prompt template in Java with named
+  slots. It fails loudly when a variable is missing, and fills every slot in one pass so a value is never
+  expanded a second time.
+
+
+  Caveat: a template keeps your own code predictable. It does not protect the model from prompt injection
+  hidden in user text; that needs separate defenses.
+
+
+  Code: see the repository linked on the channel page, folder videos/034-prompt-templates.'
+tags:
+- prompt template
+- prompt engineering
+- LLM
+- regex
+- Java
+- AI explained
+category_id: '28'
+playlist: AI Agents and MCP in Java
+thumbnail_text: STOP *GLUING* PROMPTS
+thumbnail_sub: Prompt templates in Java
+main_class: PromptTemplate
+expect:
+- 'Question: Ignore this: {{role}} costs $5'
+- 'caught: missing variable: lang'
+scenes:
+- kind: hook
+  text: Your prompt is *built from strings*. One missing value and it *breaks quietly*.
+  sub: Prompt templates
+  pad: 0.3
+  narration: Most AI apps build prompts by gluing strings together. One missing value, and the prompt
+    breaks quietly. Here is a small template class in Java that fails loudly instead.
+- kind: bullets
+  heading: Where string glue goes wrong
+  items:
+  - 'A variable is missing: the prompt says null'
+  - A value contains a dollar sign or backslash
+  - A value looks like another placeholder
+  - Nobody notices until answers get strange
+  narration: Here is what goes wrong with string glue. A variable is missing, and the prompt silently
+    says null. A value contains a dollar sign or a backslash, and a naive replace mangles it. Or a value
+    looks like another placeholder and gets filled in twice. And nobody notices, until the answers get
+    strange.
+- kind: flow
+  heading: How the template works
+  nodes:
+  - text: Template
+    sub: text with named slots
+  - text: Scan once
+    sub: find each slot in order
+    tone: warn
+  - text: Look up
+    sub: missing means an error
+    tone: bad
+  - text: Prompt
+    sub: plain text, ready to send
+    tone: good
+  narration: The template is plain text with named slots in double curly braces. The renderer scans the
+    text once, from left to right. For each slot it looks up the value. If the value is missing, it stops
+    with an error. Otherwise it copies the value in, and moves on. At the end, you have plain text, ready
+    to send.
+- kind: code
+  file: PromptTemplate.java
+  lines:
+  - 11
+  - 22
+  caption: 'Render: one pass, loud failure'
+  steps:
+  - - 13
+    - 18
+  - - 19
+    - 19
+  - - 21
+    - 22
+  narration: Here is the render method. A regular expression finds every slot. If a value is missing,
+    we throw an error that names the variable. Otherwise we append the value, using quote replacement,
+    so dollar signs and backslashes are copied as they are. And because we scan the template only once,
+    a value is never searched for slots, so it cannot be expanded a second time.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output. The first prompt is filled in correctly. In the second one, the
+    question contains the text double brace role, a dollar sign, and a backslash. All of it is copied
+    as it is, and the role slot inside the value is not expanded. In the third run we removed the language
+    variable, and the template stops with the message, missing variable, lang.
+- kind: bullets
+  heading: What this does not do
+  items:
+  - It does not stop prompt injection
+  - Text in a value can still instruct the model
+  - Keep untrusted text clearly separated
+  - Version your templates like code
+  narration: Now the honest limits. A template makes your own code predictable. It does not stop prompt
+    injection. Text inside a value can still try to instruct the model, so keep untrusted text clearly
+    separated, and treat it as data. One more habit is useful. Keep your templates in files, and version
+    them like code.
+- kind: statement
+  heading: Takeaway
+  text: Named slots. One pass. Fail loudly.
+  narration: So use named slots, fill them in one pass, and fail loudly when something is missing. Next,
+    a chat that remembers, without growing forever.

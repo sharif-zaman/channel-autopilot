@@ -1,0 +1,17 @@
+title: Why Attention Beat RNN Memory
+expect:
+- '12 words: memory -0.21, look-back 0.99'
+scenes:
+- kind: hook
+  text: A fading memory, or a *look back*? A toy in Java.
+  sub: Java demo
+  pad: 0.3
+  narration: A fading memory, or a look back? Here is a toy in Java.
+- kind: output
+  heading: Real output
+  narration: At twelve words, the fading memory has lost word one. The look back still scores point nine
+    nine. It is a cartoon, but it shows the shape of the problem.
+- kind: statement
+  heading: Takeaway
+  text: Don't *compress* the past. *Look* at it.
+  narration: Do not compress the past. Look at it.

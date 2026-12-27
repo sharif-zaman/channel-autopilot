@@ -1,0 +1,17 @@
+title: How Computers Learned That Car = Automobile
+expect:
+- car        automobile context 1.00, one-hot 0.00
+scenes:
+- kind: hook
+  text: To a computer, *car* and *automobile* were *strangers*.
+  sub: Java demo
+  pad: 0.3
+  narration: To a computer, car and automobile were strangers.
+- kind: output
+  heading: Real output
+  narration: Counting nearby words gives them a similarity of one. But car and dog also score point eight,
+    so this toy has weaknesses.
+- kind: statement
+  heading: Takeaway
+  text: '*Meaning* from the *company* a word keeps.'
+  narration: Meaning from the company a word keeps.

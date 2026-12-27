@@ -1,0 +1,18 @@
+title: The 1972 Idea Behind Search Ranking
+expect:
+- tf-idf  doc0=2.9 doc2=2.2
+scenes:
+- kind: hook
+  text: Counting words ranks *the* above everything. One *1972 idea* fixes it.
+  sub: Java demo
+  pad: 0.3
+  narration: Counting words ranks common words like the above everything. One idea from nineteen seventy
+    two fixes that.
+- kind: output
+  heading: Real output
+  narration: With plain counts, three documents tie for the java compiler. With tf idf, the rare words
+    win.
+- kind: statement
+  heading: Takeaway
+  text: '*Rare* words say more than *common* ones.'
+  narration: Rare words say more than common ones.

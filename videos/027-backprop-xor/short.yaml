@@ -1,0 +1,17 @@
+title: Backpropagation Solves XOR, in Java
+expect:
+- epoch 10000  loss 0.0012
+scenes:
+- kind: hook
+  text: XOR *broke* the perceptron. Backprop *fixed* it.
+  sub: Java demo
+  pad: 0.3
+  narration: X O R broke the perceptron. Backpropagation fixed it.
+- kind: output
+  heading: Real output
+  narration: The loss falls from one point zero nine to zero point zero zero one two, and all four answers
+    come out right.
+- kind: statement
+  heading: Takeaway
+  text: Add a *hidden layer*, and learn by *backprop*.
+  narration: Add a hidden layer, and learn with backprop.

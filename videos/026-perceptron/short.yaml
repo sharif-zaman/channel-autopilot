@@ -1,0 +1,17 @@
+title: The Perceptron Could Not Learn XOR
+expect:
+- 'XOR: never all 4 right in 1000 epochs (best 2 of 4)'
+scenes:
+- kind: hook
+  text: One tiny neuron learns AND in *5 steps*. XOR it *never* gets.
+  sub: Java demo
+  pad: 0.3
+  narration: One tiny neuron learns AND in five rounds. But it never learns XOR.
+- kind: output
+  heading: Real output
+  narration: A thousand rounds on XOR, and it never gets all four right. The best it manages is two of
+    four.
+- kind: statement
+  heading: Takeaway
+  text: One neuron draws *one straight line*.
+  narration: One neuron draws one straight line.

@@ -1,0 +1,17 @@
+title: 27 Lines to 1 Line in Java
+expect:
+- 'old and new give the same answers: true'
+scenes:
+- kind: hook
+  text: Java once needed *27 lines* for this. Now *one*.
+  sub: Java demo
+  pad: 0.3
+  narration: Java once needed twenty seven lines for a point class. Now it needs one.
+- kind: output
+  heading: Real output
+  narration: The old class and the record behave the same, and the old and new describe methods give the
+    same answers.
+- kind: statement
+  heading: Takeaway
+  text: Less *boilerplate*. Same *behavior*.
+  narration: Less boilerplate. Same behavior.

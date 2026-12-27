@@ -1,0 +1,131 @@
+id: 025-eliza
+title: 'ELIZA (1966): How the First Chatbot Worked, Rebuilt in Java'
+description: 'In 1966 Joseph Weizenbaum at MIT described ELIZA, a program that answers in a conversation
+  using keywords and templates. This video rebuilds the idea in about 40 lines of Java: keyword rules,
+  pronoun swapping, and stock replies.
+
+
+  The Java is a small rebuild of the idea, not Weizenbaum''s original code.
+
+
+  Source: J. Weizenbaum, ELIZA - A Computer Program For the Study of Natural Language Communication Between
+  Man and Machine, Communications of the ACM 9(1), January 1966: https://courses.cs.umbc.edu/331/papers/eliza.html
+
+
+  Code: see the repository linked on the channel page, folder videos/025-eliza.'
+tags:
+- ELIZA
+- history of AI
+- chatbot
+- Weizenbaum
+- Java
+- How we got here
+category_id: '28'
+playlist: How We Got Here
+thumbnail_text: THE *1966* CHATBOT
+thumbnail_sub: ELIZA rebuilt in Java
+main_class: Eliza
+expect:
+- 'eliza: How long have you been tired of your job?'
+- 'eliza: Would it really help you to get rest?'
+scenes:
+- kind: hook
+  text: In *1966*, a chatbot at MIT held conversations with *no understanding at all*.
+  sub: 'How we got here: ELIZA'
+  pad: 0.3
+  narration: In nineteen sixty six, a chatbot at MIT held conversations with no understanding at all.
+    Here is its trick, rebuilt in Java.
+- kind: bullets
+  heading: ELIZA in 1966
+  items:
+  - Joseph Weizenbaum, MIT
+  - Paper in Communications of the ACM, Jan 1966
+  - 'Best known script: a Rogerian therapist'
+  - 'Our Java: a small rebuild, not his code'
+  narration: ELIZA was written by Joseph Weizenbaum at MIT, and described in the Communications of the
+    ACM in January nineteen sixty six. Its best known script made it answer like a Rogerian psychotherapist.
+    Weizenbaum explained that this setting works because a therapist can seem to know very little about
+    the world, and still sound natural. What we build here is a small rebuild of the idea in Java. It
+    is not his original code.
+- kind: flow
+  heading: How one reply is made
+  nodes:
+  - text: Your sentence
+    sub: lowercase, no punctuation
+  - text: Find a keyword
+    sub: a pattern that matches
+  - text: Split it
+    sub: capture the useful part
+  - text: Swap pronouns
+    sub: my becomes your
+  - text: Fill a template
+    sub: 'or say: Please go on'
+    tone: good
+  narration: Here is the trick. Take the sentence. Look for a keyword, using a pattern. If one matches,
+    split the sentence, and keep the useful part. Swap the pronouns, so my becomes your, and I becomes
+    you. Then drop that part into a reply template. And if no keyword matches, give a stock reply.
+- kind: code
+  file: Eliza.java
+  lines:
+  - 6
+  - 15
+  caption: Keyword rules and templates
+  steps:
+  - - 6
+    - 8
+  - - 9
+    - 11
+  - - 12
+    - 14
+  narration: Here are the rules. The first rule looks for I need, and captures what comes after. It has
+    two reply templates. The second rule looks for I am. And the third looks for the word my, and captures
+    the next word.
+- kind: code
+  file: Eliza.java
+  lines:
+  - 16
+  - 26
+  caption: Swapping the pronouns
+  steps:
+  - - 16
+    - 17
+  - - 20
+    - 25
+  narration: Below the rules is the pronoun table. My becomes your, me becomes you, I becomes you, and
+    am becomes are. The reflect method goes through the captured words, and swaps every word found in
+    that table.
+- kind: code
+  file: Eliza.java
+  lines:
+  - 28
+  - 39
+  caption: Try each rule in order
+  steps:
+  - - 29
+    - 29
+  - - 30
+    - 32
+  - - 33
+    - 35
+  - - 38
+    - 38
+  narration: To answer, we clean the sentence. Then we try each rule. If a pattern matches, we pick the
+    next template for that rule, so replies change. We swap the pronouns in the captured part, and fill
+    in the template. If nothing matches, we return, please go on.
+- kind: output
+  heading: Real output from this run
+  narration: And the real conversation. I need a vacation becomes, why do you need a vacation. In the
+    second line, my became your. My sister never listens only triggers the rule for the word my, so it
+    answers about the sister. The weather has no keyword, so we get, please go on. And the second time
+    the I need rule fires, it uses its second template.
+- kind: statement
+  heading: What it shows
+  text: Patterns and templates. No meaning.
+  narration: That is the whole trick. Patterns and templates, with no meaning behind them. Modern language
+    models work very differently, because they learn from huge amounts of text. But ELIZA is a good reminder
+    that sounding natural and understanding are two different things.
+- kind: statement
+  heading: Takeaway
+  text: 'Next: 1958, a machine that learned.'
+  narration: Next, we go back further, to nineteen fifty eight, and a machine that was said to learn.
+    The perceptron.

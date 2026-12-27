@@ -1,0 +1,17 @@
+title: Test Your AI App Without an API Key
+expect:
+- mock server saw 2 requests
+scenes:
+- kind: hook
+  text: Test your AI app *without an API key*.
+  sub: Java demo
+  pad: 0.3
+  narration: Test your AI app without an A P I key.
+- kind: output
+  heading: Real output
+  narration: A tiny local server returns a four twenty nine, then the answer. Your retry code gets tested,
+    for free.
+- kind: statement
+  heading: Takeaway
+  text: Script the *failures*. Test the *retries*.
+  narration: Script the failures. Test the retries.

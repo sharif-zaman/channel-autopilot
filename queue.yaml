@@ -24,3 +24,15 @@ order:
   - 022-brute-vs-lsh
   - 023-greedy-vs-beam
   - 024-cosine-dot-euclid
+  - 025-eliza
+  - 026-perceptron
+  - 027-backprop-xor
+  - 028-ngram-model
+  - 029-tfidf-search
+  - 030-word-vectors
+  - 031-rnn-vs-attention
+  - 032-java-records-patterns
+  - 033-mock-llm-server
+  - 034-prompt-templates
+  - 035-chat-memory-summary
+  - 036-timeouts-circuit-breaker

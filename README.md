@@ -96,3 +96,6 @@ Besides the Short cut from each video, a video can have its own Short script: `v
 (see `tools/examples/short.yaml.example`). It has a `title` and a few `scenes` (hook, output, statement, code),
 inherits `main_class` and `expect` from `video.yaml`, and is rendered by the same engine. The build uses it instead
 of the cut-down Short and uploads it private with the title from `short.yaml`.
+
+
+Tip: an `output` scene in a Short can take `only: ["text1", "text2"]` to show just the output lines containing those strings (makes long outputs readable on a phone).

@@ -1,0 +1,17 @@
+title: Stop Gluing Prompt Strings Together
+expect:
+- 'caught: missing variable: lang'
+scenes:
+- kind: hook
+  text: One missing value, and your prompt *breaks quietly*.
+  sub: Java demo
+  pad: 0.3
+  narration: One missing value, and your prompt breaks quietly.
+- kind: output
+  heading: Real output
+  narration: A template with named slots fails loudly with the variable name, and copies strange values
+    as they are.
+- kind: statement
+  heading: Takeaway
+  text: Named slots. *Fail loudly.*
+  narration: Named slots. Fail loudly.
