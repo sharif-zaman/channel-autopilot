@@ -1,4 +1,4 @@
-# Stats for the 28 days to 2026-12-26
+# Stats for the 28 days to 2026-12-27
 
 | Video | Views | Avg view % | Subs gained |
 | --- | --- | --- | --- |
