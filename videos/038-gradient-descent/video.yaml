@@ -1,0 +1,96 @@
+id: 038-gradient-descent
+title: 'Gradient Descent in Java: When the Learning Rate Is Too Big'
+description: 'Gradient descent is how a model learns: measure the error, find which way each number should
+  move, and take a small step. This video fits a line to five points in Java with three learning rates.
+  A small one is slow, a good one lands on the answer, and a big one blows up.
+
+
+  Caveat: this is a two-number toy. Real models have billions of numbers and use extra tricks such as
+  momentum and learning-rate schedules, and the safe learning rate depends on the problem.
+
+
+  Part of the Mini LLM in Java series. Code: see the repository linked on the channel page, folder videos/038-gradient-descent.'
+tags:
+- gradient descent
+- learning rate
+- machine learning
+- optimization
+- Java
+- Mini LLM
+category_id: '28'
+playlist: Mini LLM in Java
+thumbnail_text: LEARNING RATE *TOO BIG*
+thumbnail_sub: Gradient descent in Java
+main_class: GradientDescent
+expect:
+- 'lr 0.05 after 100 steps: w=2.005 b=0.9872'
+- lr 0.20 after 100 steps
+scenes:
+- kind: hook
+  text: How does a model *learn*? It takes *small steps downhill*.
+  sub: Mini LLM in Java, part 2
+  pad: 0.3
+  narration: How does a model learn? It measures its error, and takes a small step downhill. Here it is
+    in Java, and what happens when the step is too big.
+- kind: flow
+  heading: One step of learning
+  nodes:
+  - text: Predict
+    sub: w times x plus b
+  - text: Error
+    sub: how far off
+    tone: warn
+  - text: Gradient
+    sub: which way to move
+    tone: bad
+  - text: Step
+    sub: move a little
+    tone: good
+  narration: One step of learning has four parts. Predict, with w times x plus b. Measure the error. Compute
+    the gradient, which says which way each number should move to reduce the error. Then take a small
+    step in that direction. The size of the step is the learning rate.
+- kind: code
+  file: GradientDescent.java
+  lines:
+  - 14
+  - 25
+  caption: The training loop
+  steps:
+  - - 17
+    - 22
+  - - 23
+    - 24
+  narration: Here is the loop. For each point, we compute the error, and add up how much it pushes w and
+    b. Then we move w and b a little in the opposite direction, scaled by the learning rate. That is all
+    of gradient descent.
+- kind: output
+  heading: Real output from this run
+  narration: We fit a line to five points that follow y equals two x plus one. With a learning rate of
+    point zero one, after a hundred steps we are close, but still slow. With point zero five, we land
+    almost exactly on two and one. With point two, each step overshoots further than the last, and the
+    numbers explode to ten to the power of twenty two.
+- kind: bullets
+  heading: What went wrong at 0.20
+  items:
+  - Each step overshot the bottom
+  - The error grew every step
+  - Steps got bigger, not smaller
+  - Too small is slow, too big diverges
+  narration: Why did point two blow up? Each step overshot the bottom of the valley, and landed higher
+    on the other side. So the next gradient was even bigger, and so was the next step. Too small a learning
+    rate is slow. Too big, and it diverges.
+- kind: bullets
+  heading: Honest notes
+  items:
+  - Two numbers here, billions in real models
+  - Real training adds momentum and schedules
+  - Safe learning rate depends on the problem
+  - 'Watch the loss: if it grows, lower the rate'
+  narration: Honest notes. We trained two numbers. Real models have billions, and real training adds tricks
+    like momentum and learning rate schedules. The safe learning rate depends on the problem. The practical
+    rule is to watch the loss, and if it grows, lower the rate.
+- kind: statement
+  heading: Takeaway
+  text: Small steps. Watch the loss.
+  narration: So take small steps, and watch the loss. Next, what that loss should be for a language model,
+    cross entropy.

@@ -1,0 +1,95 @@
+id: 046-perplexity
+title: What Does Perplexity Mean? Measuring a Language Model in Java
+description: 'Perplexity is the standard score for a language model: e to the power of the average cross-entropy
+  loss. Read it as how many equally likely options the model is torn between at each step. This video
+  computes it in Java for a character model: pure guessing scores 13, which is the vocabulary size, the
+  model scores 5.17 on its training text and 6.81 on new text.
+
+
+  Caveats: a tiny example with add-one smoothing so unseen pairs are not impossible. Perplexity numbers
+  are only comparable between models that use the same text and the same tokenization, so do not compare
+  our 5.17 with a number reported for a real model.
+
+
+  Part of the Mini LLM in Java series. Code: see the repository linked on the channel page, folder videos/046-perplexity.'
+tags:
+- perplexity
+- language model
+- evaluation
+- cross-entropy
+- Java
+- Mini LLM
+category_id: '28'
+playlist: Mini LLM in Java
+thumbnail_text: WHAT IS *PERPLEXITY?*
+thumbnail_sub: Measuring a language model
+main_class: Perplexity
+expect:
+- 'random guessing: perplexity 13.00'
+- 'model on its training text: perplexity 5.17'
+- 'model on new text: perplexity 6.81'
+scenes:
+- kind: hook
+  text: How do you give a language model a *score*? Meet *perplexity*.
+  sub: Mini LLM in Java, part 10
+  pad: 0.3
+  narration: How do you give a language model a score? One standard answer is perplexity. Here it is in
+    Java, in a few lines.
+- kind: bullets
+  heading: The idea
+  items:
+  - Take the average cross-entropy loss
+  - Perplexity = e to the power of that loss
+  - 'Read it as: how many equally likely choices'
+  - Lower is better
+  narration: Here is the idea. Take the average cross entropy loss from video thirty nine. Perplexity
+    is e raised to that number. You can read it as how many equally likely choices the model is torn between
+    at each step. Lower is better. Random guessing among thirteen characters gives exactly thirteen.
+- kind: code
+  file: Perplexity.java
+  lines:
+  - 24
+  - 30
+  caption: Perplexity of a text
+  steps:
+  - - 26
+    - 28
+  - - 29
+    - 29
+  narration: Here is the function. For each pair of neighbor characters, we add the minus log of the probability
+    the model gave to the real next character. Then we divide by the count, to get the average loss, and
+    raise e to that power.
+- kind: code
+  file: Perplexity.java
+  lines:
+  - 8
+  - 16
+  caption: Learning the model from counts
+  steps:
+  - - 11
+    - 11
+  - - 12
+    - 16
+  narration: And here is our model. It counts how often each character follows each other one. It starts
+    every count at one, so a pair we have never seen is unlikely, but not impossible. Without that, new
+    text could get an infinite loss.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output. Random guessing scores thirteen, the number of characters. On its
+    own training text, the model scores five point one seven. On new text it has never seen, it scores
+    six point eight one. Worse, as expected, because the new text has pairs it did not learn.
+- kind: bullets
+  heading: Honest notes
+  items:
+  - Tiny text, so tiny numbers
+  - Only compare models with the same text and tokenizer
+  - Do not compare 5.17 to a real model's score
+  - Perplexity is not the same as being useful
+  narration: Honest notes. This is a tiny example. Perplexity is only comparable between models that use
+    the same text and the same tokenizer, so do not compare our five point one seven with a number reported
+    for a real model. And a low perplexity does not by itself mean a model is useful.
+- kind: statement
+  heading: Takeaway
+  text: 'Perplexity: e to the average loss.'
+  narration: So perplexity is e to the average loss, and it tells you how torn the model is. Next, how
+    to save a trained model, and load it back.

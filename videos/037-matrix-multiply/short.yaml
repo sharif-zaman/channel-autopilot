@@ -1,0 +1,20 @@
+title: Same Math, Different Speed in Java
+expect:
+- 'same result: true'
+scenes:
+- kind: hook
+  text: Same math. Same answer. One loop order is *much slower*.
+  sub: Java demo
+  pad: 0.3
+  narration: Same math. Same answer. One loop order is much slower.
+- kind: output
+  heading: Real output
+  narration: Both orders give the same result. The second reads memory in a straight line, and the timing
+    on screen shows the gap on this run.
+  only:
+  - same result
+  - speedup
+- kind: statement
+  heading: Takeaway
+  text: Access memory *in order*.
+  narration: Access memory in order.

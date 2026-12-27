@@ -1,0 +1,17 @@
+title: What Is Perplexity?
+expect:
+- 'model on new text: perplexity 6.81'
+scenes:
+- kind: hook
+  text: How do you *score* a language model? *Perplexity.*
+  sub: Java demo
+  pad: 0.3
+  narration: How do you score a language model? Perplexity.
+- kind: output
+  heading: Real output
+  narration: Random guessing scores thirteen, the vocabulary size. The model is better on its own text
+    than on new text.
+- kind: statement
+  heading: Takeaway
+  text: 'Perplexity: *e to the average loss*.'
+  narration: Perplexity is e to the average loss.

@@ -36,3 +36,15 @@ order:
   - 034-prompt-templates
   - 035-chat-memory-summary
   - 036-timeouts-circuit-breaker
+  - 037-matrix-multiply
+  - 038-gradient-descent
+  - 039-cross-entropy
+  - 040-training-loop
+  - 041-embedding-layer
+  - 042-positional-encoding
+  - 043-transformer-block
+  - 044-kv-cache
+  - 045-sampling-loop
+  - 046-perplexity
+  - 047-save-load-weights
+  - 048-mini-llm-end-to-end

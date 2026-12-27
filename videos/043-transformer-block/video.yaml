@@ -1,0 +1,106 @@
+id: 043-transformer-block
+title: What Is Inside a Transformer Block? A Tiny One in Java
+description: 'A transformer block is two steps wrapped in shortcuts: attention, then a small feed-forward
+  network, each added back to its input. This video builds one in Java with 3 tokens and 4 numbers per
+  token, and checks the key property of a language-model block: with a causal mask, changing the last
+  token does not change the output for the first token.
+
+
+  Caveats: one head, one block, random untrained weights, and layer norm without learned scale. Real models
+  stack many blocks, use several attention heads, and differ in details such as where the normalization
+  goes.
+
+
+  Part of the Mini LLM in Java series. Code: see the repository linked on the channel page, folder videos/043-transformer-block.'
+tags:
+- transformer
+- attention
+- residual connection
+- feed-forward
+- Java
+- Mini LLM
+category_id: '28'
+playlist: Mini LLM in Java
+thumbnail_text: INSIDE A *TRANSFORMER*
+thumbnail_sub: A tiny block in Java
+main_class: Block
+expect:
+- input 3x4 -> output 3x4
+- 'first token output unchanged: true'
+- 'last token output changed: true'
+scenes:
+- kind: hook
+  text: A *transformer block* in about *80 lines* of Java.
+  sub: Mini LLM in Java, part 7
+  pad: 0.3
+  narration: A transformer block, in about eighty lines of Java. It is attention from video thirteen,
+    plus one more idea, wrapped in shortcuts.
+- kind: flow
+  heading: One block
+  nodes:
+  - text: Normalize
+    sub: keep numbers in range
+  - text: Attention
+    sub: mix in earlier tokens
+    tone: warn
+  - text: Add back
+    sub: residual shortcut
+    tone: good
+  - text: Feed-forward
+    sub: think per token, add back
+    tone: bad
+  narration: Here is one block. First normalize the numbers, so they stay in a sensible range. Then attention
+    mixes in information from earlier tokens, and the result is added back to the input. That shortcut
+    is called a residual. Then a small feed forward network processes each token on its own, and its result
+    is added back too.
+- kind: code
+  file: Block.java
+  lines:
+  - 38
+  - 50
+  caption: Attention with a causal mask
+  steps:
+  - - 38
+    - 38
+  - - 43
+    - 47
+  - - 48
+    - 49
+  narration: This is attention, with one important detail. For token i, the loop only goes up to i, so
+    a token can only look back, never forward. That is the causal mask. First we make queries, keys and
+    values. Then we score, softmax, and mix the values.
+- kind: code
+  file: Block.java
+  lines:
+  - 61
+  - 67
+  caption: 'The block: two steps, two shortcuts'
+  steps:
+  - - 62
+    - 62
+  - - 63
+    - 66
+  narration: And here is the block itself. Normalize, run attention, and add the result to the input.
+    Then normalize again, expand with the first weight matrix, keep only positive values, shrink back
+    with the second matrix, and add the result again.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output. Three tokens with four numbers each go in, and three tokens with
+    four numbers each come out. The shape stays the same, so blocks can be stacked. Then the test. We
+    change only the last token. The first token's output is unchanged, which is what the causal mask promises.
+    And the last token's output does change.
+- kind: bullets
+  heading: Honest notes
+  items:
+  - One head, one block, random weights
+  - Nothing here is trained
+  - Real models stack many blocks
+  - 'Details differ: where normalization goes, how many heads'
+  narration: Honest notes. This block has one head, and random untrained weights. Real models stack many
+    blocks, use several heads, and differ in details, like where the normalization goes. But the pieces
+    are the ones you just saw.
+- kind: statement
+  heading: Takeaway
+  text: Attention + feed-forward, with shortcuts.
+  narration: So a block is attention, plus a feed forward network, with shortcuts. Next, why generating
+    text is faster with a key value cache.

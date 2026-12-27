@@ -1,0 +1,91 @@
+id: 039-cross-entropy
+title: Why Do Language Models Train on Cross-Entropy, Not Squared Error?
+description: 'Language models predict a probability for every possible next word, and the loss is minus
+  the log of the probability they gave to the right one. This video compares cross-entropy with squared
+  error in Java and shows the gradient for a softmax output: simply the predicted probability minus the
+  truth.
+
+
+  Caveat: three classes and made-up scores. A real vocabulary has tens of thousands of options, but the
+  formulas are the same.
+
+
+  Part of the Mini LLM in Java series. Code: see the repository linked on the channel page, folder videos/039-cross-entropy.'
+tags:
+- cross-entropy
+- loss function
+- softmax
+- language model
+- Java
+- Mini LLM
+category_id: '28'
+playlist: Mini LLM in Java
+thumbnail_text: '*CONFIDENT* AND *WRONG*'
+thumbnail_sub: Cross-entropy in Java
+main_class: CrossEntropy
+expect:
+- p=0.01  cross-entropy 4.605  squared 0.980
+- 'answer 2: loss 3.349'
+scenes:
+- kind: hook
+  text: A model that is *confident and wrong* should be punished *hard*.
+  sub: Mini LLM in Java, part 3
+  pad: 0.3
+  narration: A model that is confident and wrong should be punished hard. Cross entropy does exactly that.
+    Let us see it in Java.
+- kind: bullets
+  heading: The idea
+  items:
+  - The model gives a probability to every word
+  - Loss = minus log of the right word's probability
+  - 'Right and sure: loss near 0'
+  - 'Wrong and sure: loss grows fast'
+  narration: The idea is simple. The model gives a probability to every possible word. The loss is minus
+    the log of the probability it gave to the right word. If it gave the right word a high probability,
+    the loss is near zero. If it gave the right word a tiny probability, the loss grows fast.
+- kind: code
+  file: CrossEntropy.java
+  lines:
+  - 14
+  - 22
+  caption: Cross-entropy next to squared error
+  steps:
+  - - 17
+    - 22
+  narration: Here we try four probabilities for the right answer, and compute two losses. Cross entropy
+    is minus the log of p. Squared error is one minus p, squared.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output. When the model gives the right answer ninety percent, both losses
+    are small. But when it gives only one percent, squared error is at most about one, while cross entropy
+    is four point six, and keeps growing as the probability gets closer to zero. That strong push is what
+    we want when the model is confidently wrong. The lines below show a softmax over three scores. If
+    the right answer was the third one, the loss is three point three four nine.
+- kind: code
+  file: CrossEntropy.java
+  lines:
+  - 26
+  - 32
+  caption: The gradient is p minus truth
+  steps:
+  - - 28
+    - 31
+  narration: And here is the nice part. With softmax and cross entropy, the gradient for each score is
+    just the predicted probability, minus one for the right answer, or minus zero for the others. For
+    the third answer, the gradient is minus point nine six five on the right one, which pushes its score
+    up strongly.
+- kind: bullets
+  heading: Honest notes
+  items:
+  - Three classes here, tens of thousands in real models
+  - Made-up scores
+  - Cross-entropy is the standard loss for next-word prediction
+  - Other losses exist for other tasks
+  narration: Honest notes. We used three classes and made up scores. A real vocabulary has tens of thousands
+    of options, but the formulas are the same. Cross entropy is the standard loss for next word prediction.
+    Other tasks, like predicting a number, use other losses.
+- kind: statement
+  heading: Takeaway
+  text: 'Next: a training loop that learns from real text.'
+  narration: So cross entropy punishes confident mistakes, and gives a clean gradient. Next, we put it
+    all together in a training loop that learns from text.

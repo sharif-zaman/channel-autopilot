@@ -1,0 +1,17 @@
+title: A Mini LLM in One Java File
+expect:
+- '3. load: same weights = true'
+scenes:
+- kind: hook
+  text: Train. Save. Load. *Write.* A mini LLM in one file.
+  sub: Java demo
+  pad: 0.3
+  narration: Train. Save. Load. Write. A mini language model in one file.
+- kind: output
+  heading: Real output
+  narration: Perplexity falls from twelve to two point three, the weights survive a save and load, and
+    the model writes. The writing is gibberish, but every piece works.
+- kind: statement
+  heading: Takeaway
+  text: The big ones *scale up* these pieces.
+  narration: The big ones scale up these pieces.

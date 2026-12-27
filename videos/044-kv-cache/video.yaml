@@ -1,0 +1,89 @@
+id: 044-kv-cache
+title: 'KV Cache in Java: Cutting 4,224 Projections to 192'
+description: 'When a model writes text one token at a time, each new token needs the keys and values of
+  all earlier tokens. Recomputing them every step repeats the same work. This video generates 64 steps
+  both ways in Java: without a cache it does 4,224 matrix-vector projections, with a cache it does 192,
+  and the outputs are identical.
+
+
+  Caveats: this saves the key and value projections, not the attention scores, which still look at every
+  earlier token. The cache also costs memory: here 1,024 numbers, and it grows with every token. One head
+  and 8 numbers per token.
+
+
+  Part of the Mini LLM in Java series. Code: see the repository linked on the channel page, folder videos/044-kv-cache.'
+tags:
+- KV cache
+- inference
+- attention
+- LLM
+- Java
+- Mini LLM
+category_id: '28'
+playlist: Mini LLM in Java
+thumbnail_text: 'KV CACHE: *4224 TO 192*'
+thumbnail_sub: Faster text generation, in Java
+main_class: KvCache
+expect:
+- 'same outputs: true'
+- 'projections without cache: 4224'
+- 'projections with cache: 192'
+scenes:
+- kind: hook
+  text: Writing the *100th word* should not redo the work for the *first 99*.
+  sub: Mini LLM in Java, part 8
+  pad: 0.3
+  narration: Writing the hundredth word should not redo the work for the first ninety nine. A key value
+    cache avoids that. Here is the count, in Java.
+- kind: bullets
+  heading: The waste
+  items:
+  - A model writes one token at a time
+  - Each new token attends to all earlier ones
+  - Earlier keys and values never change
+  - So save them instead of recomputing
+  narration: Here is the waste. A model writes one token at a time, and each new token attends to all
+    earlier tokens, using their keys and values. But the earlier keys and values never change. So instead
+    of recomputing them at every step, save them.
+- kind: code
+  file: KvCache.java
+  lines:
+  - 45
+  - 55
+  caption: 'Without a cache: redo everything'
+  steps:
+  - - 47
+    - 54
+  narration: Without a cache, at every step we loop over all the earlier tokens, and compute their keys
+    and values again. We count every projection.
+- kind: code
+  file: KvCache.java
+  lines:
+  - 57
+  - 65
+  caption: 'With a cache: add one'
+  steps:
+  - - 60
+    - 64
+  narration: With a cache, each step adds just one new key and one new value to the lists, then attends
+    over the lists.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output, for sixty four steps. The two versions give the same outputs. Without
+    the cache, we did forty two hundred twenty four projections. With the cache, one hundred ninety two.
+    That is about twenty two times fewer. And the cache holds one thousand twenty four numbers.
+- kind: bullets
+  heading: Honest notes
+  items:
+  - Saves projections, not attention scores
+  - The cache grows with every token
+  - 'Real models: many layers and heads'
+  - Memory is the cost of the speedup
+  narration: Honest notes. The cache saves the projections, but attention still looks at every earlier
+    token. And the cache costs memory. It grows with every token, and in real models, with every layer
+    and head. So the speed up is paid for with memory.
+- kind: statement
+  heading: Takeaway
+  text: Don't recompute. Cache it.
+  narration: So do not recompute what never changes. Cache it. Next, how the model picks each next token,
+    with the sampling loop.

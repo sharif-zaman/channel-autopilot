@@ -1,0 +1,92 @@
+id: 041-embedding-layer
+title: Is an Embedding Layer Just a Lookup Table? Java Demo
+description: 'An embedding layer turns a token id into a vector. Mathematically it is a one-hot vector
+  multiplied by a matrix, but that multiplication just picks out one row. This video shows in Java that
+  both give the same answer, counts the work each would take, and shows that one training update changes
+  only the row of the token that was used.
+
+
+  Caveat: the numbers here are random. In a real model the rows are learned during training, and real
+  vocabularies and vectors are much bigger.
+
+
+  Part of the Mini LLM in Java series. Code: see the repository linked on the channel page, folder videos/041-embedding-layer.'
+tags:
+- embedding layer
+- embeddings
+- one-hot
+- language model
+- Java
+- Mini LLM
+category_id: '28'
+playlist: Mini LLM in Java
+thumbnail_text: EMBEDDING = *LOOKUP TABLE?*
+thumbnail_sub: Embedding layer in Java
+main_class: Embedding
+expect:
+- 'one-hot x matrix == row lookup: true'
+- 'rows changed by one update: [3]'
+scenes:
+- kind: hook
+  text: An embedding layer sounds fancy. It is *a table of rows*.
+  sub: Mini LLM in Java, part 5
+  pad: 0.3
+  narration: An embedding layer sounds fancy. It is a table of rows. Let us prove it in Java.
+- kind: bullets
+  heading: The idea
+  items:
+  - Each token has an id
+  - The table has one row of numbers per token
+  - Token in, its row out
+  - Rows start random, training improves them
+  narration: Here is the idea. Every token has an id. The embedding table has one row of numbers for each
+    token. Give it a token, and you get its row. The rows start out random, and training improves them.
+- kind: code
+  file: Embedding.java
+  lines:
+  - 11
+  - 18
+  caption: One-hot times matrix, or just a lookup
+  steps:
+  - - 13
+    - 15
+  - - 16
+    - 18
+  narration: Here are two ways to get the same thing. First, a one hot vector, with a one at the token
+    and zeros everywhere else, multiplied by the matrix. Second, just take the row. We check whether the
+    two answers are equal.
+- kind: code
+  file: Embedding.java
+  lines:
+  - 27
+  - 34
+  caption: A training update touches one row
+  steps:
+  - - 30
+    - 30
+  - - 31
+    - 34
+  narration: Now a training update. We move only the row of the token we used, and then check which rows
+    of the table changed.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output. The one hot multiplication and the row lookup are equal. The multiplication
+    takes twenty four multiplications for this tiny table, while the lookup only copies four numbers.
+    With fifty thousand tokens and four thousand ninety six dimensions, the multiplication would be over
+    two hundred million multiplications for every token. And one update changed only row three, the row
+    we used.
+- kind: bullets
+  heading: Honest notes
+  items:
+  - Random numbers here, learned in real models
+  - Real code does the lookup, not the matmul
+  - Real tables are far bigger
+  - Same table can be reused at the output
+  narration: Honest notes. The numbers here are random, and in a real model they are learned. Real code
+    does the lookup, never the one hot multiplication. And the tables are much bigger. In some models,
+    the same table is also reused at the output.
+- kind: statement
+  heading: Takeaway
+  text: Embedding = a learned lookup table.
+  narration: So an embedding is a learned lookup table. Next, a problem it leaves open. Where does the
+    word order come from?

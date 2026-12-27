@@ -1,0 +1,90 @@
+id: 037-matrix-multiply
+title: Does Loop Order Change Matrix Multiply Speed? Measured in Java
+description: 'Every neural network is mostly matrix multiplication. This video multiplies two 400 by 400
+  matrices in Java with two loop orders that give the same answer, and times both. The second order walks
+  memory in a straight line, which computers handle much faster.
+
+
+  Caveat: the timings on screen come from one run on one machine, so your numbers will differ. The order
+  of the results usually holds, but measure on your own computer. This is plain loops, not a tuned library.
+
+
+  Part of the Mini LLM in Java series. Code: see the repository linked on the channel page, folder videos/037-matrix-multiply.'
+tags:
+- matrix multiplication
+- performance
+- cache
+- neural networks
+- Java
+- Mini LLM
+category_id: '28'
+playlist: Mini LLM in Java
+thumbnail_text: SAME MATH, *MUCH SLOWER?*
+thumbnail_sub: Matrix multiply in Java
+main_class: MatMul
+expect:
+- 'same result: true'
+scenes:
+- kind: hook
+  text: Same math. Same answer. One version is *much slower*.
+  sub: Mini LLM in Java, part 1
+  pad: 0.3
+  narration: Same math, same answer, and one version is much slower. This is the first video in a series
+    where we build a tiny language model in Java, and we start with the operation that does most of the
+    work.
+- kind: bullets
+  heading: Why start here
+  items:
+  - A neural network is mostly matrix multiplies
+  - A language model does them billions of times
+  - Loop order changes memory access
+  - Same result, different speed
+  narration: Why start here? A neural network is mostly matrix multiplications. A language model does
+    them billions of times, so even small speed differences matter. In Java, the order of the loops changes
+    how the computer walks through memory, and that changes the speed, without changing the result.
+- kind: code
+  file: MatMul.java
+  lines:
+  - 4
+  - 11
+  caption: 'Order one: i, j, k'
+  steps:
+  - - 7
+    - 9
+  narration: Here is the textbook version. For each row of a, and each column of b, it adds up a times
+    b over k. The inner loop reads b of k, j. That means it jumps down a column, from one row array to
+    the next, on every step.
+- kind: code
+  file: MatMul.java
+  lines:
+  - 13
+  - 22
+  caption: 'Order two: i, k, j'
+  steps:
+  - - 15
+    - 16
+  - - 18
+    - 19
+  narration: Here is the same math with the loops reordered. We take one value of a, and add it times
+    a whole row of b into a whole row of c. The inner loop now moves along a row, one neighbor after another.
+    Memory caches love that.
+- kind: output
+  heading: Real output from this run
+  narration: First, we check that both orders give the same answer. They do. Then we time both, and take
+    the best of four runs. The numbers on screen are from this run. On most computers, the second order
+    wins clearly, and the gap grows as the matrices get bigger.
+- kind: bullets
+  heading: Honest notes
+  items:
+  - 'One run, one machine: measure yours'
+  - Plain loops, not a tuned library
+  - Real GPUs and libraries tile the work
+  - 'The idea: access memory in order'
+  narration: Honest notes. These timings are one run on one machine, so measure on yours. This is plain
+    loops, and real libraries and GPUs do much smarter tricks, like working on small tiles. The lesson
+    is simple. Access memory in order.
+- kind: statement
+  heading: Takeaway
+  text: 'Next: how a model learns. Gradient descent.'
+  narration: So loop order matters, even when the math is identical. Next in the series, how a model learns,
+    with gradient descent.

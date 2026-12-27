@@ -1,0 +1,103 @@
+id: 048-mini-llm-end-to-end
+title: 'A Complete Mini LLM in Java: Train, Save, Load, Write'
+description: 'This video puts the pieces of the Mini LLM series together in one Java program: train a
+  character model with cross-entropy and gradient descent, report its perplexity, save the weights to
+  a file, load them back, and generate text with a temperature.
+
+
+  Honest scope: this model only looks at the previous character and learned from one 44-character sentence,
+  so its writing is gibberish. A real LLM adds token embeddings, many attention blocks, far more data
+  and far more compute, but the loop, the loss and the sampling are the same ideas.
+
+
+  Part of the Mini LLM in Java series. Code: see the repository linked on the channel page, folder videos/048-mini-llm-end-to-end.'
+tags:
+- LLM from scratch
+- language model
+- training
+- Java
+- Mini LLM
+- AI explained
+category_id: '28'
+playlist: Mini LLM in Java
+thumbnail_text: A *MINI LLM*, END TO END
+thumbnail_sub: Train, save, load, write
+main_class: MiniLlm
+expect:
+- '1. train: perplexity 12.00 -> 2.30'
+- '2. save: 1152 bytes'
+- '3. load: same weights = true'
+scenes:
+- kind: hook
+  text: Train it. Save it. Load it. *Make it write.* A *mini LLM* in one Java file.
+  sub: Mini LLM in Java, part 12
+  pad: 0.3
+  narration: Train it. Save it. Load it. Make it write. A mini language model, in one Java file, using
+    everything from this series.
+- kind: flow
+  heading: The whole pipeline
+  nodes:
+  - text: Train
+    sub: loss + gradient descent
+  - text: Save
+    sub: weights to a file
+    tone: warn
+  - text: Load
+    sub: same numbers back
+    tone: good
+  - text: Write
+    sub: pick, append, repeat
+    tone: bad
+  narration: The whole pipeline has four steps. Train, with the loss and gradient descent. Save the weights
+    to a file. Load them back. And write, by picking the next character, appending it, and repeating.
+- kind: code
+  file: MiniLlm.java
+  lines:
+  - 26
+  - 36
+  caption: 'Training: the inner loop'
+  steps:
+  - - 29
+    - 32
+  - - 34
+    - 35
+  narration: This is the training loop from video forty. For every pair of characters, softmax gives probabilities,
+    the loss adds up, and the gradient is p minus the truth. After all pairs, every weight takes a small
+    step downhill.
+- kind: code
+  file: MiniLlm.java
+  lines:
+  - 79
+  - 91
+  caption: Train, save, load, write
+  steps:
+  - - 79
+    - 83
+  - - 85
+    - 87
+  - - 88
+    - 91
+  narration: And here is the main program. Train for four hundred rounds, and print the perplexity before
+    and after. Save the weights to a file. Load them into a fresh matrix, and check that they are identical.
+    Then write forty characters from the loaded model, with a temperature of point eight.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output. Perplexity falls from twelve, which is guessing, to two point three.
+    The saved file is eleven hundred fifty two bytes. The loaded weights are identical. And the loaded
+    model writes. It is not good writing, but every piece worked, from the loss to the file to the sampling.
+- kind: bullets
+  heading: Honest notes
+  items:
+  - Sees only the previous character
+  - Learned from one 44-character sentence
+  - 'Real LLMs: embeddings, many attention blocks (video 43)'
+  - Far more data and compute, same core ideas
+  narration: Honest notes. This model sees only the previous character, and learned from one short sentence,
+    so the writing is gibberish. A real model adds embeddings, and many attention blocks, like in video
+    forty three, and is trained on far more data with far more compute. But the loop, the loss, and the
+    sampling are the same ideas.
+- kind: statement
+  heading: Takeaway
+  text: You now know what the big ones are scaling up.
+  narration: So now you know the pieces that the big models scale up. Thanks for following the series.
+    More Java and A I explainers are coming.

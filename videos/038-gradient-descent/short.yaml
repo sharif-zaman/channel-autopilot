@@ -1,0 +1,20 @@
+title: When the Learning Rate Is Too Big
+expect:
+- lr 0.20 after 100 steps
+scenes:
+- kind: hook
+  text: Learning rate *0.05* learns. Learning rate *0.20* explodes.
+  sub: Java demo
+  pad: 0.3
+  narration: Learning rate point zero five learns. Learning rate point two explodes.
+- kind: output
+  heading: Real output
+  narration: A good rate lands on the answer. A rate that is too big overshoots further every step, until
+    the numbers blow up.
+  only:
+  - lr 0.05
+  - lr 0.20
+- kind: statement
+  heading: Takeaway
+  text: Too big *diverges*. Watch the loss.
+  narration: Too big diverges. Watch the loss.

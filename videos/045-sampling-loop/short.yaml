@@ -1,0 +1,17 @@
+title: How an LLM Picks the Next Word
+expect:
+- 'greedy : the the the the'
+scenes:
+- kind: hook
+  text: An LLM writes by *picking one token*, again and again.
+  sub: Java demo
+  pad: 0.3
+  narration: An LLM writes by picking one token, again and again.
+- kind: output
+  heading: Real output
+  narration: Greedy gets stuck repeating. Higher temperatures add variety, and mistakes. The text is gibberish
+    because this toy sees one character.
+- kind: statement
+  heading: Takeaway
+  text: Pick. Append. *Repeat.*
+  narration: Pick. Append. Repeat.

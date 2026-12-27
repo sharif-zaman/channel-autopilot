@@ -1,0 +1,17 @@
+title: A Transformer Block in 80 Lines
+expect:
+- 'first token output unchanged: true'
+scenes:
+- kind: hook
+  text: A *transformer block* in about eighty lines of Java.
+  sub: Java demo
+  pad: 0.3
+  narration: A transformer block, in about eighty lines of Java.
+- kind: output
+  heading: Real output
+  narration: Three tokens in, three tokens out. Change only the last token, and the first token's output
+    stays the same. That is the causal mask.
+- kind: statement
+  heading: Takeaway
+  text: Attention + feed-forward, with *shortcuts*.
+  narration: Attention plus feed forward, with shortcuts.

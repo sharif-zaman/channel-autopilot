@@ -1,0 +1,16 @@
+title: Save and Load Model Weights in Java
+expect:
+- 'loaded weights equal: true'
+scenes:
+- kind: hook
+  text: A trained model is *just numbers*. Save them.
+  sub: Java demo
+  pad: 0.3
+  narration: A trained model is just numbers. Save them.
+- kind: output
+  heading: Real output
+  narration: Every number comes back identical, and a file that is not ours is rejected.
+- kind: statement
+  heading: Takeaway
+  text: Header. Shape. Numbers. *Check on load.*
+  narration: Header, shape, numbers. Check on load.

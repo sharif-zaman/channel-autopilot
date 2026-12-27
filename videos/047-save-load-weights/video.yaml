@@ -1,0 +1,101 @@
+id: 047-save-load-weights
+title: Saving and Loading Model Weights in Java
+description: 'A trained model is just numbers in memory until you save them. This video writes a weight
+  matrix to a binary file in Java with a small header, a magic number and the shape, loads it back, and
+  checks that every number is identical. It also shows the loader rejecting a file that is not a weights
+  file.
+
+
+  Caveats: this is a simple teaching format, with doubles at 8 bytes each and no version or checksum.
+  Real models use established formats, such as safetensors or GGUF, and often store fewer bits per number,
+  as in video 21.
+
+
+  Part of the Mini LLM in Java series. Code: see the repository linked on the channel page, folder videos/047-save-load-weights.'
+tags:
+- save model
+- model weights
+- binary file
+- DataOutputStream
+- Java
+- Mini LLM
+category_id: '28'
+playlist: Mini LLM in Java
+thumbnail_text: SAVE THE *WEIGHTS*
+thumbnail_sub: Saving and loading in Java
+main_class: SaveLoad
+expect:
+- saved 144 numbers, 1164 bytes
+- 'loaded weights equal: true'
+- 'bad file rejected: not a weights file'
+scenes:
+- kind: hook
+  text: A trained model is just *numbers*. Save them, and it *survives a restart*.
+  sub: Mini LLM in Java, part 11
+  pad: 0.3
+  narration: A trained model is just numbers. Save them, and the model survives a restart. Here is how,
+    in Java.
+- kind: flow
+  heading: The file layout
+  nodes:
+  - text: Magic number
+    sub: marks our format
+  - text: Shape
+    sub: rows and columns
+    tone: warn
+  - text: Numbers
+    sub: 8 bytes each, in order
+    tone: good
+  - text: Check on load
+    sub: 'wrong magic: reject'
+    tone: bad
+  narration: Here is the file layout. First, a magic number, which marks the file as ours. Then the shape,
+    the number of rows and columns. Then the numbers themselves, eight bytes each, in order. When loading,
+    we check the magic number first, and reject anything that does not match.
+- kind: code
+  file: SaveLoad.java
+  lines:
+  - 8
+  - 17
+  caption: 'Save: header, then numbers'
+  steps:
+  - - 11
+    - 13
+  - - 14
+    - 15
+  narration: Saving is short. Write the magic number, then the number of rows and columns. Then write
+    every weight, row by row.
+- kind: code
+  file: SaveLoad.java
+  lines:
+  - 19
+  - 29
+  caption: 'Load: check, then read'
+  steps:
+  - - 22
+    - 23
+  - - 24
+    - 27
+  narration: Loading does the same in reverse. Read the magic number, and refuse if it is wrong. Then
+    read the shape, make a matrix of that size, and read every number back, in the same order.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output. We saved one hundred forty four numbers, twelve by twelve, in eleven
+    hundred sixty four bytes. That is eight bytes per number, plus a twelve byte header. We loaded them
+    back, and every number is equal. And when we try to load a text file, it is rejected, with the message,
+    not a weights file.
+- kind: bullets
+  heading: Honest notes
+  items:
+  - Simple teaching format
+  - No version number or checksum
+  - 'Real models: safetensors, GGUF, and others'
+  - Real models often store fewer bits (video 21)
+  narration: Honest notes. This is a simple teaching format. It has no version number and no checksum.
+    Real models use established formats, such as safetensors or G G U F, and they often store fewer bits
+    per number, like we saw in video twenty one.
+- kind: statement
+  heading: Takeaway
+  text: Header, shape, numbers. Check on load.
+  narration: So save a header, the shape, and the numbers, and check the header on load. Next, we put
+    the whole series together, in one program.

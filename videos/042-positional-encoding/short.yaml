@@ -1,0 +1,19 @@
+title: Why Word Order Needs Help
+expect:
+- 'with positions: dog looks the same first or last: false'
+scenes:
+- kind: hook
+  text: Dog bites man. Man bites dog. *Attention alone can't tell.*
+  sub: Java demo
+  pad: 0.3
+  narration: Dog bites man. Man bites dog. Attention alone cannot tell.
+- kind: output
+  heading: Real output
+  narration: Without positions, dog looks the same first or last. Add a position signal, and it looks
+    different.
+  only:
+  - dog looks
+- kind: statement
+  heading: Takeaway
+  text: Add *position* before attention.
+  narration: Add position before attention.

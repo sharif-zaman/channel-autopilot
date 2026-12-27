@@ -1,0 +1,20 @@
+title: A Tiny LLM Learns in 400 Steps
+expect:
+- epoch 400  loss 0.834
+scenes:
+- kind: hook
+  text: Watch a tiny language model go from *guessing* to *knowing*.
+  sub: Java demo
+  pad: 0.3
+  narration: Watch a tiny language model go from guessing to knowing.
+- kind: output
+  heading: Real output
+  narration: The loss falls from two point four eight five, the cost of guessing, to zero point eight
+    three four. It only memorizes one short sentence.
+  only:
+  - epoch   0
+  - epoch 400
+- kind: statement
+  heading: Takeaway
+  text: Predict. Measure. *Step.* Repeat.
+  narration: Predict. Measure. Step. Repeat.

@@ -1,0 +1,20 @@
+title: Why Models Train on Cross-Entropy
+expect:
+- p=0.01  cross-entropy 4.605  squared 0.980
+scenes:
+- kind: hook
+  text: Confident and wrong? *Punish it hard.*
+  sub: Java demo
+  pad: 0.3
+  narration: Confident and wrong? Punish it hard.
+- kind: output
+  heading: Real output
+  narration: At one percent on the right answer, cross entropy is four point six. Squared error is at
+    most about one.
+  only:
+  - p=0.90
+  - p=0.01
+- kind: statement
+  heading: Takeaway
+  text: Cross-entropy *punishes confident mistakes*.
+  narration: Cross entropy punishes confident mistakes.

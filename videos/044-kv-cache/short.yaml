@@ -1,0 +1,17 @@
+title: 'KV Cache: 4224 to 192'
+expect:
+- 'projections with cache: 192'
+scenes:
+- kind: hook
+  text: Don't redo the work for the *first 99 words*.
+  sub: Java demo
+  pad: 0.3
+  narration: Do not redo the work for the first ninety nine words.
+- kind: output
+  heading: Real output
+  narration: Same outputs, with about twenty two times fewer projections. The price is memory for the
+    cache.
+- kind: statement
+  heading: Takeaway
+  text: Don't recompute. *Cache it.*
+  narration: Do not recompute. Cache it.

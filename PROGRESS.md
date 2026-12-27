@@ -63,10 +63,23 @@ Practical: 033 mock LLM server for tests; 034 prompt templates in Java; 035 chat
 - [x] B3-3. Done: 031-rnn-vs-attention, 032-java-records-patterns, 033-mock-llm-server
 - [x] B3-4. Done: 034-prompt-templates, 035-chat-memory-summary, 036-timeouts-circuit-breaker. Java ran, expect lines pass, silent test render OK (2:24, 2:07, 2:41). Generator tools/gen_batch3_g4.py. Honest notes: 035 summarizer is a stand-in that loses the name; 036 is a teaching version, not thread-safe.
 - [x] B3-5. Done: short.yaml for 025-036 (tools/gen_shorts_g3.py), all rendered 1080x1920, 14-22 s. New optional `only:` on output scenes (035 uses it). Output text is small on phones for long outputs.
-- [ ] B3-6. Queue, test render, zip, Windows steps
+- [x] B3-6. Done: queue.yaml lists 001-036; channel-update-7.zip built (72 files, no config/state/out/secrets). User applies zip, then Build next batch (next = 025-036 once 013-024 published).
 
-## Batch 4 (037-048) - rough draft only, not started
-Theme "Build a mini LLM stack in Java": vectors and matrices; gradient descent; loss and cross-entropy; softmax/temperature recap-free; a tiny training loop; embedding layer; one transformer block; KV cache; sampling loop; evaluation (perplexity); saving/loading weights; putting it together. Decide after batch 2 stats.
+## Batch 4 (037-048) - "Build a mini LLM stack in Java" (must be uploaded by ~Dec 30 so it can start Jan 1)
+Stats check 2026-12-27: 28-day views were 0-3 per video, so no conclusions about topics yet. Plan keeps the proven template; each video is a small, measured, runnable piece. No video re-explains earlier ones (link to them by number).
+Planned list (approve or change):
+037 matrix-multiply (loop order measured) | 038 gradient-descent (learning rate too big diverges) | 039 cross-entropy (confident and wrong costs most)
+040 training-loop (tiny character model learns from text) | 041 embedding-layer (lookup = one-hot times matrix) | 042 positional-encoding (sin/cos, why order needs it)
+043 transformer-block (toy, shapes and residual) | 044 kv-cache (multiplications counted with and without) | 045 sampling-loop (generate with the trained model)
+046 perplexity (from loss) | 047 save-load-weights (round trip check) | 048 putting-it-together (train, save, load, generate)
+Playlist: new "Mini LLM in Java" for all 12. Experiment this batch: titles in half the videos phrased as a question.
+- [x] B4-0. Plan written 2026-12-27
+- [x] B4-1. Done: 037-matrix-multiply, 038-gradient-descent, 039-cross-entropy. Java ran, expect lines pass, silent test render OK (2:00, 2:04, 2:10). Generator tools/gen_batch4_g1.py. 037 timings vary by machine (narration is qualitative; only "same result: true" is checked). Titles: 037 and 039 are questions (title experiment).
+- [x] B4-2. Done: 040-training-loop, 041-embedding-layer, 042-positional-encoding. Java ran, expect lines pass, silent test render OK (2:06, 1:44, 1:56). Generator tools/gen_batch4_g2.py. Notes: 040 memorizes one sentence, still improving at 400 steps; 042 cites Vaswani 2017 sec 3.5, sinusoidal only. Question-titles so far: 037, 039, 041.
+- [x] B4-3. Done: 043-transformer-block, 044-kv-cache, 045-sampling-loop. Java ran, expect lines pass, silent test render OK (1:59, 1:36, 1:51). Generator tools/gen_batch4_g3.py. Notes: 043 one head, untrained, causal-mask test passes; 044 counts projections (4224 vs 192), not time, cache costs memory; 045 gibberish by design (one-char model), temp rescales counts. Question-titles so far: 037, 039, 041, 043.
+- [x] B4-4. Done: 046-perplexity, 047-save-load-weights, 048-mini-llm-end-to-end. Java ran, expect lines pass, silent test render OK (2:00, 1:45, 1:57). Generator tools/gen_batch4_g4.py. Notes: 046 first held-out text accidentally had identical bigrams to train (same perplexity) -> replaced; add-one smoothing, only comparable within same text+tokenizer; 047 simple teaching format; 048 gibberish by design, ends series. Question-titles: 037, 039, 041, 043, 046.
+- [x] B4-5. Done: short.yaml for 037-048 (tools/gen_shorts_g4.py), all rendered 1080x1920, 13-23 s; `only:` used to trim long outputs. Output text small on phones for long lines (038, 042).
+- [ ] B4-6. Queue, test render, zip (channel-update-8.zip), Windows steps
 
 ## Where things live
 queue.yaml = order of all videos (a batch = next 12 unpublished, videos_per_batch in config.yaml); videos/<id>/video.yaml = one video's details; state/published.json = what is uploaded; PROGRESS.md = plans and progress.

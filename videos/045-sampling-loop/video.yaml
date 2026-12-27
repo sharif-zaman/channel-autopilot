@@ -1,0 +1,99 @@
+id: 045-sampling-loop
+title: 'Temperature and Sampling in Java: How a Model Writes Text'
+description: 'A language model writes by repeating one step: get probabilities for the next token, pick
+  one, add it, repeat. This video runs that loop in Java on a tiny character model built from counts,
+  with greedy picking and three temperatures, to show why greedy repeats itself and high temperature gets
+  messy.
+
+
+  Caveats: the model only sees the previous character and was built from one 44-character sentence, so
+  all of the output is gibberish; what matters is the behavior of the loop. The counts are the table that
+  training with cross-entropy, as in video 40, approaches for a model like this. Temperature here rescales
+  the counts, which is the same as dividing log-counts by the temperature.
+
+
+  Part of the Mini LLM in Java series. Code: see the repository linked on the channel page, folder videos/045-sampling-loop.'
+tags:
+- sampling
+- temperature
+- text generation
+- greedy decoding
+- Java
+- Mini LLM
+category_id: '28'
+playlist: Mini LLM in Java
+thumbnail_text: HOW AN LLM *PICKS WORDS*
+thumbnail_sub: Sampling loop in Java
+main_class: Generate
+expect:
+- 'greedy : the the the the'
+- 'temp 1.0: '
+scenes:
+- kind: hook
+  text: 'An LLM writes by *one step, repeated*: *pick the next token*.'
+  sub: Mini LLM in Java, part 9
+  pad: 0.3
+  narration: A language model writes by repeating one step. Pick the next token. Here is the loop in Java,
+    with a tiny model.
+- kind: flow
+  heading: The generation loop
+  nodes:
+  - text: Probabilities
+    sub: for the next token
+  - text: Pick
+    sub: greedy or random
+    tone: warn
+  - text: Append
+    sub: add it to the text
+    tone: good
+  - text: Repeat
+    sub: until done
+    tone: bad
+  narration: The loop has four steps. Get the probabilities for the next token. Pick one, either the most
+    likely, or a random one using those probabilities. Append it to the text. And repeat, until done.
+- kind: code
+  file: Generate.java
+  lines:
+  - 15
+  - 27
+  caption: Pick randomly, shaped by temperature
+  steps:
+  - - 17
+    - 20
+  - - 21
+    - 26
+  narration: Here is the random pick. Every count is raised to the power of one over the temperature.
+    A low temperature makes the likely options even more likely. A high temperature flattens the differences.
+    Then we draw a random number, and walk through the options until it is used up.
+- kind: code
+  file: Generate.java
+  lines:
+  - 29
+  - 35
+  caption: The loop
+  steps:
+  - - 32
+    - 33
+  narration: And here is the loop itself. Start with one character. Then, again and again, look at the
+    last character, pick the next one, and add it to the text.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output, forty characters each. Greedy, which always takes the most likely
+    character, gets stuck, and repeats the word the. Temperature point five writes mostly familiar pieces.
+    Temperature one mixes them more. At temperature two, the words fall apart more often. The text is
+    gibberish, because this model only sees one character, but the behavior is the point.
+- kind: bullets
+  heading: Honest notes
+  items:
+  - 'Model sees one character: gibberish'
+  - One 44-character sentence of data
+  - Greedy loops; randomness adds variety and mistakes
+  - 'Real systems often also trim: top-k, top-p (video 20)'
+  narration: Honest notes. This model only sees one character, and learned from one short sentence, so
+    the text is gibberish. But the pattern is real. Greedy can loop, and randomness adds variety, and
+    mistakes. Real systems often also trim the unlikely options, with top k or top p, like in video twenty.
+- kind: statement
+  heading: Takeaway
+  text: Pick. Append. Repeat.
+  narration: So generation is a loop. Pick, append, repeat. Next, how to measure whether a model is any
+    good, with perplexity.

@@ -1,0 +1,92 @@
+id: 042-positional-encoding
+title: 'Positional Encoding in Java: Why Word Order Needs Help'
+description: 'Attention looks at all words at once, so on its own it cannot tell which word came first.
+  The original Transformer paper added a position signal built from sines and cosines. This video builds
+  it in Java, shows that without it a word looks identical at any position, and shows that nearby positions
+  are more similar than far-away ones.
+
+
+  Caveats: this is the sinusoidal version from the 2017 paper, and many newer models use other methods
+  such as rotary or learned positions. Our similarity numbers use 64 dimensions and one example.
+
+
+  Source: Vaswani et al., Attention Is All You Need, arXiv 1706.03762 (June 2017), section 3.5: https://arxiv.org/abs/1706.03762
+
+
+  Part of the Mini LLM in Java series. Code: see the repository linked on the channel page, folder videos/042-positional-encoding.'
+tags:
+- positional encoding
+- transformer
+- attention
+- sine cosine
+- Java
+- Mini LLM
+category_id: '28'
+playlist: Mini LLM in Java
+thumbnail_text: WORD ORDER *NEEDS HELP*
+thumbnail_sub: Positional encoding in Java
+main_class: PosEnc
+expect:
+- 'no positions: dog looks the same first or last: true'
+- 'with positions: dog looks the same first or last: false'
+scenes:
+- kind: hook
+  text: Dog bites man. Man bites dog. *Attention can't tell the difference.*
+  sub: Mini LLM in Java, part 6
+  pad: 0.3
+  narration: Dog bites man. Man bites dog. On its own, attention cannot tell the difference. Here is the
+    fix, in Java.
+- kind: bullets
+  heading: The problem
+  items:
+  - Attention compares all words at once
+  - Nothing says which word came first
+  - 'Same words, shuffled: same inputs'
+  - We must add position to each word
+  narration: Here is the problem. Attention compares all the words at once. Nothing in it says which word
+    came first. If we only feed in word vectors, a word looks the same wherever it sits. So we have to
+    add position information to each word.
+- kind: code
+  file: PosEnc.java
+  lines:
+  - 4
+  - 12
+  caption: A position as sines and cosines
+  steps:
+  - - 6
+    - 9
+  narration: The original Transformer paper used sines and cosines. For each pair of dimensions, we compute
+    an angle from the position, using a different wavelength for each pair, and then store its sine and
+    its cosine. Every position gets its own pattern, and the result is added to the word vector.
+- kind: code
+  file: PosEnc.java
+  lines:
+  - 29
+  - 37
+  caption: Does dog look the same, first or last?
+  steps:
+  - - 30
+    - 33
+  narration: Now the test. In dog bites man, dog is first. In man bites dog, it is last. We compare what
+    the model would see for dog in both spots, first without positions, then with them.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output. Without positions, dog looks exactly the same, first or last. With
+    positions, it looks different. Below, you can see the first positions of a four dimensional encoding.
+    And a similarity score for position zero against positions one, ten and fifty, with sixty four dimensions.
+    Nearby positions are more similar than far away ones, in this example.
+- kind: bullets
+  heading: Honest notes
+  items:
+  - This is the 2017 sinusoidal version
+  - Newer models often use rotary or learned positions
+  - One example, 64 dimensions
+  - Added to the word vector, then attention runs
+  narration: Honest notes. This is the sinusoidal version from the twenty seventeen paper. Many newer
+    models use other methods, like rotary or learned positions. Our similarity numbers are from one example.
+    In all of these, the position information goes into the model before attention runs.
+- kind: statement
+  heading: Takeaway
+  text: Words plus positions. Then attention.
+  narration: So the model sees the word, plus its position, and then attention runs. Next, we put attention,
+    and the rest, into a complete transformer block.

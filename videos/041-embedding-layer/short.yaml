@@ -1,0 +1,20 @@
+title: An Embedding Layer Is a Lookup Table
+expect:
+- 'one-hot x matrix == row lookup: true'
+scenes:
+- kind: hook
+  text: An embedding layer is *just a table of rows*.
+  sub: Java demo
+  pad: 0.3
+  narration: An embedding layer is just a table of rows.
+- kind: output
+  heading: Real output
+  narration: The one hot multiplication and the row lookup are equal. And one training update changed
+    only the row that was used.
+  only:
+  - one-hot
+  - rows changed
+- kind: statement
+  heading: Takeaway
+  text: Embedding = a *learned lookup table*.
+  narration: An embedding is a learned lookup table.

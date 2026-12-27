@@ -1,0 +1,100 @@
+id: 040-training-loop
+title: 'Train a Tiny Language Model in Java: The Training Loop'
+description: 'A language model learns by guessing the next character, measuring how wrong it was with
+  cross-entropy, and nudging its numbers with gradient descent. This video trains the smallest possible
+  version in Java: a table of scores for what follows each character, trained on one 44-character sentence.
+  The loss falls from 2.485, the cost of guessing, to 0.834.
+
+
+  Caveats: this model only looks at the previous character, and it is memorizing one sentence, not learning
+  language. After 400 steps it is still improving.
+
+
+  Part of the Mini LLM in Java series. Code: see the repository linked on the channel page, folder videos/040-training-loop.'
+tags:
+- training loop
+- language model
+- cross-entropy
+- gradient descent
+- Java
+- Mini LLM
+category_id: '28'
+playlist: Mini LLM in Java
+thumbnail_text: A *TINY LLM* LEARNS
+thumbnail_sub: The training loop in Java
+main_class: TrainLoop
+expect:
+- epoch   0  loss 2.485
+- epoch 400  loss 0.834
+scenes:
+- kind: hook
+  text: Watch a *tiny language model* go from *guessing* to *knowing*.
+  sub: Mini LLM in Java, part 4
+  pad: 0.3
+  narration: Watch a tiny language model go from guessing to knowing. This is the training loop, in Java,
+    using the loss and the gradient from the last two videos.
+- kind: flow
+  heading: One training epoch
+  nodes:
+  - text: Predict
+    sub: scores, then softmax
+  - text: Loss
+    sub: minus log of the right char
+    tone: warn
+  - text: Gradient
+    sub: predicted minus truth
+    tone: bad
+  - text: Update
+    sub: small step downhill
+    tone: good
+  narration: Each round of training has four steps. Predict, by turning scores into probabilities with
+    softmax. Measure the loss, which is minus the log of the probability of the right next character.
+    Compute the gradient, which is the predicted probability minus the truth. And update the scores with
+    a small step downhill.
+- kind: code
+  file: TrainLoop.java
+  lines:
+  - 23
+  - 35
+  caption: Predict, measure, collect gradients
+  steps:
+  - - 24
+    - 31
+  - - 32
+    - 34
+  narration: Here is the first half. For each pair of neighbor characters, we look up the scores for the
+    previous character, turn them into probabilities, add the loss for the character that really came
+    next, and add up the gradient, which is p minus one for the right character.
+- kind: code
+  file: TrainLoop.java
+  lines:
+  - 36
+  - 42
+  caption: Update, then repeat
+  steps:
+  - - 39
+    - 41
+  narration: And here is the update. After going through the whole text, we move every score a small step
+    against its gradient. Then we do it again, four hundred times.
+- kind: output
+  heading: Real output from this run
+  narration: Here is the real output. There are twelve different characters, so guessing at random costs
+    the natural log of twelve, two point four eight five. After ten rounds the loss is two point two,
+    after a hundred it is one point one nine, and after four hundred, zero point eight three four. At
+    the bottom, after the letter c, the model now gives the letter a eighty six percent, because in this
+    text, c is always followed by a.
+- kind: bullets
+  heading: Honest notes
+  items:
+  - It only sees the previous character
+  - 'One 44-character sentence: it memorizes'
+  - Still improving after 400 steps
+  - Real models see long context, with many layers
+  narration: Honest notes. This model only sees the previous character. It was trained on one short sentence,
+    so it is memorizing, not learning language. It is also still improving after four hundred steps. Real
+    models see long context, and have many layers. But the loop is the same one.
+- kind: statement
+  heading: Takeaway
+  text: Predict. Measure. Step. Repeat.
+  narration: So training is a loop. Predict, measure, step, repeat. Next, how words become numbers a model
+    can learn from, with the embedding layer.
