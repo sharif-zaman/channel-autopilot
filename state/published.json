@@ -190,5 +190,101 @@
     "short_youtube_id": "HLE11-TCS0Q",
     "playlist": "Measured: LLM Experiments in Java",
     "playlist_added": true
+  },
+  "025-eliza": {
+    "youtube_id": "Gd89ajZ-K38",
+    "uploaded_at": "2026-12-27T19:41:10+00:00",
+    "privacy": "private",
+    "short_youtube_id": "NjJ9ZnruSBs",
+    "playlist": "How We Got Here",
+    "playlist_added": true
+  },
+  "026-perceptron": {
+    "youtube_id": "Lns-oCpyb9A",
+    "uploaded_at": "2026-12-27T19:41:16+00:00",
+    "privacy": "private",
+    "short_youtube_id": "IlklqGESgFE",
+    "playlist": "How We Got Here",
+    "playlist_added": true
+  },
+  "027-backprop-xor": {
+    "youtube_id": "5hPjVgWk_LA",
+    "uploaded_at": "2026-12-27T19:41:23+00:00",
+    "privacy": "private",
+    "short_youtube_id": "U1Qf5I4YX9U",
+    "playlist": "How We Got Here",
+    "playlist_added": true
+  },
+  "028-ngram-model": {
+    "youtube_id": "EcnNGev8HoM",
+    "uploaded_at": "2026-12-27T19:41:29+00:00",
+    "privacy": "private",
+    "short_youtube_id": "RN3WH7UEMp8",
+    "playlist": "How We Got Here",
+    "playlist_added": true
+  },
+  "029-tfidf-search": {
+    "youtube_id": "Mkj61XuUkDk",
+    "uploaded_at": "2026-12-27T19:41:35+00:00",
+    "privacy": "private",
+    "short_youtube_id": "caPOoCJMoNM",
+    "playlist": "How We Got Here",
+    "playlist_added": true
+  },
+  "030-word-vectors": {
+    "youtube_id": "a2JzQV3hdlw",
+    "uploaded_at": "2026-12-27T19:41:41+00:00",
+    "privacy": "private",
+    "short_youtube_id": "m-Ntw1pVagI",
+    "playlist": "How We Got Here",
+    "playlist_added": true
+  },
+  "031-rnn-vs-attention": {
+    "youtube_id": "yqeD7LerBUY",
+    "uploaded_at": "2026-12-27T19:41:48+00:00",
+    "privacy": "private",
+    "short_youtube_id": "FoLfcwpuXQE",
+    "playlist": "How We Got Here",
+    "playlist_added": true
+  },
+  "032-java-records-patterns": {
+    "youtube_id": "JbGOOwVPha8",
+    "uploaded_at": "2026-12-27T19:41:54+00:00",
+    "privacy": "private",
+    "short_youtube_id": "i1mPxrWm_90",
+    "playlist": "How We Got Here",
+    "playlist_added": true
+  },
+  "033-mock-llm-server": {
+    "youtube_id": "E-7ByuZIRsQ",
+    "uploaded_at": "2026-12-27T19:42:01+00:00",
+    "privacy": "private",
+    "short_youtube_id": "0q-Zb0Cbgv4",
+    "playlist": "AI Agents and MCP in Java",
+    "playlist_added": true
+  },
+  "034-prompt-templates": {
+    "youtube_id": "fjVTf5Xj4-A",
+    "uploaded_at": "2026-12-27T19:42:07+00:00",
+    "privacy": "private",
+    "short_youtube_id": "Q0zdaZEQeSU",
+    "playlist": "AI Agents and MCP in Java",
+    "playlist_added": true
+  },
+  "035-chat-memory-summary": {
+    "youtube_id": "ttzCRrBRJfw",
+    "uploaded_at": "2026-12-27T19:42:14+00:00",
+    "privacy": "private",
+    "short_youtube_id": "uwsF9xbcMd8",
+    "playlist": "AI Agents and MCP in Java",
+    "playlist_added": true
+  },
+  "036-timeouts-circuit-breaker": {
+    "youtube_id": "eU8fafHN9d4",
+    "uploaded_at": "2026-12-27T19:42:20+00:00",
+    "privacy": "private",
+    "short_youtube_id": "Y47FG0vNDCk",
+    "playlist": "AI Agents and MCP in Java",
+    "playlist_added": true
   }
 }
